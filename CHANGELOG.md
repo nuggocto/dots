@@ -1,6 +1,6 @@
 # Release notes
 
-## 1.0.0 (unreleased)
+## 1.0.0 - 2026-12-16
 
 This first release covers my Arch Linux setup for laptops and desktops.
 

@@ -1,6 +1,6 @@
 # dots
 
-[![Check dotfiles](https://github.com/nuggocto/dots/actions/workflows/check.yml/badge.svg)](https://github.com/nuggocto/dots/actions/workflows/check.yml)
+[![Check dotfiles](https://github.com/nuggocto/dots/actions/workflows/check.yml/badge.svg?branch=shrek)](https://github.com/nuggocto/dots/actions/workflows/check.yml)
 
 My Arch Linux setup for Hyprland, Waybar, Fish, Ghostty, Neovim and Zed.
 The installer detects a laptop battery and adjusts Waybar and idle settings.
