@@ -6,7 +6,9 @@ My Arch Linux setup for Hyprland, Waybar, Fish, Ghostty, Neovim and Zed.
 The installer detects a laptop battery and adjusts Waybar and idle settings.
 You can also choose a profile or install just the apps you want.
 
-[Watch the 16-second demo](media/dots.mp4) · [Browse the configs](home/.config)
+![The installer lists available components, restores Neovim in a temporary home and verifies the files.](media/dots.gif)
+
+[Full-resolution MP4](media/dots.mp4) · [Browse the configs](home/.config)
 
 ## Preview the setup
 
