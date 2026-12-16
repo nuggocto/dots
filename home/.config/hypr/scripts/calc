@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Calculator: open a GUI calculator (SUPER + CTRL + Q).
+#
+# gnome-calculator is preferred: GTK4/libadwaita, so it follows the palette from
+# ~/.config/themes/current/gtk.css and switches with the rest of the desktop.
+# If nothing GUI is installed, fall back to the wofi one-liner.
+set -uo pipefail
+
+here=$(dirname "$(readlink -f "$0")")
+
+for app in gnome-calculator kcalc qalculate-gtk; do
+  if command -v "$app" >/dev/null 2>&1; then
+    exec "$app"
+  fi
+done
+
+exec "$here/calc-quick"

@@ -1,0 +1,481 @@
+#!/usr/bin/env python3
+"""Waybar widget for the Suzumushi player.
+
+With no argument it stays running and prints one JSON line whenever the text
+changes: at once on play, pause, seek and track change, and exactly on each
+second of the track while it plays.
+
+With an argument it sends one command to the player and exits:
+    suzumushi-widget play-pause | next | previous | seek <seconds>
+
+Suzumushi publishes its position in 250 ms steps, so a single read can be up
+to a third of a second old. The widget reads the position about once a second,
+keeps the freshest recent reading, and counts forward from it with its own
+clock. The seconds therefore tick evenly instead of following the reads.
+"""
+
+import json
+import sys
+import time
+import unicodedata
+from collections import deque
+
+import gi
+
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio, GLib  # noqa: E402
+
+BUS_PREFIX = "org.mpris.MediaPlayer2.suzumushi"
+OBJECT_PATH = "/org/mpris/MediaPlayer2"
+PLAYER_IFACE = "org.mpris.MediaPlayer2.Player"
+PROPS_IFACE = "org.freedesktop.DBus.Properties"
+CALL_TIMEOUT_MS = 500
+
+TITLE_WIDTH = 22
+WAVE = (4, 7, 11, 6, 9, 7, 4)
+ELLIPSIS = "…"
+
+# Readings kept for the position estimate while playing.
+WINDOW = 12
+# Time between readings. Each one lands 30 ms later within Suzumushi's 250 ms
+# step than the one before, so any WINDOW of them holds a nearly fresh reading.
+SAMPLE_MS = 1030
+# A reading this far behind the estimate means a seek or a stall, not staleness.
+STALL_SECONDS = 0.6
+# Extra readings after a change, spread across one 250 ms publishing step.
+BURST_DELAYS_MS = (60, 120, 180, 240)
+# Wake just past the second so the rounded-down position has already moved.
+TICK_MARGIN = 0.015
+RETRY_MS = 250
+
+STATUS_RANK = {"Playing": 0, "Paused": 1}
+
+
+def is_player_name(name):
+    return name == BUS_PREFIX or name.startswith(BUS_PREFIX + ".")
+
+
+def char_width(character):
+    return 2 if unicodedata.east_asian_width(character) in ("W", "F") else 1
+
+
+def text_width(text):
+    return sum(char_width(character) for character in text)
+
+
+def clip(text, limit):
+    """Shortens text to `limit` columns, counting wide characters as two."""
+    if text_width(text) <= limit:
+        return text
+    room = limit - text_width(ELLIPSIS)
+    kept = []
+    for character in text:
+        room -= char_width(character)
+        if room < 0:
+            break
+        kept.append(character)
+    return "".join(kept).rstrip() + ELLIPSIS
+
+
+def clock(seconds, with_hours):
+    seconds = max(0, int(seconds))
+    hours, rest = divmod(seconds, 3600)
+    minutes, secs = divmod(rest, 60)
+    if with_hours:
+        return f"{hours:02}:{minutes:02}:{secs:02}"
+    return f"{minutes:02}:{secs:02}"
+
+
+def single_line(text):
+    return " ".join(str(text).split())
+
+
+class Player:
+    def __init__(self, name, order):
+        self.name = name
+        self.order = order
+        self.status = "Stopped"
+        self.title = ""
+        self.artist = ""
+        self.length = None
+        self.track = None
+        # Each entry is (position - monotonic clock) in seconds. The largest
+        # one comes from the least stale reading.
+        self.offsets = deque(maxlen=WINDOW)
+        self.frozen = 0.0
+        # Last whole second shown since the estimate was reset. A slightly
+        # lower estimate must not step the display back.
+        self.shown = None
+        self.burst = 0
+        self.subscriptions = ()
+
+    def position(self, now):
+        if self.status == "Playing" and self.offsets:
+            position = max(self.offsets) + now
+            if self.shown is not None:
+                position = max(position, self.shown)
+        else:
+            position = self.frozen
+        if self.length is not None:
+            position = min(position, self.length)
+        return max(0.0, position)
+
+
+class Widget:
+    def __init__(self):
+        self.bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        self.players = {}
+        self.added = 0
+        self.tick = 0
+        self.sampler = 0
+        self.printed = None
+        self.bus.signal_subscribe(
+            "org.freedesktop.DBus",
+            "org.freedesktop.DBus",
+            "NameOwnerChanged",
+            "/org/freedesktop/DBus",
+            BUS_PREFIX,
+            Gio.DBusSignalFlags.MATCH_ARG0_NAMESPACE,
+            self.on_owner_changed,
+        )
+        for name in list_player_names(self.bus):
+            self.add(name)
+        self.refresh()
+
+    # Players coming and going.
+
+    def on_owner_changed(self, _bus, _sender, _path, _iface, _signal, parameters):
+        name, _old_owner, new_owner = parameters.unpack()
+        if not is_player_name(name):
+            return
+        self.remove(name)
+        if new_owner:
+            self.add(name)
+        self.refresh()
+
+    def add(self, name):
+        self.added += 1
+        player = Player(name, self.added)
+        player.subscriptions = (
+            self.bus.signal_subscribe(
+                name,
+                PROPS_IFACE,
+                "PropertiesChanged",
+                OBJECT_PATH,
+                PLAYER_IFACE,
+                Gio.DBusSignalFlags.NONE,
+                self.on_properties_changed,
+                name,
+            ),
+            self.bus.signal_subscribe(
+                name,
+                PLAYER_IFACE,
+                "Seeked",
+                OBJECT_PATH,
+                None,
+                Gio.DBusSignalFlags.NONE,
+                self.on_seeked,
+                name,
+            ),
+        )
+        self.players[name] = player
+        self.reload(player)
+
+    def remove(self, name):
+        player = self.players.pop(name, None)
+        if player is None:
+            return
+        player.burst += 1
+        for subscription in player.subscriptions:
+            self.bus.signal_unsubscribe(subscription)
+
+    # Player state.
+
+    def reload(self, player):
+        try:
+            reply = self.bus.call_sync(
+                player.name,
+                OBJECT_PATH,
+                PROPS_IFACE,
+                "GetAll",
+                GLib.Variant("(s)", (PLAYER_IFACE,)),
+                GLib.VariantType("(a{sv})"),
+                Gio.DBusCallFlags.NONE,
+                CALL_TIMEOUT_MS,
+                None,
+            )
+        except GLib.Error:
+            return
+        self.apply(player, reply.unpack()[0])
+        self.resync(player)
+
+    def apply(self, player, properties):
+        """Stores changed properties. Returns whether the position must be re-read."""
+        moved = False
+        status = properties.get("PlaybackStatus")
+        if status is not None and status != player.status:
+            player.status = status
+            moved = True
+        metadata = properties.get("Metadata")
+        if metadata is not None:
+            player.title = single_line(metadata.get("xesam:title", ""))
+            artists = metadata.get("xesam:artist", [])
+            if isinstance(artists, str):
+                artists = [artists]
+            player.artist = single_line(", ".join(artists))
+            length = metadata.get("mpris:length")
+            player.length = length / 1e6 if isinstance(length, int) and length > 0 else None
+            track = metadata.get("mpris:trackid")
+            if track != player.track:
+                player.track = track
+                moved = True
+        return moved
+
+    def on_properties_changed(self, _bus, _sender, _path, _iface, _signal, parameters, name):
+        player = self.players.get(name)
+        if player is None:
+            return
+        _interface, changed, invalidated = parameters.unpack()
+        if invalidated:
+            self.reload(player)
+        elif self.apply(player, changed):
+            self.resync(player)
+        self.refresh()
+
+    def on_seeked(self, _bus, _sender, _path, _iface, _signal, _parameters, name):
+        player = self.players.get(name)
+        if player is None:
+            return
+        self.resync(player)
+        self.refresh()
+
+    # Position.
+
+    def resync(self, player):
+        """Forgets the position estimate and reads it afresh a few times."""
+        player.offsets.clear()
+        player.shown = None
+        player.burst += 1
+        self.sample(player)
+        for delay in BURST_DELAYS_MS:
+            GLib.timeout_add(delay, self.on_burst, player, player.burst)
+
+    def on_burst(self, player, burst):
+        if burst == player.burst and self.players.get(player.name) is player:
+            self.sample(player)
+            self.refresh()
+        return GLib.SOURCE_REMOVE
+
+    def sample(self, player):
+        started = time.monotonic()
+        try:
+            reply = self.bus.call_sync(
+                player.name,
+                OBJECT_PATH,
+                PROPS_IFACE,
+                "Get",
+                GLib.Variant("(ss)", (PLAYER_IFACE, "Position")),
+                GLib.VariantType("(v)"),
+                Gio.DBusCallFlags.NONE,
+                CALL_TIMEOUT_MS,
+                None,
+            )
+        except GLib.Error:
+            return
+        now = (started + time.monotonic()) / 2
+        position = reply.unpack()[0] / 1e6
+        player.frozen = position
+        if player.status != "Playing":
+            return
+        offset = position - now
+        if player.offsets and offset < max(player.offsets) - STALL_SECONDS:
+            player.offsets.clear()
+            player.shown = None
+        player.offsets.append(offset)
+
+    # Output.
+
+    def current(self):
+        return min(
+            self.players.values(),
+            key=lambda player: (STATUS_RANK.get(player.status, 2), player.order),
+            default=None,
+        )
+
+    def refresh(self):
+        self.render()
+        self.schedule()
+
+    def schedule(self):
+        if self.tick:
+            GLib.source_remove(self.tick)
+            self.tick = 0
+        player = self.current()
+        playing = player is not None and player.status == "Playing"
+        if playing and not self.sampler:
+            self.sampler = GLib.timeout_add(SAMPLE_MS, self.on_sample)
+        elif not playing and self.sampler:
+            GLib.source_remove(self.sampler)
+            self.sampler = 0
+        if not playing:
+            return
+        if player.offsets:
+            position = player.position(time.monotonic())
+            wait = int(position) + 1 - position + TICK_MARGIN
+            delay = max(1, int(wait * 1000) + 1)
+        else:
+            delay = RETRY_MS
+        self.tick = GLib.timeout_add(delay, self.on_tick)
+
+    def on_tick(self):
+        self.tick = 0
+        player = self.current()
+        if player is not None and not player.offsets:
+            self.sample(player)
+        self.refresh()
+        return GLib.SOURCE_REMOVE
+
+    def on_sample(self):
+        player = self.current()
+        if player is not None:
+            self.sample(player)
+        self.refresh()
+        return GLib.SOURCE_CONTINUE
+
+    def render(self):
+        player = self.current()
+        if player is None or player.status not in STATUS_RANK:
+            line = {"text": "", "alt": "stopped", "class": "stopped", "tooltip": ""}
+        else:
+            position = player.position(time.monotonic())
+            if player.status == "Playing" and player.offsets:
+                player.shown = int(position)
+            line = describe(player, position)
+        encoded = json.dumps(line, ensure_ascii=False)
+        if encoded == self.printed:
+            return
+        self.printed = encoded
+        try:
+            sys.stdout.write(encoded + "\n")
+            sys.stdout.flush()
+        except (BrokenPipeError, OSError):
+            sys.exit(0)
+
+
+def waveform(position, length):
+    """Fill the miniature waveform as the track advances."""
+    fraction = min(1, max(0, position / length)) if length else 1
+    bars = []
+    for index, height in enumerate(WAVE):
+        opacity = "100%" if index + 0.5 < fraction * len(WAVE) else "35%"
+        # Centre the strokes vertically and keep a five-pixel pitch.
+        rise = (12 - height) * 400
+        spacing = (5 - height) * 1024
+        bars.append(
+            f'<span size="{height * 800}" rise="{rise}" letter_spacing="{spacing}" '
+            f'alpha="{opacity}">┃</span>'
+        )
+    return "".join(bars)
+
+
+def describe(player, position):
+    escape = GLib.markup_escape_text
+    status = player.status.lower()
+    with_hours = player.length is not None and player.length >= 3600
+    elapsed = clock(position, with_hours or position >= 3600)
+    total = clock(player.length, with_hours) if player.length is not None else None
+
+    title = clip(player.title or player.artist or "Suzumushi", TITLE_WIDTH)
+    mark = waveform(position, player.length) if status == "playing" else "Ⅱ"
+    text = f"{mark} {escape(title)}"
+
+    tooltip = [f"<b>{escape(player.title or 'Suzumushi')}</b>"]
+    if player.artist:
+        tooltip.append(escape(player.artist))
+    times = f"{elapsed} / {total}" if total else elapsed
+    tooltip.append(f"<small>{status.capitalize()}  ·  {times}</small>")
+    return {"text": text, "alt": status, "class": status, "tooltip": "\n".join(tooltip)}
+
+
+def list_player_names(bus):
+    reply = bus.call_sync(
+        "org.freedesktop.DBus",
+        "/org/freedesktop/DBus",
+        "org.freedesktop.DBus",
+        "ListNames",
+        None,
+        GLib.VariantType("(as)"),
+        Gio.DBusCallFlags.NONE,
+        CALL_TIMEOUT_MS,
+        None,
+    )
+    return sorted(name for name in reply.unpack()[0] if is_player_name(name))
+
+
+def send_command(arguments):
+    """Sends one command to the player the bar is showing."""
+    command = arguments[0]
+    if command in ("play-pause", "next", "previous") and len(arguments) == 1:
+        method = {"play-pause": "PlayPause", "next": "Next", "previous": "Previous"}[command]
+        parameters = None
+    elif command == "seek" and len(arguments) == 2:
+        try:
+            micros = round(float(arguments[1]) * 1e6)
+        except ValueError:
+            return 2
+        method = "Seek"
+        parameters = GLib.Variant("(x)", (micros,))
+    else:
+        return 2
+
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+    ranked = []
+    for order, name in enumerate(list_player_names(bus)):
+        try:
+            reply = bus.call_sync(
+                name,
+                OBJECT_PATH,
+                PROPS_IFACE,
+                "Get",
+                GLib.Variant("(ss)", (PLAYER_IFACE, "PlaybackStatus")),
+                GLib.VariantType("(v)"),
+                Gio.DBusCallFlags.NONE,
+                CALL_TIMEOUT_MS,
+                None,
+            )
+        except GLib.Error:
+            continue
+        ranked.append((STATUS_RANK.get(reply.unpack()[0], 2), order, name))
+    if not ranked:
+        return 1
+    try:
+        bus.call_sync(
+            min(ranked)[2],
+            OBJECT_PATH,
+            PLAYER_IFACE,
+            method,
+            parameters,
+            None,
+            Gio.DBusCallFlags.NONE,
+            CALL_TIMEOUT_MS,
+            None,
+        )
+    except GLib.Error as error:
+        print(f"suzumushi-widget: {error.message}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def main():
+    if len(sys.argv) > 1:
+        return send_command(sys.argv[1:])
+    Widget()
+    try:
+        GLib.MainLoop().run()
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

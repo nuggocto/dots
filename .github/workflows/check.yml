@@ -1,0 +1,26 @@
+name: Check dotfiles
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: archlinux:base
+    timeout-minutes: 15
+    steps:
+      - name: Install validation tools
+        run: |
+          pacman -Syu --noconfirm --needed git python python-gobject gtk4 \
+            ruff shellcheck fish lua gitleaks shadow util-linux
+          useradd --create-home checker
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test as a regular Arch user
+        run: |
+          cp -a . /home/checker/dots
+          chown -R checker:checker /home/checker/dots
+          runuser -u checker -- /home/checker/dots/scripts/check.sh

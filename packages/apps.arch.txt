@@ -1,0 +1,10 @@
+firefox
+keepassxc
+loupe
+mpv
+mpv-mpris
+obsidian
+papers
+pinta
+signal-desktop
+yt-dlp

@@ -1,0 +1,195 @@
+/* Kanagawa Dragon for Typora — generated for the laptop theme switcher.
+   Palette matches the rest of the desktop (waybar, ghostty, GTK). */
+
+:root {
+  --bg-color: #181616;
+  --text-color: #c5c9c5;
+  --side-bar-bg-color: #12120f;
+  --control-text-color: #7a8382;
+  --control-text-hover-color: #c5c9c5;
+  --active-file-bg-color: #1d1c19;
+  --active-file-text-color: #c5c9c5;
+  --active-file-border-color: #8ba4b0;
+  --item-hover-bg-color: #1d1c19;
+  --item-hover-text-color: #c5c9c5;
+  --select-text-bg-color: rgba(139,164,176,.28);
+  --select-text-font-color: #c5c9c5;
+  --code-block-bg-color: #12120f;
+  --code-block-text-color: #c5c9c5;
+  --primary-color: #8ba4b0;
+  --rawblock-edit-panel-bd: #393836;
+  --md-char-color: #625e5a;
+  --meta-color: #7a8382;
+  --window-border: 1px solid #393836;
+  --search-select-bg-color: rgba(139,164,176,.28);
+  --monospace: "OpenMono Nerd", "JetBrainsMono Nerd Font", monospace;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: "OpenMono Nerd", "JetBrainsMono Nerd Font", monospace;
+  color: var(--text-color);
+  background: var(--bg-color);
+  line-height: 1.7;
+}
+
+#write {
+  max-width: 54em;
+  margin: 0 auto;
+  padding: 48px 56px 120px;
+  font-size: 1rem;
+}
+
+#write > *:first-child { margin-top: 0; }
+
+/* ---------- headings ---------- */
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  color: #c5c9c5;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.6em;
+  margin-bottom: .6em;
+}
+
+#write h1 { font-size: 2em; border-bottom: 1px solid #393836; padding-bottom: .3em; }
+#write h2 { font-size: 1.55em; border-bottom: 1px solid #393836; padding-bottom: .25em; }
+#write h3 { font-size: 1.3em; }
+#write h4 { font-size: 1.1em; }
+#write h5 { font-size: 1em; }
+#write h6 { font-size: .95em; color: #7a8382; }
+
+/* ---------- text ---------- */
+#write p,
+#write li,
+#write dd { color: var(--text-color); }
+
+#write a { color: #8ba4b0; text-decoration: none; border-bottom: 1px solid transparent; }
+#write a:hover { border-bottom-color: #8ba4b0; }
+
+#write strong { color: #c8c093; }
+#write em { color: #a6a69c; }
+
+#write hr {
+  border: none;
+  border-top: 1px solid #393836;
+  margin: 2em 0;
+}
+
+/* ---------- code ---------- */
+#write code,
+#write tt {
+  font-family: var(--monospace);
+  font-size: .9em;
+  color: #c8c093;
+  background: #12120f;
+  border: 1px solid #393836;
+  border-radius: 4px;
+  padding: .1em .35em;
+}
+
+#write .md-fences {
+  background: #12120f;
+  border: 1px solid #393836;
+  border-radius: 8px;
+  padding: 1em 1.15em;
+  margin: 1.2em 0;
+  font-size: .875rem;
+}
+
+#write .md-fences code { border: none; background: transparent; padding: 0; font-size: 1em; }
+
+#write pre.md-meta-block {
+  background: #12120f;
+  color: #7a8382;
+  border: 1px solid #393836;
+  border-radius: 8px;
+  padding: 1em;
+  font-size: .85rem;
+}
+
+/* ---------- quotes and tables ---------- */
+#write blockquote {
+  margin: 1em 0;
+  padding: .6em 1em;
+  color: #7a8382;
+  background: #12120f;
+  border-left: 3px solid #8ba4b0;
+  border-radius: 0 6px 6px 0;
+}
+
+#write table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+  font-size: .95em;
+}
+
+#write table th,
+#write table td {
+  border: 1px solid #393836;
+  padding: .5em .75em;
+}
+
+#write table th { background: #12120f; color: #c5c9c5; font-weight: 700; }
+#write table tr:nth-child(2n) td { background: #1d1c19; }
+
+/* ---------- task lists ---------- */
+#write .task-list-item input[type="checkbox"] { accent-color: #8ba4b0; }
+
+/* ---------- sidebar ---------- */
+#typora-sidebar {
+  background: var(--side-bar-bg-color);
+  border-right: 1px solid #393836;
+  color: #7a8382;
+}
+
+#typora-sidebar .sidebar-tabs { border-bottom: 1px solid #393836; }
+
+#typora-sidebar .file-list-item {
+  border-bottom: 1px solid transparent;
+  color: #7a8382;
+}
+
+#typora-sidebar .file-list-item.active {
+  background: var(--active-file-bg-color);
+  color: #c5c9c5;
+  border-left: 2px solid #8ba4b0;
+}
+
+#typora-sidebar .file-list-item:hover { background: #1d1c19; color: #c5c9c5; }
+
+#outline-content .outline-item:hover { background: #1d1c19; }
+#outline-content .outline-active > .outline-item { color: #8ba4b0; }
+
+/* ---------- chrome ---------- */
+.megamenu-content,
+.megamenu-opened header { background: #181616; }
+
+#top-titlebar, #top-titlebar * { color: #7a8382; }
+
+#typora-quick-open { background: #12120f; border: 1px solid #393836; }
+#typora-quick-open-item.active { background: #1d1c19; color: #c5c9c5; }
+
+.modal-dialog { background: #12120f; border: 1px solid #393836; }
+.modal-dialog .modal-title { border-bottom: 1px solid #393836; }
+
+.ty-tooltip { background: #12120f; color: #c5c9c5; border: 1px solid #393836; }
+
+footer.ty-footer { background: #12120f; border-top: 1px solid #393836; color: #7a8382; }
+
+/* ---------- source / focus mode ---------- */
+.cm-s-typora-default .cm-header { color: #c5c9c5; }
+.cm-s-typora-default .cm-link { color: #8ba4b0; }
+.cm-s-typora-default .cm-string { color: #8a9a7b; }
+.cm-s-typora-default .cm-comment { color: #7a8382; }
+
+.on-focus-mode #write > *:not(.md-focus):not(.md-focus-container) { opacity: .35; }

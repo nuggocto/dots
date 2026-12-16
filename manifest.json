@@ -1,0 +1,2403 @@
+{
+  "version": 1,
+  "architecture": "x86_64",
+  "entries": [
+    {
+      "path": "home/.agents/skills/brand/SKILL.md",
+      "kind": "file",
+      "sha256": "0306d34542cd154ebfb5bca0140226b48b4e1ad12de19ad134867f3781560651",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/c/SKILL.md",
+      "kind": "file",
+      "sha256": "8ecaca1f6ea5158a69e46a073ab5110485b6292c6f004cf4e7ca624b1e46eced",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/c/references/base-layer.md",
+      "kind": "file",
+      "sha256": "0dda8e913ad205f80f43b5c3f3e84354597bd4823840b8ae0366b5cd081d0296",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/c/references/build-and-hardening.md",
+      "kind": "file",
+      "sha256": "82e6dc7510737c7c2266e384e90ad978e86583c9a75fb8c68a4963995a00dd3c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cf-cli/LICENSE",
+      "kind": "file",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cf-cli/SKILL.md",
+      "kind": "file",
+      "sha256": "0043a1ae53d9009a031d58435d4c32121794401261dffacccf5d4c2fc5bf79ea",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/choose-data-structures/SKILL.md",
+      "kind": "file",
+      "sha256": "4ca85ca392a2a803c344b7a24d7358aedea610005ad92c1f9c9a28955a2fdbde",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cloudflare-email-service/SKILL.md",
+      "kind": "file",
+      "sha256": "846013394fd263cf637b4ea8fb319ccce8ca23a8e5c5aa2ee920a813cf13781a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cloudflare-email-service/references/cli-and-mcp.md",
+      "kind": "file",
+      "sha256": "a7b4115514ca685fd664afaa54fe27240e87ce268b854beaf9aa26a16d41e65f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cloudflare-email-service/references/deliverability.md",
+      "kind": "file",
+      "sha256": "16fac60424f90fdeeb2081eb844e79b0f3f535202778b0a5b0b1c06691eb233a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cloudflare-email-service/references/rest-api.md",
+      "kind": "file",
+      "sha256": "b3c512d0e76a30dd51c6f131488c438cd3975aa0f14f42bad00ef2d442721083",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cloudflare-email-service/references/routing.md",
+      "kind": "file",
+      "sha256": "22e42f3b60a4c256e79c865c2c8fb0512e656e95b2b9ee206d5e7f18d9de92ec",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cloudflare-email-service/references/sending.md",
+      "kind": "file",
+      "sha256": "313e75e8ec59eb428b443d284ee6e74631e8c2e0b585ee64f2e4a1c7612e4207",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/durable-objects/SKILL.md",
+      "kind": "file",
+      "sha256": "2468c1795f439f494f076eb13a2202a3c4e579e71e6e2ed98b4d1f5ce62fef1b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/durable-objects/references/rules.md",
+      "kind": "file",
+      "sha256": "8ec51f1270d6014763139236c3fb9f3a21a3bed4054c99b101f392eb5cb363bf",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/durable-objects/references/testing.md",
+      "kind": "file",
+      "sha256": "1a99e6a2e1bd7f2fa34573b07ad036e3c2ddcf97df6a42926d737eb2d87b3168",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/durable-objects/references/workers.md",
+      "kind": "file",
+      "sha256": "042f8821109d3dec26560d0e21affb7d5c24db11466cd199f4f97de1743b8d4b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/explaining-code/SKILL.md",
+      "kind": "file",
+      "sha256": "3841703532b2faa4cabed22aaa82790121d0673227ba3deb6991278b38b7ac60",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fastapi/SKILL.md",
+      "kind": "file",
+      "sha256": "5ee5f05de4689b45bd2cbd58553cb120e3c097c0508b551595b579a070c1009c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fastapi/references/authentication.md",
+      "kind": "file",
+      "sha256": "0bdcc2a6acc213e91b4980883bb7b1699456dbf44b1ecca9e16e66c109ec19e9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fastapi/references/deployment.md",
+      "kind": "file",
+      "sha256": "0c2878bd98ad100da7c979f43b26ae1b100c954135c49eac5904c149f541ad95",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fastapi/references/persistence.md",
+      "kind": "file",
+      "sha256": "032e25ad0686b7c8c5c400970c3e4b5cb836523694ba54543f9b692467a5e446",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fastapi/references/streaming.md",
+      "kind": "file",
+      "sha256": "f4040f3cd820d03a67b6fb525776c0ad4c097753100c09fd6959ad42dcec07f3",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/SKILL.md",
+      "kind": "file",
+      "sha256": "6f00d5a0de12a0c0b70ce40a2592775e4fffa2dcfb84b885be27a79e7a4eedc2",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/configure.md",
+      "kind": "file",
+      "sha256": "ec45ce64d58649575172a700a059f1b5030ff6490696b440acaa74fce070910c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/deploy.md",
+      "kind": "file",
+      "sha256": "6493668716d9a4235868f75a732215427171684da8c1d220fd34610b02eb237a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/launch.md",
+      "kind": "file",
+      "sha256": "ac6771cd9b772e719ad34756740222e540f5327e805133c859e23450524c2438",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/machines.md",
+      "kind": "file",
+      "sha256": "451b8740215fd32478a20d038d4b1d84bc6d5029c93c2cf351a8d9169cad71d1",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/networking.md",
+      "kind": "file",
+      "sha256": "eba37f40a082369a4ca9e1a78b5510d766da619f04d26cc2fb83db482b0f5502",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/operate.md",
+      "kind": "file",
+      "sha256": "73dd5bbe496c5217eb4351b97821db6521c5621fd3991d672f685a6f0ea6f055",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/postgres.md",
+      "kind": "file",
+      "sha256": "72d6063e33529bfc6c1f4a9ebe92a4f9a65b6e24218acd493435d0802021cab5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/safety.md",
+      "kind": "file",
+      "sha256": "08f0c91ee95a5ab6e4e2dc5e34bdcf6e1c7313e22603ea05e4fc3cafa4812642",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/scale.md",
+      "kind": "file",
+      "sha256": "a30c9ff60b26ebdecccbeffd1feb96c206fe9755020b04ef3ff77029fed149c8",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/secrets.md",
+      "kind": "file",
+      "sha256": "40242da8b66801d388d32e8b2dd3649c830592b9e1a9b399e268edb3b6a0346a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/setup.md",
+      "kind": "file",
+      "sha256": "6211c85a0280e0d744a3be814912a0be0fe06e4966b6afc55a6b9571ff64526d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/sprites-cli.md",
+      "kind": "file",
+      "sha256": "183c3c736e4c6cc012fc51f83000d857d3a835a0af4e7b966496a5461d3157ab",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/sprites.md",
+      "kind": "file",
+      "sha256": "6544f57c63d3ae7c5bd9efc9691d5c20958268279b42f9aa7735a09fa433b9df",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/storage.md",
+      "kind": "file",
+      "sha256": "11b8b2a49fe32ccc3790653554d42f1363f4b853c53a50304370a3b628ee7654",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/tools.md",
+      "kind": "file",
+      "sha256": "53f9ead69cb783f5f931672f2c47582ca3043671191182b4dc389eaa96686b47",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fly/references/volumes.md",
+      "kind": "file",
+      "sha256": "12122d4b9dd337a70ab716d27694f69ae085dcad345d43b05d97da748296cf57",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/go/SKILL.md",
+      "kind": "file",
+      "sha256": "f7ebe5f8dd3e768bef940b0753a333f2aefff88b7fe761beaf57abb573f8306b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/go/references/backend-stack.md",
+      "kind": "file",
+      "sha256": "8db4cf0c4477032d1532da236490554861352d8a4c062d6cf117f0b79dd147d0",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/go/references/toolchain-upgrades.md",
+      "kind": "file",
+      "sha256": "55f0f512f7d78a739c413b704a6963efe50bd5de2a2d152444c31a0abb09bda7",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/SKILL.md",
+      "kind": "file",
+      "sha256": "9805ec8988ed165ce6ecb3c6a84c4eb8cdc85641aaf4ac3be5e5c92da609c3e5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/character-sets.md",
+      "kind": "file",
+      "sha256": "b70988fc8178ab397ff483405b84abf508696905d25ec29a7091973a7ba46249",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/composite-indexes.md",
+      "kind": "file",
+      "sha256": "7fe7a078620cdbf6a9ea37fde7dd72b9696549dd9892c0cd661bc972bdb3e6b4",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/connection-management.md",
+      "kind": "file",
+      "sha256": "5efbbd2dbbf010d0c962c794f3dd91846c1217cdd5574353f93315aca2e939f5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/covering-indexes.md",
+      "kind": "file",
+      "sha256": "0ba9e49ac9817c73e03d2a07f2869616fbebb3994aabad2bc35c8dcaa1e44e99",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/data-types.md",
+      "kind": "file",
+      "sha256": "b9ec82f641a6c2e3bf33516e4b3821efd495ab4a734d7a2aea72a15c5aa5e1bc",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/deadlocks.md",
+      "kind": "file",
+      "sha256": "7dd823fc24ae81f9bb13460e1d329751c22ab0797550457b909b45c81b873226",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/explain-analysis.md",
+      "kind": "file",
+      "sha256": "e6ecf62b3485756a5a7d3ad1b2a9eec52bc3a54b89f4d5bdbc3a0999b56b5d65",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/fulltext-indexes.md",
+      "kind": "file",
+      "sha256": "52053baa875d81e0d7f601d2c4254ab0f91637a2c8a2271293b5d6ae574a6e2d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/index-maintenance.md",
+      "kind": "file",
+      "sha256": "f32caed330f4ee6cdfad6e3364c6c73a4b3394385202eb187e238c85b0fef6a5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/isolation-levels.md",
+      "kind": "file",
+      "sha256": "de572aaaf0dd9c84fe319bb868dd43e2bade0aae7d1a0f36043fadff5d593c26",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/json-column-patterns.md",
+      "kind": "file",
+      "sha256": "4ff286a7f6e1152aaf4cfe170399d397db75e520296aa778b4815a63d33cb578",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/n-plus-one.md",
+      "kind": "file",
+      "sha256": "b7291bfe39dc01320c8198db4b8540c0a4b4df70363505e7a1bc58b8677aa7ef",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/online-ddl.md",
+      "kind": "file",
+      "sha256": "36d1dc981977cf8599c906b181acd50dac31c362fb8c68bfea43df4c216e58a6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/partitioning.md",
+      "kind": "file",
+      "sha256": "2eadd141d178c2323e41a6736799ebf7d8e1bbf76dc679f58b007a2a35784f9a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/primary-keys.md",
+      "kind": "file",
+      "sha256": "f5f57d8c77f317abbade87ea9fa64d2393c315271f3f44c66cfb8686df546c0e",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/query-optimization-pitfalls.md",
+      "kind": "file",
+      "sha256": "71582f0ec1ba30684f43f1351578213242d5310cc4e0150494cca31ff5e61c44",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/replication-lag.md",
+      "kind": "file",
+      "sha256": "20c2681662f72624ba25af82f5865b866afa9784ee103033711e6676244b74b1",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/mysql/references/row-locking-gotchas.md",
+      "kind": "file",
+      "sha256": "49b997df3f3a5e1a88b8a9cc2625eb9a8b2ae418924c5f422147589f13584546",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/odin/SKILL.md",
+      "kind": "file",
+      "sha256": "fc01a2701539a31dffc85b202e0a5f198962119b51002fab2649324ad197ed23",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/odin/references/foreign.md",
+      "kind": "file",
+      "sha256": "233202d49e3e5b09614de08666d4b54d7a67c0496af3651d74e60e0c4aaf1632",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/odin/references/toolchain.md",
+      "kind": "file",
+      "sha256": "f988df2e8c91fbd15ebf6765c485da5718ed888ac63c77e00a8680d5d4f59150",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/SKILL.md",
+      "kind": "file",
+      "sha256": "f64f17253d3b74da106027701fc2f0ea385d4cdaf28ff80115265b9fd307c358",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/backup-recovery.md",
+      "kind": "file",
+      "sha256": "1566f8228c6ed534bb601be0327db282d855da0fa1dee4fffc73473adc6bc3ff",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/index-optimization.md",
+      "kind": "file",
+      "sha256": "e75a4182adc7e014bd5c689bf605afd56c1e36db539cfee1e73c0cf0608be1ca",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/indexing.md",
+      "kind": "file",
+      "sha256": "f3e084e47d737f02b8d5eb7ea37a02bedca9de5d9a473267a032f198cd4cfa23",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/memory-management-ops.md",
+      "kind": "file",
+      "sha256": "4dfa3b0bff0dcb48fdfc9de7e467af0ee9468aad900002cc30b778a816320f50",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/monitoring.md",
+      "kind": "file",
+      "sha256": "e861a4f56e1f55d4e8c548bd28b062414c191e722315cf792cb4bfcb254a9746",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/mvcc-transactions.md",
+      "kind": "file",
+      "sha256": "79b54556ad300b8a0fda9285b0a46406c1fe979e791413bf1284ddd275f54bd8",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/mvcc-vacuum.md",
+      "kind": "file",
+      "sha256": "14b53eff17097d76795dfe69830fa68e0e4962d6f3fba06eb3d6034118dbc005",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/optimization-checklist.md",
+      "kind": "file",
+      "sha256": "7babe582af123bc5e9772cb4c311914093a07faf3a18aa4d0ff8f85abc673c99",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/partitioning.md",
+      "kind": "file",
+      "sha256": "67a77fa1564cd24acb839a746e19ff2d8f05f9b57b4707118cf88497faec0136",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/pgbouncer-configuration.md",
+      "kind": "file",
+      "sha256": "37916f7c21605ae02862a18e7e29cbcbcf4aa9076cb913c4032af8fccbd34ad6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/process-architecture.md",
+      "kind": "file",
+      "sha256": "b5410ffe98342c19ada7452d1bb8adf95cccb40274f9d0373557299be848ee6a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/ps-cli-api-insights.md",
+      "kind": "file",
+      "sha256": "e8ebc527a2645bc7832c95643c1dcc33f31da736b9109abc3785411dbd8b2abb",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/ps-cli-commands.md",
+      "kind": "file",
+      "sha256": "b3275636a30ef226bfa34cc00f8f01dd115b56fd0a84edf34f0a11649d3537bc",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/ps-connection-pooling.md",
+      "kind": "file",
+      "sha256": "1b71a7e4b689afdeddc773184cc8793f393f3513824887cf1d7bc091b83f0f88",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/ps-connections.md",
+      "kind": "file",
+      "sha256": "e166e515a5192ba0eedadffe88f5560f74c6c5c09239d3e5210dec28fa63bc4d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/ps-extensions.md",
+      "kind": "file",
+      "sha256": "aacf4e60280ecc9503f4bf8fe7d5c9147b6742f585b795d75972e78083197b62",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/ps-insights.md",
+      "kind": "file",
+      "sha256": "88b94e93455e0fdbcf03d3d2adf55b9b7a887a7b697f65fe13ef937e1411262b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/query-patterns.md",
+      "kind": "file",
+      "sha256": "428c8567060aa256140eef9c8034ecd1917699b43baa7945425aa501565fed82",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/replication.md",
+      "kind": "file",
+      "sha256": "fd80d3758516e3faf9334df9592846ea933a57fbc88d14b9539ddfba47e4f763",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/schema-design.md",
+      "kind": "file",
+      "sha256": "b026713818c2ce7f01c31194a7f775d2884a1189a0b721d26b99d7552848eaf0",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/storage-layout.md",
+      "kind": "file",
+      "sha256": "6900ec097a4a5b4724ce676f83e8abf76333c120789fc61b5dbb61df04600262",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/postgres/references/wal-operations.md",
+      "kind": "file",
+      "sha256": "cbb16e2752f6150aff256df707869ac2b9133618378786e56de8a104375ca37e",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/python/SKILL.md",
+      "kind": "file",
+      "sha256": "faf4b4cc28c20e7d5578e7d95c5c1f96afc5d89143f4cd548bbb25a96453da46",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/python/references/astral-tooling.md",
+      "kind": "file",
+      "sha256": "5bc8bcb4e3a50f05a7fe996797e612dbb2a34e5e1ee5d43f70a061fbf000337a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/python/references/packaging.md",
+      "kind": "file",
+      "sha256": "b511431217562a86f55793542028d52c65c8f80c475711cb4524f5eda587fcf9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/python/references/runtime-upgrades.md",
+      "kind": "file",
+      "sha256": "1a07ec73d7b746df79c93900a758a621726bdc300551961e96cdcaa6da70f9db",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/review/SKILL.md",
+      "kind": "file",
+      "sha256": "b41ccd59bbb4b8adacbeca6568cfb4b8ce9cf2a5d25f3280c254bbcb06c4fcd2",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/rust/SKILL.md",
+      "kind": "file",
+      "sha256": "ba844f0cdbbc2900605e13e0fa86e8d487d5b62d4801a3f2b51bf1ed8f021210",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/rust/references/backend-stack.md",
+      "kind": "file",
+      "sha256": "e5a06bf3707a59d1d3fb374e72444af3838a3a4890feb0bee1016de306c02d16",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/AI-AND-LLM.md",
+      "kind": "file",
+      "sha256": "7335a95c43554eadefcf03ece639291bb0e038c398a179299e3887ffe06bd2ef",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/ATTACK-CLASSES.md",
+      "kind": "file",
+      "sha256": "3ee4f00c6e8c9dcf6dd02dd5ac2a4ceb322e2085f3e9fbe79cf0c6330bc7ef83",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/CLIENT-SIDE.md",
+      "kind": "file",
+      "sha256": "613f6b98f86083e045525c5b60154ffdab122bac35f1e05eb17488e6e453370c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+      "kind": "file",
+      "sha256": "3c80f3088be22345e07b057c056d6ed99fe2b0304f794398964f7ccd5a496ca3",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+      "kind": "file",
+      "sha256": "307dcb3e24d292715c4a041190e7bb135646a37eb6187619ae01d000a634a4ad",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+      "kind": "file",
+      "sha256": "58eae8ee0ca6a46611c501ec5a3ab47fdff88dd7db0d8d74789bbf8bb19d8cb2",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/HUNTING.md",
+      "kind": "file",
+      "sha256": "71c121decea1322c47c718f6e110f1a892980bb4266bd7ac55ef043a213ade09",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/LICENSE",
+      "kind": "file",
+      "sha256": "e598e694aa506650c7192d5ea3be0e50aca0d356ea00551c53429f0b01eb6391",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+      "kind": "file",
+      "sha256": "7c8b0dccfb35315cca2455509674d49632b2fe37e1f3aac16c1a496a7e9924a7",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+      "kind": "file",
+      "sha256": "8b73816fa5b3697c9c40977f0c836b40f01d6e81929ff2720fe83ce089e9a619",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/RECONNAISSANCE.md",
+      "kind": "file",
+      "sha256": "02ca887aca84de8ae137f1891bd2f0a54f28d3fa6da92a27f54734382b3381a2",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+      "kind": "file",
+      "sha256": "4326fab5c92a0b4c420a70196254040105cd794026562130b59bf1a6db3e4baa",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/SKILL.md",
+      "kind": "file",
+      "sha256": "5e3e96a1e438d8f35fef0a1e38f02d4f00e2bdf910401b7dfe00e6779c6dac85",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+      "kind": "file",
+      "sha256": "f372e919940e335468ba1ae09f99026c3986a345f7fe26f8068f132e199f52a5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/VALIDATION-AND-REPORTING.md",
+      "kind": "file",
+      "sha256": "b892470cb89bb31f33403e050d4bdfbe2cdaef940ade1496fa65e32b2e129449",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+      "kind": "file",
+      "sha256": "4f3066dffa23c5635859187be9b96c32f2aff29a688186b91ff0c63e47d62b5c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/report-schema.json",
+      "kind": "file",
+      "sha256": "6575c9de4a62255699ea052ebf9a49ebfb373a32891bcd89af6f55cc84b35519",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/validate-coverage-ledger.cjs",
+      "kind": "file",
+      "sha256": "2eb280bd2e33c002916f86db9b29f9edfedb6454e5db973c766290465b868ac8",
+      "mode": 493
+    },
+    {
+      "path": "home/.agents/skills/security-audit/validate-coverage-ledger.test.cjs",
+      "kind": "file",
+      "sha256": "cfb9df26b03469a4279a70e7664a2a5434dd6f8c2c204e91f9b0aeb9dd71e648",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/validate-findings.cjs",
+      "kind": "file",
+      "sha256": "e85f232e36bfac0f866f244da50376692d6b45c690beadcb00608b0e6c8b5283",
+      "mode": 493
+    },
+    {
+      "path": "home/.agents/skills/security-audit/validate-findings.test.cjs",
+      "kind": "file",
+      "sha256": "b92001117a92c4161d43777a0ba2fa182a8a4d97f2304cc8c0cee5331497b73b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/show-me/SKILL.md",
+      "kind": "file",
+      "sha256": "745e62f0456e02f7b23e4f0ddee1a0bb884c420948b15219da8ba49daac23e45",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/socratic-tutor/LICENSE.md",
+      "kind": "file",
+      "sha256": "92cd3e89e1331afd684eef3d4e98c3e53259f572cc57667b63da223f61ecbc84",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/socratic-tutor/SKILL.md",
+      "kind": "file",
+      "sha256": "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/README.md",
+      "kind": "file",
+      "sha256": "86b5933dbc8cd767a9194f0757258261d9c61dbc919c8d8d7321a0a4ed3f2870",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/SKILL.md",
+      "kind": "file",
+      "sha256": "ec154e3f2df0ce4018be74aa287b59596031617f939c3b4e5ef49a4f10ce6a66",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/references/astro.md",
+      "kind": "file",
+      "sha256": "6e2faeba9bf9ad24c062c6a723dc37c74644e5843dd7a06164999240e83d7a96",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/references/hugo.md",
+      "kind": "file",
+      "sha256": "5bc91dca7264de9bcb163d4c8e21a20d64afcad7becdd69926f9c7a09d1bb05c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/references/nextjs-app.md",
+      "kind": "file",
+      "sha256": "a8e10a569937efd076c3f32f37b48a8083c8c52918c9aa309b770d35d5a03273",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/references/nextjs-pages.md",
+      "kind": "file",
+      "sha256": "f6fa729155fa682f6c77b157cbb75492caf172f7451bcc889bc417441a3f02a5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/references/sveltekit.md",
+      "kind": "file",
+      "sha256": "da8dbe10014a0a94d25c51e80010ffd4fb5f0719caa7226c42b9dacb3ae8933a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/references/vanilla-html.md",
+      "kind": "file",
+      "sha256": "bb01ca94b0e942c0e329c2fcaf50d0c5ff846f1ae166aa6d654d4c962d48fa9d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/scripts/auth-probe.sh",
+      "kind": "file",
+      "sha256": "a54d7ab1f6e6ac98a6aeb45498d7bb3568d173669d2d3a7c6a08b56ed2c20182",
+      "mode": 493
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/scripts/persist-skill.sh",
+      "kind": "file",
+      "sha256": "804081c7460d617b31a7bfc110030bd98c356f5781a8bf46f7d282e531499aa3",
+      "mode": 493
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/scripts/validate.sh",
+      "kind": "file",
+      "sha256": "45af59068104650ac8b247cf2059d985fa17960d9c2f3d867287fc296771de81",
+      "mode": 493
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/scripts/widget-create.sh",
+      "kind": "file",
+      "sha256": "ebc3ef13ef99f4f6f93400ce66ffc3848c1913aac0cb0876470c6378cf1d9fed",
+      "mode": 493
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/tests/test_persist_skill.py",
+      "kind": "file",
+      "sha256": "4f056e24454c166c289edac2dc07fb46032bb2b091a8f4cc08f7264be3bdb756",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/turnstile-spin/tests/validation.md",
+      "kind": "file",
+      "sha256": "6c6be1c540997fd1d56973bd11dff92856c4256090886bfe9a385e51058fca53",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/unslop/SKILL.md",
+      "kind": "file",
+      "sha256": "f5247b7923f0c0b387e31927db581f8926eda747ee7c55b6ab1b86330e6222e5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/SKILL.md",
+      "kind": "file",
+      "sha256": "de7f6dc86d247a148fe2aa71a363867ca1bde458b071189573d750589c00f079",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/analyze-db-mongo.md",
+      "kind": "file",
+      "sha256": "52e4470b5893563d6a02411a005d8434e0d7668a0c53e188f8b542bc8f4bcfac",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/analyze-db-mysql.md",
+      "kind": "file",
+      "sha256": "281e01c4cac538c7aa0ed90b3e5e0517fb5fa95d9ec8be0db03befdc7232a799",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/analyze-db-postgres.md",
+      "kind": "file",
+      "sha256": "8c71a39dac66ea434b11b315b1df1363f07927768bbf5c5298387aab231f44ff",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/analyze-db-redis.md",
+      "kind": "file",
+      "sha256": "5cc56fbf787b8c1a87641c72f4fd48f1c513d38726dc501aaa3575496afcffc0",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/analyze-db.md",
+      "kind": "file",
+      "sha256": "15062ec729ca6102a6b72c97940a5cab4a74e59fdc9754e61725904508caaf20",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/cloud-agents.md",
+      "kind": "file",
+      "sha256": "431169db5618653f1fbacd91c19a4fc1505ce0e3309f0dc1b72b6bd28b77042f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/configure.md",
+      "kind": "file",
+      "sha256": "c16ae79625f56295feee445e7fbe7e012d138d1cd97cd9ff2a68252c87c0d5ff",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/databases.md",
+      "kind": "file",
+      "sha256": "badf2bfc0924074d1d40956a0363d5bbc607b6b8199ab4696cf8b96c047913a9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/deploy.md",
+      "kind": "file",
+      "sha256": "98c7dbf9b0632c01182d084e3f4e0623e2d5b2003990beec3901fe8f0b6d345a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/feature-flags.md",
+      "kind": "file",
+      "sha256": "2385092bac17589fe4528942e732f1dabc47da27486f7d6941b8fbea4357f8b9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/iac.md",
+      "kind": "file",
+      "sha256": "78a2603d31e6bf6b9ad0fe077c3e17eb68c942f167f79f80f68cf15fe8a96a27",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/operate.md",
+      "kind": "file",
+      "sha256": "ce9c4b7a7c80be19ff8e8bfd3c7a84e60a44e2070325deebc4771f352a3041c6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/request.md",
+      "kind": "file",
+      "sha256": "4fb17ecbf4f6353091af26f234efe86644b5e52660818ac50284649fadecc120",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/sandbox.md",
+      "kind": "file",
+      "sha256": "4d82223eccddcc85bbe8027c1088d2928fdcb384124f09f394d5414641b9f004",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/setup.md",
+      "kind": "file",
+      "sha256": "0f7a7f52cba0d4109190666b86485c5c2d38bb18b6e865ac56e850e05626c3eb",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/tracing.md",
+      "kind": "file",
+      "sha256": "4e401da1d11bd616ceb84ac4f4b9606711177e9a25a68875530049310c29196b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/usage.md",
+      "kind": "file",
+      "sha256": "428b33b231fa3708bf1e60dfa9120962ff5d8afa73af5f51c5b3d956eef6463e",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/analyze-mongo.py",
+      "kind": "file",
+      "sha256": "0ad9ded1dae89afc32959c13861234881a2df47199d3ad12a940ce2018b6088a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/analyze-mysql.py",
+      "kind": "file",
+      "sha256": "daf7c87434326c3e3c9af644a76a3d3602bb8cef24a51da3e957763ee4b1e2b6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/analyze-postgres.py",
+      "kind": "file",
+      "sha256": "4fca72278e9e6135b79cbc58d7d4b2ff1e1c57c0fb31ba1e8cc5954d280fd97f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/analyze-redis.py",
+      "kind": "file",
+      "sha256": "42a24cef643539a6dc5815d28e84d20dfd6439015d0f086dfd7aafc4786a71cc",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/dal.py",
+      "kind": "file",
+      "sha256": "fe74d383242446c04c8b60bd3ca89441f2d9fe56ee5ceb8493d5c0b5cc30e640",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/enable-pg-stats.py",
+      "kind": "file",
+      "sha256": "eea271c4eb7e794920cfee2a5ba98c892ae75b9d126522d9b79f315d1e7058cd",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/pg-extensions.py",
+      "kind": "file",
+      "sha256": "443b34c6fe7418090e426a8830062106f4f89309a754c684d7b9e720e443fc9d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/railway-api.sh",
+      "kind": "file",
+      "sha256": "45e9f397ed733f6f3a0e55476d0824eff86b30371be2699c55ffbefb3b28b9b0",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/visual-pr/SKILL.md",
+      "kind": "file",
+      "sha256": "89df56774d8ec522bd0d0f03cd553dae5d70bff9364749874b5a0c0ae390eec0",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/visual-pr/references/describe_pr_final_answer.md",
+      "kind": "file",
+      "sha256": "dfc26d73c816e77010c87218ac0f03b41038938bc889ada5c90dc95e414c9d39",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/visual-pr/references/pr_description_template.md",
+      "kind": "file",
+      "sha256": "42d449ef3dd4e170fc193d9ded447c281bf467e2bb7f6630bb1683220357c378",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/visual-pr/references/show-me.md",
+      "kind": "file",
+      "sha256": "968f25af5bce778c06826f5bc4540631c3eab3e067be0fe48b48552cc1664a1f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/vitess/SKILL.md",
+      "kind": "file",
+      "sha256": "b18556de36589991d81b2c5d54adc5d6e877084299b6b1313ab0ac99c84e6d9b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/vitess/references/architecture.md",
+      "kind": "file",
+      "sha256": "4e17e2b933d52ed3cbea19be1630a3259cf849201008f3fcd677f28e7eb6401f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/vitess/references/query-serving.md",
+      "kind": "file",
+      "sha256": "db9b97bbfda8c7915e72a2524e0bcdec5edd27128aeb5704b667f411759c7f39",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/vitess/references/schema-changes.md",
+      "kind": "file",
+      "sha256": "1151ea07055918ddf0b626e21bdd11c7e8e52a593e0345888f2f70fd9f83b20f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/vitess/references/vreplication.md",
+      "kind": "file",
+      "sha256": "1157cb5b1bbd21a15c15cb27f8ef600112eabc499cb580cc5d051b08cadf9b88",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/vitess/references/vschema.md",
+      "kind": "file",
+      "sha256": "110364fd0961d3a10f8c3fa57496632ff9356e1a7e348001c86938e454adcc31",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/web-perf/SKILL.md",
+      "kind": "file",
+      "sha256": "79c531e95ca4d96a7de920c28c127c2c09ec55cd452a92222267d2954580be23",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/workers-best-practices/SKILL.md",
+      "kind": "file",
+      "sha256": "c5a01f86bb11b8f5f48cedcdf78f592f4cd593a43c4a68c4b297ec86f57ebc1b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/workers-best-practices/references/configuration.md",
+      "kind": "file",
+      "sha256": "cdb5c9cd5168231373523332c0e7a5cf8811dc244c48298823e3ccc5eb7157c1",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/workers-best-practices/references/platform-apis.md",
+      "kind": "file",
+      "sha256": "9ca9f5a7a82f92de45d310f5e2ee05aa464ddb7a63a737529caa17fff3660f28",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/workers-best-practices/references/runtime-patterns.md",
+      "kind": "file",
+      "sha256": "704ce8d4ff62c7655eb1d15f804ad566ed2012d11c2086e0d94bd3addb4d2c07",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/wrangler/SKILL.md",
+      "kind": "file",
+      "sha256": "7884f560509c08ac29ee0d3cfe1b5259855fd6790acf0c5292f4d1c54db7c191",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/zig/SKILL.md",
+      "kind": "file",
+      "sha256": "124f7380cfc293972eb0aa2b872ce2280c899d3f5e5577d550fada0e9639ac70",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/zig/references/build-packages.md",
+      "kind": "file",
+      "sha256": "0075689c50faa03e87c7d6c9396fbf115459601f7f037050eaf5579a706522bb",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/zig/references/comptime.md",
+      "kind": "file",
+      "sha256": "74f0dcd348dd5ee9e9411699e87ed89d1c327dff15b4a48673ff5a5e9d2003f3",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/zig/references/ffi.md",
+      "kind": "file",
+      "sha256": "da77074b1eb5f88b9a46865fdc90905a842a8d6f9e36df88c004b62bf63027c4",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/zig/references/performance.md",
+      "kind": "file",
+      "sha256": "1b1ab11bf2451433d73aa7777339a6a3cc731e16eb79ac68090297616712e748",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/zig/references/toolchain-changes.md",
+      "kind": "file",
+      "sha256": "6d3dd121e7f6f21c4dbea8fd3f998f0d69e1b1b080547bd3398d052184e88959",
+      "mode": 420
+    },
+    {
+      "path": "home/.bash_logout",
+      "kind": "file",
+      "sha256": "4330edf340394d0dae50afb04ac2a621f106fe67fb634ec81c4bfb98be2a1eb5",
+      "mode": 420
+    },
+    {
+      "path": "home/.bash_profile",
+      "kind": "file",
+      "sha256": "cd307ad8f1ad2aa08fc8515048046b5a8a5bf220e53fb7fa0ae7cd2b8ccca8bf",
+      "mode": 420
+    },
+    {
+      "path": "home/.bashrc",
+      "kind": "file",
+      "sha256": "9ac9a9800e6059af26a2c3775c121c977c160deb29bb63f7c2c51c84d19a6783",
+      "mode": 420
+    },
+    {
+      "path": "home/.claude/CLAUDE.md",
+      "kind": "file",
+      "sha256": "808ccd0afc0d387230bcaabd54388eab2ba755dcaabb641abb096aa385075c89",
+      "mode": 420
+    },
+    {
+      "path": "home/.claude/settings.json",
+      "kind": "file",
+      "sha256": "e912371d49c4a3dd746cdb6b26ee0a1aa1e33f529c26fff3e028d8c04c438c32",
+      "mode": 420
+    },
+    {
+      "path": "home/.claude/themes/kanagawa-dragon.json",
+      "kind": "file",
+      "sha256": "9372b7697511afbf16353a278050b3ba76f97ac7d9052b440e5018040802192a",
+      "mode": 420
+    },
+    {
+      "path": "home/.claude/themes/rose-pine-dawn.json",
+      "kind": "file",
+      "sha256": "a8090fec61620d8a8024d1307ab82e7ce576a4b84d660944e37eff42d0047493",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/Typora/themes/kanagawa-dragon.css",
+      "kind": "symlink",
+      "target": "../../themes/kanagawa-dragon/typora.css"
+    },
+    {
+      "path": "home/.config/Typora/themes/rose-pine-dawn.css",
+      "kind": "symlink",
+      "target": "../../themes/rose-pine-dawn/typora.css"
+    },
+    {
+      "path": "home/.config/arch-update/trusted.json",
+      "kind": "file",
+      "sha256": "f975c598eafcb624ae37be1d48c07b1f0f0351227ad29187a636cd8bfc28d445",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/btop/btop.conf",
+      "kind": "file",
+      "sha256": "feb7b9853b948dfe41a5a8c3439eb04f36091223b7976f763eaebe9a6cfeb3e9",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/btop/themes/current.theme",
+      "kind": "symlink",
+      "target": "../../themes/current/btop.theme"
+    },
+    {
+      "path": "home/.config/dlv/config.yml",
+      "kind": "file",
+      "sha256": "c9cc262f830341921f69aaed77c6c5f5e8ca151a1488ebb9f4024ce34b29d86d",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/dunst/dunstrc",
+      "kind": "file",
+      "sha256": "3060655df329f6c789a8319deae0aa8787d9d31dc4123ab58b7196e0d14bf0b3",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/environment.d/10-arch-path.conf",
+      "kind": "file",
+      "sha256": "29a49a5b91684901ce3af9d8be02a3f32b596b2d454502032dada9b7275d5ade",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/environment.d/20-editor.conf",
+      "kind": "file",
+      "sha256": "21b12c3ce4aaceb9a011ac3e7cf3d0f57a347055181a87e543f02353a426325c",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/fastfetch/config.jsonc",
+      "kind": "file",
+      "sha256": "7a53bd98be5bba095aa0f11c15292c6d577bd39e2aa0030bdee5af1171984138",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/fastfetch/snoopy.txt",
+      "kind": "file",
+      "sha256": "75d693a8d6ae43ece645f44d946887065a2451db8af735516e1d8098fd437ab6",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/fish/completions/flyctl.fish",
+      "kind": "file",
+      "sha256": "a2e0c6cfb6e2930b8d39a65286a20a5e92a21a912473807c12551427ff97a9e1",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/fish/completions/railway.fish",
+      "kind": "file",
+      "sha256": "ef84107e3ff3cadf1d1511d5738e7bcac7a5143530213b71bef2f1a2fa9c3a8b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/fish/completions/sprite.fish",
+      "kind": "file",
+      "sha256": "185bf354f736b6d0c34655d11c3125d38c5bf8ab159f172b900ea2e60d92e96d",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/fish/config.fish",
+      "kind": "file",
+      "sha256": "dd1499d145071515b4b10ccd4120c52769050a721ba1fa13a689ea96fd258a41",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/fish/fish_variables",
+      "kind": "file",
+      "sha256": "2b580cd9e76b954ff92e7000228ab041939d4a1e32049b900f7ae6c2a3737717",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/fontconfig/fonts.conf",
+      "kind": "file",
+      "sha256": "91624059cc01a496eb120a2cd605bd9aa51eec261e766cf4f374b58a250e4f97",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/gh/config.yml",
+      "kind": "file",
+      "sha256": "df56c485c2b471834d1a7422b12ab4fa09372ad225b2e7affe557a15ac58dc8e",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/ghostty/config",
+      "kind": "file",
+      "sha256": "298b2899216699f1fef10f9fe8f51b8adddab1fb78faf380f5db2b6f2879f166",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/ghostty/transparency.css",
+      "kind": "file",
+      "sha256": "64a8fd340c2bc0924e44e8a9f2551c81d15f6d25a396bae36987f2bdbf281df9",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/git/config",
+      "kind": "file",
+      "sha256": "e5e2aa5c1b30e3d6905a8d74e2d77463c55527c011de1a83663f234c33afaedc",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/gtk-3.0/gtk.css",
+      "kind": "symlink",
+      "target": "../themes/current/gtk.css"
+    },
+    {
+      "path": "home/.config/gtk-3.0/settings.ini",
+      "kind": "file",
+      "sha256": "1412aef66b43a49a6852bbfd224bd8db9039cc7b297e60b7f1a3f112e2841d36",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/gtk-4.0/gtk.css",
+      "kind": "symlink",
+      "target": "../themes/current/gtk.css"
+    },
+    {
+      "path": "home/.config/gtk-4.0/settings.ini",
+      "kind": "file",
+      "sha256": "1412aef66b43a49a6852bbfd224bd8db9039cc7b297e60b7f1a3f112e2841d36",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hokum/config.kdl",
+      "kind": "file",
+      "sha256": "0828dee9fafd13a9e53209c0f259e94cd4f71e20c6cdfef5e4e47fc62601a25f",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hokum/themes/dragon-dawn.kdl",
+      "kind": "file",
+      "sha256": "73ee708f70705fffbc5c075e2ad3359840b2898cdbac623c523cd51d55cff34d",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/autostart.lua",
+      "kind": "file",
+      "sha256": "df8a531a11f1f7121ba2af628e43f5e814b5186cc1a59a180a4599e1b8d6cd02",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/bindings.lua",
+      "kind": "file",
+      "sha256": "c9737ee404942a0e92c8db261992b0054c0d2dbc91e10dabb52027ba0e1c2b3b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/hypridle.conf",
+      "kind": "file",
+      "sha256": "5a060341403acd5649ba21e7e37340eedea23d39287fd7243fab72315ff897b6",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/hyprland.lua",
+      "kind": "file",
+      "sha256": "a7de67b4637defec7dcc436534c852f990157ee839003eb8a69687b8fe29280d",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/hyprlock.conf",
+      "kind": "file",
+      "sha256": "b39a4a4ca60fdbd2a356e36138066cb3e755c1210ad1706660cf3ac9971f89a6",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/hyprpaper.conf",
+      "kind": "file",
+      "sha256": "bd1b1df169a2129697044594e6f899a356097e0ebbbe98f4dd5baaeef5fefbad",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/hyprsunset.conf",
+      "kind": "file",
+      "sha256": "d19b7e47a37736e7148bae430cd3769cbe9cc91c03111a309810445d12bfc1af",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/input.lua",
+      "kind": "file",
+      "sha256": "a8ec8680a61210d229be3cbbc503a794955d1e7755f85ebf0ebeef4dfa1193be",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/looknfeel.lua",
+      "kind": "file",
+      "sha256": "36a20bfbffc1056e1e94f3f8e73e923ebe9778d81a8aef9cd07d20087009ca18",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/monitors.lua",
+      "kind": "file",
+      "sha256": "05881d9bc7c0fdab01a2b3add8c8c1f1f3fc4a6daca7fb4288934e31f676d50b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/scripts/calc",
+      "kind": "file",
+      "sha256": "d5d8ba00455743715f6c562fe11982efbbe33e8f259c70ab4dc83277820a4771",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/calc-quick",
+      "kind": "file",
+      "sha256": "18427eb2b9154280e54879bacf54f638ee9ebd32b791ccdd303fdbb41ba20352",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/clipboard",
+      "kind": "file",
+      "sha256": "6b1713fa0780452851304d24c17e50cdbea74760a2905f750b398d54a04a51f0",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/emoji",
+      "kind": "file",
+      "sha256": "1335f96671a135ce68f867c70aff296e81e445c4d13dab1820d441e4d54e5437",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/files",
+      "kind": "file",
+      "sha256": "cebf7378e44e1cd28baa78effa2fc09e53d862acd671f56a4d7b2e096ea0236e",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/keybindings",
+      "kind": "file",
+      "sha256": "af9877ed675a7f628e1966df9f4a88633942458a7afa006ffa5ba76fcdc10730",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/power-menu",
+      "kind": "file",
+      "sha256": "f48e141db6fa38ad1dceb227232fdbf8266cccb38b69c26b7a7b5e4e31aee6cf",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/screenshot",
+      "kind": "file",
+      "sha256": "bd9250b882eca7c4a40175443a2d58ac6c4243aba6aaee5eb52dca3a7da04aa7",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/suzumushi-widget",
+      "kind": "file",
+      "sha256": "8aab828caafa096effd54a665ed36fce0f62fdb9e053d75704441585a108db96",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/tailscale-widget",
+      "kind": "file",
+      "sha256": "bc344f2cfe40a9a933e4de77838c99cb63e38dce2862892a7f23903847bd0962",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/temp",
+      "kind": "file",
+      "sha256": "d098b9b37fc8f60f7779da5b7fb11351f65684aae2669eb8e14868cbf416d83c",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/theme-widget",
+      "kind": "file",
+      "sha256": "fc670b63b7e9cc63f8cb31089fb157e730123b9407b216d7f84b6566ae32bbfa",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/thorn_status.py",
+      "kind": "file",
+      "sha256": "306e88f497565e41386f5be2fa887c76c314ab584a1148af1bbd20e106b55f80",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/scripts/update",
+      "kind": "file",
+      "sha256": "161f9f16b3c19d7924f5a89e8041908053f85b605d40abf638b734994b10cf69",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/updater.py",
+      "kind": "file",
+      "sha256": "d85ae867e1bc9bda2b6c54aa3f5e8cdea544680d9a9fba053fa5fb369ce6af79",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/hypr/scripts/wallpaper",
+      "kind": "file",
+      "sha256": "de30d372cb26c15e317f68a5dd78076b8b028f6bea527ce59d8724c6cc11a32a",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/wallpaper-picker",
+      "kind": "file",
+      "sha256": "7bb85ba18391853c60aa9ae7095c1105f235f3993bc318512ae6e054faf3a8aa",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/scripts/wifi",
+      "kind": "file",
+      "sha256": "9ca804d516cadab92c98438a4c041ce7e25e073702f53b18bd8204107e0fd977",
+      "mode": 493
+    },
+    {
+      "path": "home/.config/hypr/xdph.conf",
+      "kind": "file",
+      "sha256": "637899cd3926c4b8c758d3cb812cc1e7ac7643aca83a8e5030208234d064c839",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/kwalletrc",
+      "kind": "file",
+      "sha256": "55c4a1666af9a05a57dbe7bf55c7aaa0009a3e40cc97c30741710e6f792b39c4",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/lazydocker/config.yml",
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/lazygit/config.yml",
+      "kind": "file",
+      "sha256": "766a3d42ad63244604a6552d99c0961205beefabd27756f6bace0329768ef71b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/mimeapps.list",
+      "kind": "file",
+      "sha256": "dba297f3b00f821973100a055602b8db800b6b6acf7e2e3d7d22433ba68a246d",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/mise/conf.d/oxc.toml",
+      "kind": "file",
+      "sha256": "44c81bcbe1f36418e5419b860608167b03ddfa5a3e669417f520ff4be3549213",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/mise/conf.d/sql.toml",
+      "kind": "file",
+      "sha256": "a590ca4563dea316a9316ac7505ec515afe1c94169c7ad261e74fcd48060ee22",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/mise/config.toml",
+      "kind": "file",
+      "sha256": "7a66fc9d304303fb395f4673baa3543fada345e557cb9616e8fc90cfdfdb9a8a",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/mpv/mpv.conf",
+      "kind": "file",
+      "sha256": "6a2da7ee02b95c36640b47e1ecb6ed593dde54b6ec814717f2d2aa13161e70ef",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/.gitignore",
+      "kind": "file",
+      "sha256": "f284e46933d658c493bafc852fe1bb46f54e5dbe479c251a739139517d4683ec",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/.neoconf.json",
+      "kind": "file",
+      "sha256": "1819a5b64b71521f214b374bdb3b4dd7531a2b91b881c0803e0029811da7f3e4",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/LICENSE",
+      "kind": "file",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/README.md",
+      "kind": "file",
+      "sha256": "9969960a98455417b5f3781772f01528a64bb450e5f9db57734713ae920bd84a",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/init.lua",
+      "kind": "file",
+      "sha256": "3b2d6e9976a515b7c8df08ed7c7f61a5751e9c08a6ff5579d621b87312c9e2c6",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lazy-lock.json",
+      "kind": "file",
+      "sha256": "67bc3d5ba89c9b8485e5381e11d0b16f6fe3023bb598a32d6ed4ff1c6a93b8df",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lazyvim.json",
+      "kind": "file",
+      "sha256": "1c4c20d9fb274d0b9401adbf0431ce196a7ddaf0875c893ae88f020eaccb989c",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/autocmds.lua",
+      "kind": "file",
+      "sha256": "ccb2b3a99fe03698bdacaf41b98a48126c70fa38eaa1970e14e7309c876a9635",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/kanagawa-dragon.lua",
+      "kind": "file",
+      "sha256": "f98eb216f63311fc487a13a937829712dd84b086da38b48d16a6381e82b4375f",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/keymaps.lua",
+      "kind": "file",
+      "sha256": "660a7d9a603a1b20b9ac13384ee21093f648646d8f4d575c52c5e5d9847f6764",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/lazy.lua",
+      "kind": "file",
+      "sha256": "14653a615b10689aa91915f45c284d07d5e7cb6c5f21fdbbf82c7664b9db4eb0",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/options.lua",
+      "kind": "file",
+      "sha256": "4b10c39189eb2f1f1b0403b7c145a598b0c65e896d886fff9ce3634fbbfa0ada",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/remote_clipboard.lua",
+      "kind": "file",
+      "sha256": "bac8268c3dde4e747772467d6671e626aa4982478551d8fc8ebe1259a4854f2c",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/rose-pine-dawn.lua",
+      "kind": "file",
+      "sha256": "03346addd4a222a6dbe72e993d23582cb709cc900f36334af37fc900d1a09168",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/all-themes.lua",
+      "kind": "file",
+      "sha256": "1f4d26912fb9385fee492c92243671fb79421811d11ab0e9d9a587a975c6d259",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/cloak.lua",
+      "kind": "file",
+      "sha256": "de077cd3acd9ee1079cdd0522bc059d1d3180b23d0dae1bf242a7e92d9a5f31e",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/diffview.lua",
+      "kind": "file",
+      "sha256": "ab03d9d6e2b874562bf4e976c23b7e4e46698433d41be2ffbb074bcc816636d7",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/disable-news-alert.lua",
+      "kind": "file",
+      "sha256": "5e27ebfe77359f9a42a478fb01671962801fbba6846cc72c19c7313ccd8333be",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/gitsigns.lua",
+      "kind": "file",
+      "sha256": "0a9b925621afef0b72d61b2d42e84cbebb51b61f76cf919c194e63953e9ada71",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/indent.lua",
+      "kind": "file",
+      "sha256": "25f421e9a716185cf21e9cb142c011d15c0b2bcf7f52967a76fc0d0d82fa78ed",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/language-servers.lua",
+      "kind": "file",
+      "sha256": "d1b05c5f8df9aa397c1e43e721c389ee91aff0e02ee390c523f5df12f0e956aa",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/omarchy-theme-hotreload.lua",
+      "kind": "file",
+      "sha256": "10229da34e227566753a3acdea62dd896366ccd8d40c34d0d9cf0a2eb342ed8a",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/rose-pine-contrast.lua",
+      "kind": "file",
+      "sha256": "8a22c8a88415e9bf9cf226e6ddc96c87bd70ca0c4dd9fc50f1269004eea22ffd",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/shrek-dashboard.lua",
+      "kind": "file",
+      "sha256": "8a2a6e4239c40b6129a0773fac51ee47789fee059746fa28520ebbdb12207499",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/snacks-animated-scrolling-off.lua",
+      "kind": "file",
+      "sha256": "e3dc59bf119a30f3e4a712c048902350dad188e4ebfd9a718820d3145e43d57a",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/theme.lua",
+      "kind": "file",
+      "sha256": "584143f1730cff1fd0d16a59845dd21bcdfdfab4a88986f732c6e52d80d54194",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/plugins/zz-arch-tools.lua",
+      "kind": "file",
+      "sha256": "9829a7ad0a17e29d75f7f12eef0ed23b23040d2d338f7312b01245d7eb7e0d8b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/plugin/after/transparency.lua",
+      "kind": "file",
+      "sha256": "6e31b917f13e16514ac94ff9270d47f24e76509a3e559ca85116a5aa2d61306a",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/stylua.toml",
+      "kind": "file",
+      "sha256": "59841fbcee7b707144c6a470e96e96e96062d7a59d2e45bac445984d863e1af2",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/opencode/cli.json",
+      "kind": "file",
+      "sha256": "a4c62c31ffb35796f4d3e237d1e3ba78340f2f83e3f080694817c1abb21a5faa",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/opencode/opencode.json",
+      "kind": "file",
+      "sha256": "7fe7d7babcb86e9fe03d72c353f5df936a75830f8c12576d9c95f5e0bf735bd7",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/opencode/themes/kanagawa-dragon.json",
+      "kind": "file",
+      "sha256": "8cb687d1cd2c0d5288d5152177339db04b134636e1a0088b03b1e9f17dbc60ca",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/opencode/themes/rose-pine-dawn.json",
+      "kind": "file",
+      "sha256": "aaa00436b2e2e93e287d538b558666c76576a95c21516dfa9f7d2b194f20897c",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/opencode/themes/solitude.json",
+      "kind": "file",
+      "sha256": "5d1fde1c9bc6cbc76ac28c005f843214a86e6fcec156726bd4d34762c32d76dd",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/pavucontrol.ini",
+      "kind": "file",
+      "sha256": "df7660ea8b7735a05b467402c9bf809cffb77af378d329123424c11d2be85439",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/restic/excludes",
+      "kind": "file",
+      "sha256": "6a25b35958ca11a735aed13007dcdd0453fc2f8e4dd1b6377100d5e188a29639",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/starship.toml",
+      "kind": "file",
+      "sha256": "bb7412da9a10f70d817692ee9bef7400f6ccec2199594b5fb4ecebde76e59453",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/systemd/user/dunst.service",
+      "kind": "symlink",
+      "target": "/dev/null"
+    },
+    {
+      "path": "home/.config/systemd/user/home-backup.service",
+      "kind": "file",
+      "sha256": "fd7ae7c130cec4d14c82633f1306bd95e2356da1779b5f59113c5b2f836212ee",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/systemd/user/home-backup.timer",
+      "kind": "file",
+      "sha256": "3d9a55a0bf32ef1048b70b42aa498455e7aa3c95141fcf9cf0eabbce472b1e33",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/current",
+      "kind": "symlink",
+      "target": "kanagawa-dragon"
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/btop.theme",
+      "kind": "file",
+      "sha256": "1e37a0ebae04e1087717f6da227f85130735a69b1182327574a9ee4541782689",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/dunstrc",
+      "kind": "file",
+      "sha256": "3060655df329f6c789a8319deae0aa8787d9d31dc4123ab58b7196e0d14bf0b3",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/fish.fish",
+      "kind": "file",
+      "sha256": "f5d169777c9eb6e6256ac6b789c7d7002152c486cd64df2e2e5c870d61e94096",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/ghostty.conf",
+      "kind": "file",
+      "sha256": "8ad28e90e9324b02eb6ee45f57f07276d4587184b4b0aa885c9db75df1c69279",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/gtk.css",
+      "kind": "file",
+      "sha256": "cfe39650f51aa35e73da0fe59042d4d99925b3877c705a56fcdff66ee7d64e5c",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/hypr.lua",
+      "kind": "file",
+      "sha256": "1cf543c4874636d5c152e2a9cf6d8c3787aa079f941219269639df8b3e694444",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/meta",
+      "kind": "file",
+      "sha256": "2f95f24d8cc29eb5e0304f7dab7d26a3259235f459e07e851eb893b9224ac891",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/nvim.lua",
+      "kind": "file",
+      "sha256": "f98eb216f63311fc487a13a937829712dd84b086da38b48d16a6381e82b4375f",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/obsidian.css",
+      "kind": "file",
+      "sha256": "3108507712ba2f9ec4c17a349902db85f9834f5e526ce576ceb60238203eb34c",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/typora.css",
+      "kind": "file",
+      "sha256": "60994c7a1b8990fd21d43b0e8e31ec43a29f89ea5c2b611e78b9d6741271a64b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/vesktop.css",
+      "kind": "file",
+      "sha256": "9babb0c421551972a8a9780b252d400032afa7727d6a135dc5db6177cb968b92",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/waybar.css",
+      "kind": "file",
+      "sha256": "f2faeeef43ce190400b7df745b7ca8e8b68c9812a6c5812aa12510e58c169293",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/kanagawa-dragon/wofi.css",
+      "kind": "file",
+      "sha256": "462d3f84dc3b7ccc51dab27afa9e42c59736410ad9be910f83bb9b2464846c57",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/btop.theme",
+      "kind": "file",
+      "sha256": "c6e2756b69905c179984ebc3a844e9ef13469c5532f262cb15541f2e41049cf5",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/dunstrc",
+      "kind": "file",
+      "sha256": "096c676b6a849d586107019b91b49a71f903075a71991129368d62b683e9a1c5",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/fish.fish",
+      "kind": "file",
+      "sha256": "ccd44da27a6c10aeabbf70ba817b6f1193506a0351182680912619ca29742d61",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/ghostty.conf",
+      "kind": "file",
+      "sha256": "f65b500cfef324ad6dcab5cec5ce28cd837cb7954c48423ad72f75e0720af229",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/gtk.css",
+      "kind": "file",
+      "sha256": "d3b8788a6f7e604ff31edaac72d02f5762db705151d55f164dda5e0d84478802",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/hypr.lua",
+      "kind": "file",
+      "sha256": "ad5027784403ae29f12f634189f018250733e4144f3871b15864916dcbe8cc4e",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/meta",
+      "kind": "file",
+      "sha256": "22a1c527a60604c900a1ac8de3dcb1acbf222a1804b2acb94603b50f2f8834f7",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/nvim.lua",
+      "kind": "file",
+      "sha256": "7f7970b2a534bedf396aec8156156c58a48cdf4d0085137164e48732aa1ef033",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/obsidian.css",
+      "kind": "file",
+      "sha256": "386e0b3eda3addd60b7f825af171df077486d970a6b5473f3bd7e2eed272473b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/typora.css",
+      "kind": "file",
+      "sha256": "7d5d8c3fd36d3fa40287a17121350db9723f32fcc29863528fe08576e32cad33",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/vesktop.css",
+      "kind": "file",
+      "sha256": "54f64fde7b5bd9273fc3a4ab34494a414df8670ac2385ead568325dfd24cb5cc",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/waybar.css",
+      "kind": "file",
+      "sha256": "387037dd692107164ad039cc5b46cc5c8cdc8142a3c3b61b39c96ab564059c55",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/themes/rose-pine-dawn/wofi.css",
+      "kind": "file",
+      "sha256": "d51dd4db7c3d77d313c229d5ebcd75016369d45cd051d10d3ea068d2da2f7974",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/user-dirs.dirs",
+      "kind": "file",
+      "sha256": "426797e7bbbba9ae48a9d7acd35d455215494fe8bc1225db2995c93201fff8ca",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/user-dirs.locale",
+      "kind": "file",
+      "sha256": "674ac4b0bd40c5764a1ddf4e0119e9b4ee02f743211eefcf7b27c932a4831a4b",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/vesktop/settings/quickCss.css",
+      "kind": "file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/vesktop/settings/settings.json",
+      "kind": "file",
+      "sha256": "0c617a15068eb00b59c51cda9eaec27cd26f67ecd6a2d02f297fc6dce0147d2d",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/vesktop/settings.json",
+      "kind": "file",
+      "sha256": "0cbfcfb8b6e47ab3c5fc58debbb1c39f685a002854a24fb0a28b235bcdaf35ce",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/vesktop/themes/gruvbox.theme.css",
+      "kind": "file",
+      "sha256": "17fa43f642af04bf1ede52c4408af7a5b6d853897b7e5a11b531a14835875623",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/vesktop/themes/kanagawa-dragon.theme.css",
+      "kind": "file",
+      "sha256": "9babb0c421551972a8a9780b252d400032afa7727d6a135dc5db6177cb968b92",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/vesktop/themes/rose-pine-dawn.theme.css",
+      "kind": "file",
+      "sha256": "54f64fde7b5bd9273fc3a4ab34494a414df8670ac2385ead568325dfd24cb5cc",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/vesktop/themes/solitude.theme.css",
+      "kind": "file",
+      "sha256": "92d255d4b74f7609373ab2e3d2522290f945d3955a3b1646288b2166b6783f0e",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/vesktop/themes/system24-current.theme.css",
+      "kind": "file",
+      "sha256": "9babb0c421551972a8a9780b252d400032afa7727d6a135dc5db6177cb968b92",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/config.jsonc",
+      "kind": "file",
+      "sha256": "3c76fc83a434745e83b1aaa3c2b7af9696d539f94c62189fdd15964d385810bb",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/kelou/alert-symbolic.svg",
+      "kind": "file",
+      "sha256": "349a548a98084fc18d64ab259508985c270b7950f0c512ad6a25596d86f08868",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/kelou/drop-symbolic.svg",
+      "kind": "file",
+      "sha256": "60f098e50fccf87f13df7cbbc85ac549ba556139e05f80414619a1b06ff81914",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/kelou/kelou.css",
+      "kind": "file",
+      "sha256": "bc3a4bc5eb118a91f6f43348c7e56d198adbf11c5e305aae67dfde79aa4929e1",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/kelou/pause-symbolic.svg",
+      "kind": "file",
+      "sha256": "e0a432cf1903fc9bfe1f7b93a185cc912125f6ad4b750c2cbb843b3306088d00",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/kelou/sunrise-symbolic.svg",
+      "kind": "file",
+      "sha256": "8cc3e7d24d13101e367a73e3e88e5c46dc59a1bf902885caea9ecb82870545b0",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/kelou/tea-symbolic.svg",
+      "kind": "file",
+      "sha256": "029fbd87a3d337bf9a8afcaa37fea8dcfc9858093009de1ffe2413a282839311",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/waybar/style.css",
+      "kind": "file",
+      "sha256": "f31e04581eb07d4d8d82f6def126ea17a93987fdccfb90cf0f2e876b3bc1f157",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/wofi/config",
+      "kind": "file",
+      "sha256": "59a86a18baa4818326f5db3972bce89e186eb9b316263b6e8328358c154bce96",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/wofi/style.css",
+      "kind": "symlink",
+      "target": "../themes/current/wofi.css"
+    },
+    {
+      "path": "home/.config/xdg-terminals.list",
+      "kind": "file",
+      "sha256": "7303fa8d1d74eda73cf5fb4c90183a8608c191bb80d7fb9d96ab60f9df06022e",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/zed/keymap.json",
+      "kind": "file",
+      "sha256": "4b8f2683c8d09f9f59cff6ddfdbcb7be0bfe775d4300bab33e696bd839335b96",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/zed/settings.json",
+      "kind": "file",
+      "sha256": "acef718b9014213fcb816333f5112391a7dc84cfb679c6475e5bceaee03f3faf",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/zed/themes/kanagawa-dragon.json",
+      "kind": "file",
+      "sha256": "a158b295e3cf661828fca0c2c314970aa06ce951329c2d7d93df47ff606a5822",
+      "mode": 384
+    },
+    {
+      "path": "home/.config/zed/themes/rose-pine-dawn.json",
+      "kind": "file",
+      "sha256": "f4d9237bd1fc7709343956f38e2eed6c4ab1f899562807e4b6d77a0c65326f08",
+      "mode": 420
+    },
+    {
+      "path": "home/.gemini/config/skills.json",
+      "kind": "file",
+      "sha256": "2c6c1f788fc79e736621750950986d6c45ec3b5d7273772efcaa8f5889e9467d",
+      "mode": 420
+    },
+    {
+      "path": "home/.local/bin/air",
+      "kind": "file",
+      "sha256": "b9d0a7013c803f0536dcfe09d172a3e276b602f4f895e67fb5ecdb8860ce8ca8",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/atlas",
+      "kind": "file",
+      "sha256": "e5f810186a2a8ce1149e7edbf0347d4bab2241e284a32d453ab05a3ec35a55f0",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/cf",
+      "kind": "file",
+      "sha256": "1f3daa017f3c3e24ac8bd1286122dafff9f46b6de5fedfd407ec781237143e86",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/checkov",
+      "kind": "file",
+      "sha256": "1fde7327dcb57d40dd9d7f472b479bb7ab917817b4bd872564489a0e7bf48d10",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/claude-skills-sync",
+      "kind": "file",
+      "sha256": "7392f2ff7e25dc3a2aa42ac7ec64f8fb51d6d99afd92bad36b3a6e3f2810c10c",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/cloudflare",
+      "kind": "file",
+      "sha256": "51147f93db89ec1f143043fa0768013cd139c7a615e2dce8aa46493e14ccf4cf",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/gnome-keyring-start",
+      "kind": "file",
+      "sha256": "a9da83446fa952c70e7d8fc91763387e47f7f0e4294db6bb37c8b41dcdc48ad5",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/goose",
+      "kind": "file",
+      "sha256": "5dafb5506be23a237e27cf3fda7a0d1ad27bcdf55dc64f6ee6cc46cf4efccfd3",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/grpcurl",
+      "kind": "file",
+      "sha256": "827bc712bbb639c789d28303381cc3f5de4b9e385c997532966f7ba27e58ea2c",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/home-backup",
+      "kind": "file",
+      "sha256": "189c8bae6cc89221d03ad68580fbf405ddb75198da63a810f15cb17891109b9e",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/k6",
+      "kind": "file",
+      "sha256": "c44d6e54b3cba9d9c888f3e8d8d8fd70311e15bb0da55b544d96ecbdd5df16a0",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/lazysql",
+      "kind": "file",
+      "sha256": "86a63f5542959dcac07800f3813ba96d398e7be5635a2f112b7bb9b8bd8547be",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/oxfmt",
+      "kind": "file",
+      "sha256": "1f06772213c51dea70eb64fe074a5bbbd3e4d29075351d60010412a2483887a5",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/oxlint",
+      "kind": "file",
+      "sha256": "d50b950e529ce0f1c82f337d898f4e47260c116cac187501dec5382174058b41",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/pscale",
+      "kind": "file",
+      "sha256": "ad6a88e978489ce3e724607bf181f701ed5453ec5e6b5a0a682aaf0d2f876817",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/task",
+      "kind": "file",
+      "sha256": "17218a751b2ddea9a5d840ff201989e4165e46a3481b0805c7c106d0794ffafb",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/terraform",
+      "kind": "file",
+      "sha256": "a1251f28a1b5dc00817a96e98ef8b563c752fa53097b3be79a54a8def35c0e00",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/terraform-docs",
+      "kind": "file",
+      "sha256": "10e6749c82be7a0e5ce5d784cf420c1f98d02eb3322b032ff45ecc5938420bc1",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/theme",
+      "kind": "file",
+      "sha256": "138d18eb3c19ec18ea3a0cbbe5c1e0c60d6c9ddb6b234521399187dacf23efd6",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/update",
+      "kind": "symlink",
+      "target": "../../.config/hypr/scripts/update"
+    },
+    {
+      "path": "home/.local/bin/zed-wait",
+      "kind": "file",
+      "sha256": "6f9ec38924aebc80a69ad134ddd1725488e5a2795f2e997667199b3b66d3c37e",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/share/helium-fonts/apply.sh",
+      "kind": "file",
+      "sha256": "eb0366f3943aecf20350dec6ce3ef0c2146ea5196681a46d0495f78250cb9ee6",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/share/hex/settings.json",
+      "kind": "file",
+      "sha256": "9dd2c3b12c8df7568a38b2e29777f7189fe6a90f9924ac2d84f4ee9526b193a2",
+      "mode": 384
+    },
+    {
+      "path": "home/.t3/userdata/settings.json",
+      "kind": "file",
+      "sha256": "05e57d6e1ed3823b2d46d9bb1f80b28a353b6787a41bb495d4c2603145c859b8",
+      "mode": 420
+    },
+    {
+      "path": "home/.t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json",
+      "kind": "file",
+      "sha256": "410cdd5a5c7c1db2f15da10621bd770c2f648383ebca785131325f2d46847719",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/greetd/config.toml",
+      "kind": "file",
+      "sha256": "c75dc0311b830ef08f3b87a074a3b2dceeaaed1de856eee4c01064ec439c2bdd",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/greetd/regreet.css",
+      "kind": "file",
+      "sha256": "808cea4f3e4a5a7f97cd71a6873597f816b1d55000d77295168d81a2a9ee6377",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/greetd/regreet.toml",
+      "kind": "file",
+      "sha256": "05d44e73e678c5e43a5ba64b1469614ae5516ce9fecf6a4544f0e8b20c7360a0",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/locale.conf",
+      "kind": "file",
+      "sha256": "033252d5100cbb0028d7c15e075f63e4eb5ff7f1a923cd5cb547bcfd6b024f5b",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/locale.gen",
+      "kind": "file",
+      "sha256": "597a84414f9fee10342db564a669bedbd75e95856a18712d60d78edafd2f8e75",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/nftables.conf",
+      "kind": "file",
+      "sha256": "20989541dcd8dbe165d3cb5111482e5facf2c01494d8079d1328ed14acf934df",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/systemd/zram-generator.conf",
+      "kind": "file",
+      "sha256": "da096917b8512aef69c5db81a06bb2231e305bf03e2b9f7848825681cd896dc8",
+      "mode": 420
+    },
+    {
+      "path": "system/etc/vconsole.conf",
+      "kind": "file",
+      "sha256": "45b73c233b7358446db56c80517727e7c2101edb95ea6be814dc4404695064f2",
+      "mode": 420
+    },
+    {
+      "path": "settings/components.json",
+      "kind": "file",
+      "sha256": "c0f42df87d63df8c753c62150a8cb88681c66a772931d1a46bf97006cc3af132",
+      "mode": 420
+    },
+    {
+      "path": "settings/gsettings.json",
+      "kind": "file",
+      "sha256": "6c4ecbd51a78e785c3ae533bfadeba20bac048158a06fe7a4bbab8d326d017bc",
+      "mode": 420
+    },
+    {
+      "path": "settings/helium-appearance.json",
+      "kind": "file",
+      "sha256": "1683c1648c56a883de2de579c9ba8ed7e4de0086f7efbfa44efa56c1208a1ef2",
+      "mode": 420
+    },
+    {
+      "path": "settings/t3-fonts.json",
+      "kind": "file",
+      "sha256": "cfa422ed92980f0d6a86a7aba3ed63aab80cc482d71d4410015f02ba14f9a2ef",
+      "mode": 420
+    },
+    {
+      "path": "packages/agents.arch.txt",
+      "kind": "file",
+      "sha256": "d16e20489d6bc9ae089a458de0082e3c589832946712d6e82fa3edb6b0af6dcb",
+      "mode": 420
+    },
+    {
+      "path": "packages/apps.arch.txt",
+      "kind": "file",
+      "sha256": "ecd958f493924c55d1659cca0dd1701400c3356d57a9e3faabe470b02c9d7bcf",
+      "mode": 420
+    },
+    {
+      "path": "packages/apps.aur.txt",
+      "kind": "file",
+      "sha256": "5e76498e1749dc5fe1f62b75da52f16642ea586c4ddd3f149baca854c81b73b1",
+      "mode": 420
+    },
+    {
+      "path": "packages/backup.arch.txt",
+      "kind": "file",
+      "sha256": "e685524ffa9dd7fb49ec01801a419039a18faef868c0cf13cbc9bdecb9ac388d",
+      "mode": 420
+    },
+    {
+      "path": "packages/desktop.arch.txt",
+      "kind": "file",
+      "sha256": "b0fc0d42d62e8bb216ea5f5744e7d90ba1ac5664deceac034fb43f158518f1d9",
+      "mode": 420
+    },
+    {
+      "path": "packages/desktop.aur.txt",
+      "kind": "file",
+      "sha256": "a81a4db018732a763a1b4c43907a66d1fd0b2ac9f7125822d16148d966acf456",
+      "mode": 420
+    },
+    {
+      "path": "packages/dev.arch.txt",
+      "kind": "file",
+      "sha256": "46f2f67371289edb0dede102d397db469d630e6f1f91fcac7d307a719cc54418",
+      "mode": 420
+    },
+    {
+      "path": "packages/dev.aur.txt",
+      "kind": "file",
+      "sha256": "b13b5b64ef425a412b21a4925f1444e55f5ad79d4fa24e8b29d2a279956fab1d",
+      "mode": 420
+    },
+    {
+      "path": "packages/git.arch.txt",
+      "kind": "file",
+      "sha256": "a9926caa67467b20531e0e5dee8b5b4a49bc5bc65389ed96d272a97385d0a617",
+      "mode": 420
+    },
+    {
+      "path": "packages/nvim.arch.txt",
+      "kind": "file",
+      "sha256": "9f57b6f7a4045b9a3633efd308617dc0607eb27638a311b488fa69e0a8865065",
+      "mode": 420
+    },
+    {
+      "path": "packages/opencode.arch.txt",
+      "kind": "file",
+      "sha256": "7818b960bb88757e8fd657ebcb01d3a9801fda3f15532ba00d0e05624d1132d5",
+      "mode": 420
+    },
+    {
+      "path": "packages/shell.arch.txt",
+      "kind": "file",
+      "sha256": "6f4fc31e2bb8caa2208330c408386b521bdd89a2a37d67288d6e75a9d84e00eb",
+      "mode": 420
+    },
+    {
+      "path": "packages/sql.arch.txt",
+      "kind": "file",
+      "sha256": "6b14a589d03c3c036d1fe5ee02f3a981e8fc3047be3f972edd27c8706f1e1d69",
+      "mode": 420
+    },
+    {
+      "path": "packages/theme.arch.txt",
+      "kind": "file",
+      "sha256": "f18c8296aa105a183e7658223277748d94a3d45fbc573c00770a4099840eb8cf",
+      "mode": 420
+    },
+    {
+      "path": "packages/zed.arch.txt",
+      "kind": "file",
+      "sha256": "0d2579497530a35607d666196bb14efebde687f6ec0e7f8c88cd9a4030c203e8",
+      "mode": 420
+    },
+    {
+      "path": "templates/laptop-suspend.conf",
+      "kind": "file",
+      "sha256": "139b181d76fddd171ea33c172bd7f21ca45b4a53d84beaeb3bee3d5e94fc3652",
+      "mode": 420
+    },
+    {
+      "path": "templates/monitors-auto.lua",
+      "kind": "file",
+      "sha256": "d042159eeb08a3febf4c97e6f73730c29fe516f06587e24efd0a253c56272129",
+      "mode": 420
+    },
+    {
+      "path": "templates/restore-nvim.lua",
+      "kind": "file",
+      "sha256": "d3f4c3d653c53855ed2ba5fd1cf835fa24c5364bab4f54b1b68815b664c4cb46",
+      "mode": 420
+    }
+  ]
+}

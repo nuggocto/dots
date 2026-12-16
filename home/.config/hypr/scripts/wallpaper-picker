@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Grid picker for wallpapers.
+
+Usage: wallpaper-picker <dir> [current]
+
+Shows every image in <dir> as a thumbnail. Enter or a click prints the chosen
+path on stdout and exits 0; Esc prints nothing and exits 1.
+"""
+
+import hashlib
+import math
+import os
+import sys
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Gdk", "4.0")
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import Gdk, GdkPixbuf, Gio, Gtk, Pango
+
+TILE_W, TILE_H = 300, 169
+config = os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config"))
+cache_dir = os.path.join(
+    os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")),
+    "wallpaper",
+    "thumbs",
+)
+
+PICKER_CSS = """
+window.wallpaper-picker { background-color: @theme_bg_color; }
+.tile {
+  padding: 6px;
+  border-radius: 12px;
+  background-color: @theme_base_color;
+  border: 2px solid @borders;
+  box-shadow: none;
+  outline: none;
+}
+.tile:hover { border-color: @theme_selected_bg_color; }
+.tile:focus { border-color: @theme_selected_bg_color; }
+.tile.current { border-color: @theme_selected_bg_color; }
+.tile label { font-size: 11px; color: @theme_fg_color; padding: 2px 0; }
+header .title { font-size: 15px; font-weight: 600; color: @theme_fg_color; }
+header .hint { font-size: 11px; color: alpha(@theme_fg_color, 0.6); }
+"""
+
+
+def thumbnail(path):
+    """Return a cached 300x169 cover-cropped PNG for `path`."""
+    st = os.stat(path)
+    key = hashlib.sha1(
+        f"{path}:{st.st_mtime_ns}:{st.st_size}".encode()
+    ).hexdigest()[:16]
+    out = os.path.join(cache_dir, key + ".png")
+    if os.path.exists(out):
+        return out
+
+    pixbuf = GdkPixbuf.Pixbuf.new_from_file(path)
+    width, height = pixbuf.get_width(), pixbuf.get_height()
+    scale = max(TILE_W / width, TILE_H / height)
+    pixbuf = pixbuf.scale_simple(
+        max(TILE_W, round(width * scale)),
+        max(TILE_H, round(height * scale)),
+        GdkPixbuf.InterpType.BILINEAR,
+    )
+    x = max(0, (pixbuf.get_width() - TILE_W) // 2)
+    y = max(0, (pixbuf.get_height() - TILE_H) // 2)
+    pixbuf = pixbuf.new_subpixbuf(x, y, TILE_W, TILE_H)
+
+    os.makedirs(cache_dir, exist_ok=True)
+    pixbuf.savev(out, "png", [], [])
+    return out
+
+
+class Picker(Gtk.ApplicationWindow):
+    def __init__(self, app, files, current):
+        super().__init__(application=app, title="Wallpaper")
+        self.chosen = None
+        self.columns = 3
+        rows = math.ceil(len(files) / self.columns)
+        # Header + margins + rows of (thumbnail + padding + label), capped so the
+        # window always fits above the waybar on a 900px-tall screen.
+        height = min(880, 96 + rows * 207 + (rows - 1) * 12)
+        self.set_default_size(1080, height)
+        self.set_decorated(False)
+        self.add_css_class("wallpaper-picker")
+
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+        header = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=10,
+            margin_top=14,
+            margin_bottom=8,
+            margin_start=18,
+            margin_end=18,
+        )
+        title = Gtk.Label(label="Wallpaper", xalign=0)
+        title.add_css_class("title")
+        count = Gtk.Label(label=f"{len(files)} images", xalign=0, hexpand=True)
+        count.add_css_class("hint")
+        hint = Gtk.Label(label="Enter to apply \u00b7 Esc to cancel")
+        hint.add_css_class("hint")
+        header.append(title)
+        header.append(count)
+        header.append(hint)
+        root.append(header)
+
+        flow = Gtk.FlowBox(
+            selection_mode=Gtk.SelectionMode.NONE,
+            homogeneous=True,
+            max_children_per_line=self.columns,
+            min_children_per_line=self.columns,
+            column_spacing=12,
+            row_spacing=12,
+            margin_top=6,
+            margin_bottom=18,
+            margin_start=18,
+            margin_end=18,
+            valign=Gtk.Align.START,
+            halign=Gtk.Align.FILL,
+        )
+
+        self.current_button = None
+        self.first_button = None
+        self.buttons = []
+        self.index = 0
+        for path in files:
+            button = Gtk.Button(css_classes=["tile"])
+            button.set_tooltip_text(os.path.basename(path))
+            button.wallpaper_path = path
+            button.connect("clicked", lambda _b, p=path: self.pick(p))
+            if self.first_button is None:
+                self.first_button = button
+            self.buttons.append(button)
+
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+            picture = Gtk.Picture.new_for_filename(thumbnail(path))
+            picture.set_size_request(TILE_W, TILE_H)
+            picture.set_can_shrink(True)
+
+            label = Gtk.Label(
+                label=os.path.splitext(os.path.basename(path))[0],
+                ellipsize=Pango.EllipsizeMode.END,
+                max_width_chars=32,
+                justify=Gtk.Justification.CENTER,
+            )
+            box.append(picture)
+            box.append(label)
+            button.set_child(box)
+
+            if path == current:
+                button.add_css_class("current")
+                self.current_button = button
+
+            flow.append(button)
+
+        flow.connect("child-activated", self.on_child_activated)
+
+        scroller = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        scroller.set_child(flow)
+        root.append(scroller)
+        self.set_child(root)
+
+        keys = Gtk.EventControllerKey()
+        # Capture phase: the focused button would otherwise eat the arrow keys and
+        # move GTK focus behind our index.
+        keys.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        keys.connect("key-pressed", self.on_key)
+        self.add_controller(keys)
+
+        self.connect("map", self.focus_start)
+
+    def focus_start(self, _widget=None):
+        # Focus only works once the window is mapped, which is why this runs from
+        # the "map" signal instead of an idle callback.
+        target = self.current_button or self.first_button
+        if target is not None:
+            self.index = self.buttons.index(target)
+            target.grab_focus()
+
+    def focus_index(self, index):
+        self.index = max(0, min(index, len(self.buttons) - 1))
+        self.buttons[self.index].grab_focus()
+
+    def on_child_activated(self, _flow, child):
+        button = child.get_child()
+        path = getattr(button, "wallpaper_path", None)
+        if path:
+            self.pick(path)
+
+    def on_key(self, _controller, keyval, _code, _state):
+        if keyval == Gdk.KEY_Escape:
+            self.close()
+            return True
+        if keyval == Gdk.KEY_Left:
+            self.focus_index(self.index - 1)
+            return True
+        if keyval == Gdk.KEY_Right:
+            self.focus_index(self.index + 1)
+            return True
+        if keyval == Gdk.KEY_Up:
+            self.focus_index(self.index - self.columns)
+            return True
+        if keyval == Gdk.KEY_Down:
+            self.focus_index(self.index + self.columns)
+            return True
+        if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
+            path = getattr(self.buttons[self.index], "wallpaper_path", None)
+            if path:
+                self.pick(path)
+            return True
+        if keyval == Gdk.KEY_space:
+            path = getattr(self.buttons[self.index], "wallpaper_path", None)
+            if path:
+                self.pick(path)
+            return True
+        return False
+
+    def pick(self, path):
+        self.chosen = path
+        self.close()
+
+
+class App(Gtk.Application):
+    def __init__(self, files, current):
+        super().__init__(
+            application_id="org.nugg.WallpaperPicker",
+            flags=Gio.ApplicationFlags.NON_UNIQUE,
+        )
+        self.files = files
+        self.current = current
+        self.window = None
+
+    def do_startup(self):
+        Gtk.Application.do_startup(self)
+        display = Gdk.Display.get_default()
+        if display is None:
+            return
+
+        theme = os.path.join(config, "themes", "current", "gtk.css")
+        if os.path.exists(theme):
+            palette = Gtk.CssProvider()
+            palette.load_from_path(theme)
+            Gtk.StyleContext.add_provider_for_display(
+                display, palette, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+            )
+
+        own = Gtk.CssProvider()
+        own.load_from_data(PICKER_CSS.encode())
+        Gtk.StyleContext.add_provider_for_display(
+            display, own, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1
+        )
+
+    def do_activate(self):
+        if self.window is None:
+            self.window = Picker(self, self.files, self.current)
+        self.window.present()
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("usage: wallpaper-picker <dir> [current]", file=sys.stderr)
+        return 2
+
+    directory = sys.argv[1]
+    current = sys.argv[2] if len(sys.argv) > 2 else ""
+
+    if not os.path.isdir(directory):
+        print(f"wallpaper-picker: no such directory: {directory}", file=sys.stderr)
+        return 1
+
+    extensions = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp")
+    files = sorted(
+        os.path.join(directory, name)
+        for name in os.listdir(directory)
+        if name.lower().endswith(extensions)
+        and os.path.isfile(os.path.join(directory, name))
+    )
+    if not files:
+        print(f"wallpaper-picker: no images in {directory}", file=sys.stderr)
+        return 1
+
+    app = App(files, current)
+    app.run([])
+
+    if app.window is not None and app.window.chosen:
+        print(app.window.chosen)
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

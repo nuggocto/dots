@@ -1,0 +1,5 @@
+bun
+git
+nodejs
+npm
+opencode

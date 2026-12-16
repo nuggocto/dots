@@ -1,0 +1,57 @@
+# Tool output
+__pycache__/
+.ruff_cache/
+*.pyc
+*.log
+
+# Private overrides and backups
+private/
+artifacts/
+inventories/
+.env
+.env.*
+!.env.example
+*.age
+*.pem
+*.key
+home/.config/git/local.conf
+home/.config/restic/password
+home/.config/restic/backup.env
+home/.ssh/
+home/.gnupg/
+home/.local/state/
+home/.local/share/keyrings/
+home/.config/gh/hosts.yml
+home/.config/opencode/service.json
+home/.claude/.credentials.json
+home/.codex/
+home/.gemini/*
+!home/.gemini/config/
+home/.gemini/config/*
+!home/.gemini/config/skills.json
+home/.pi/
+home/.grok/
+home/.kimi/
+home/Pictures/wallpaper/
+
+# Downloaded applications and package builds
+*.pkg.tar.*
+*.tar.zst
+*.zip
+
+# Local accounts, browser profiles and app state
+home/.cache/
+home/.claude.json
+home/.gitconfig
+home/.netrc
+home/.npmrc
+home/.config/net.imput.helium/
+home/.local/share/opencode/
+home/.local/share/zed/
+home/.t3/*
+!home/.t3/userdata/
+home/.t3/userdata/*
+!home/.t3/userdata/settings.json
+!home/.t3/userdata/themes/
+home/.t3/userdata/themes/*
+!home/.t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json

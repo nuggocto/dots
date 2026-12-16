@@ -1,0 +1,257 @@
+#!/usr/bin/env bash
+# theme — switch the whole desktop between Kanagawa Dragon (dark) and Rosé Pine Dawn (light).
+#
+#   theme            toggle
+#   theme dark       Kanagawa Dragon
+#   theme light      Rosé Pine Dawn
+#   theme status     print the active theme
+#
+# Replaces Omarchy's `omarchy theme set` for a plain Arch + Hyprland setup.
+set -euo pipefail
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+themes="$config/themes"
+current="$themes/current"
+
+active() {
+  local target
+  target=$(readlink -f "$current" 2>/dev/null || true)
+  [ -n "$target" ] && basename "$target" || echo "none"
+}
+
+case "${1:-toggle}" in
+  dark|kanagawa-dragon|dragon) name="kanagawa-dragon" ;;
+  light|rose-pine-dawn|rose-pine|dawn) name="rose-pine-dawn" ;;
+  status|current) active; exit 0 ;;
+  toggle|"")
+    if [ "$(active)" = "kanagawa-dragon" ]; then name="rose-pine-dawn"; else name="kanagawa-dragon"; fi
+    ;;
+  *)
+    echo "usage: theme [dark|light|toggle|status]" >&2
+    exit 1
+    ;;
+esac
+
+theme_dir="$themes/$name"
+if [ ! -d "$theme_dir" ]; then
+  echo "theme: $name not found in $themes" >&2
+  exit 1
+fi
+
+# 1. Point every app at the new palette.
+ln -sfn "$theme_dir" "$current"
+
+mode=$(sed -n 's/^mode="\(.*\)"/\1/p' "$theme_dir/meta")
+
+# 2. GTK / portal appearance (dark-mode detection for Chromium, Zed, GTK apps).
+if command -v gsettings >/dev/null 2>&1; then
+  if [ "$mode" = "light" ]; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita' 2>/dev/null || true
+  else
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
+  fi
+fi
+
+mkdir -p "$config/gtk-3.0" "$config/gtk-4.0"
+ln -sfn "$current/gtk.css" "$config/gtk-3.0/gtk.css"
+ln -sfn "$current/gtk.css" "$config/gtk-4.0/gtk.css"
+
+# GTK reads settings.ini at startup. gsettings alone is not enough in a bare
+# Hyprland session with no settings daemon, and the Waybar tray menu is a
+# separate GTK3 menu that needs the theme too.
+if [ "$mode" = "light" ]; then
+  gtk_theme=Adwaita
+  gtk_dark=0
+else
+  gtk_theme=Adwaita-dark
+  gtk_dark=1
+fi
+for v in 3.0 4.0; do
+  cat > "$config/gtk-$v/settings.ini" <<EOF
+[Settings]
+gtk-theme-name=$gtk_theme
+gtk-application-prefer-dark-theme=$gtk_dark
+gtk-icon-theme-name=Adwaita
+EOF
+done
+if command -v gsettings >/dev/null 2>&1; then
+  gsettings set org.gnome.desktop.interface font-name 'OpenMono Nerd 11' 2>/dev/null || true
+fi
+
+# 3. App configs that consume a file rather than a live reload.
+mkdir -p "$config/wofi" "$config/btop/themes"
+ln -sfn "$current/wofi.css" "$config/wofi/style.css"
+ln -sfn "../../themes/current/btop.theme" "$config/btop/themes/current.theme"
+
+# 4. OpenCode theme name lives in a JSON file.
+if [ -f "$config/opencode/cli.json" ] && command -v jq >/dev/null 2>&1; then
+  tmp=$(mktemp "$config/opencode/.cli.XXXXXX")
+  jq --arg t "$name" --arg m "$mode" '.theme.name = $t | .theme.mode = $m' "$config/opencode/cli.json" > "$tmp" \
+    && mv "$tmp" "$config/opencode/cli.json"
+fi
+
+# 5. Live reloads. Waybar is restarted (not just CSS-reloaded) because its
+# tray context menu is a separate GTK3 menu that reads the GTK theme at startup.
+if pgrep -x waybar >/dev/null 2>&1; then
+  pkill -x waybar 2>/dev/null || true
+  sleep 0.3
+  GTK_THEME="$gtk_theme" setsid waybar >/dev/null 2>&1 &
+fi
+pgrep -x ghostty  >/dev/null 2>&1 && pkill -SIGUSR2 -x ghostty
+
+# Hokum: the config sets the appearance, and Hokum reloads config.kdl live.
+hokum_config="$config/hokum/config.kdl"
+if [ -f "$hokum_config" ]; then
+  if grep -qE '^[[:space:]]*appearance[[:space:]]' "$hokum_config"; then
+    sed -i "s/^\([[:space:]]*appearance[[:space:]]\+\)\"\(dark\|light\)\"/\1\"$mode\"/" "$hokum_config"
+  elif grep -qE '^[[:space:]]*behaviour[[:space:]]*\{' "$hokum_config"; then
+    sed -i "/^[[:space:]]*behaviour[[:space:]]*{/a\\    appearance \"$mode\"" "$hokum_config"
+  fi
+fi
+
+command -v hyprctl >/dev/null 2>&1 && hyprctl reload >/dev/null 2>&1 || true
+
+# 6. Zed follows the system appearance through mode = "system".
+if pgrep -x zed-editor >/dev/null 2>&1; then
+  touch "$config/zed/settings.json"
+fi
+
+# 7. Typora: one CSS per palette in <themes>/, and the active theme name in
+#    profile.data (Typora stores it as a hex-encoded JSON blob, key `curTheme`).
+#    Written unconditionally: the files sit inert until Typora is installed, then
+#    the theme is already in place on first launch.
+apply_typora() {
+  local dir="$config/Typora" src bg
+  mkdir -p "$dir/themes"
+  for src in "$themes"/*/typora.css; do
+    [ -f "$src" ] || continue
+    case "$src" in */current/*) continue ;; esac   # skip the themes/current symlink
+    ln -sfn "$src" "$dir/themes/$(basename "$(dirname "$src")").css"
+  done
+  rm -f "$dir/themes/current.css"
+
+  case "$name" in
+    rose-pine-dawn) bg="#faf4ed" ;;
+    *)              bg="#181616" ;;
+  esac
+
+  python3 - "$dir/profile.data" "$name" "$bg" <<'PY'
+import binascii, json, pathlib, sys
+
+path, name, bg = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+raw = path.read_text().strip() if path.exists() else ""
+try:
+    data = json.loads(binascii.unhexlify(raw)) if raw else {}
+except (ValueError, binascii.Error):
+    data = {}
+
+data.update({
+    "curTheme": name,
+    "theme": name,
+    "isDarkMode": name != "rose-pine-dawn",
+    "backgroundColor": bg,
+})
+path.write_text(binascii.hexlify(json.dumps(data, separators=(",", ":")).encode()).decode())
+PY
+
+  rm -f "$dir/conf/conf.user.json"   # not a Typora theme setting; was a dead end
+}
+
+# 8. Obsidian: both palette snippets stay enabled and are scoped to
+#    body.theme-dark / body.theme-light. The vault is set to follow the system
+#    appearance, so the snippet flips live when the desktop theme changes.
+apply_obsidian() {
+  local accent vault snippets
+  case "$name" in
+    rose-pine-dawn) accent="#56949f" ;;
+    *)              accent="#8ba4b0" ;;
+  esac
+
+  while IFS= read -r vault; do
+    [ -d "$vault" ] || continue
+    snippets="$vault/snippets"
+    mkdir -p "$snippets"
+    cp -f "$themes/kanagawa-dragon/obsidian.css"  "$snippets/kanagawa-dragon.css"
+    cp -f "$themes/rose-pine-dawn/obsidian.css"   "$snippets/rose-pine-dawn.css"
+
+    if command -v jq >/dev/null 2>&1; then
+      local file="$vault/appearance.json" tmp
+      [ -f "$file" ] || printf '{}\n' > "$file"
+      tmp=$(mktemp "$vault/.appearance.XXXXXX")
+      if jq --arg accent "$accent" '
+            .theme = "system"
+            | .accentColor = $accent
+            | .cssTheme = ""
+            | .enabledCssSnippets =
+                (((.enabledCssSnippets // []) + ["kanagawa-dragon", "rose-pine-dawn"])
+                 | unique)
+          ' "$file" > "$tmp" 2>/dev/null; then
+        mv "$tmp" "$file"
+        chmod 644 "$file"
+      else
+        rm -f "$tmp"
+      fi
+    fi
+  done < <(find "$HOME" -maxdepth 5 -type d -name .obsidian \
+             -not -path "$HOME/.cache/*" -not -path "$HOME/.local/*" 2>/dev/null)
+}
+
+# 9. Claude Code: custom themes live in ~/.claude/themes/<slug>.json; the
+#    selected one is stored as `custom:<slug>` in ~/.claude/settings.json.
+apply_claude() {
+  local dir="$HOME/.claude"
+
+  [ -d "$dir" ] || return 0
+  command -v jq >/dev/null 2>&1 || return 0
+
+  local file="$dir/settings.json" tmp
+  [ -f "$file" ] || printf '{}\n' > "$file"
+  tmp=$(mktemp "$dir/.settings.XXXXXX")
+  if jq --arg t "custom:$name" '.theme = $t' "$file" > "$tmp" 2>/dev/null; then
+    mv "$tmp" "$file"
+    chmod 644 "$file"
+  else
+    rm -f "$tmp"
+  fi
+}
+
+# 10. Vesktop: Vencord only watches theme *files*, not the settings file, so a
+#     single managed stylesheet carries the active palette. Rewriting it makes
+#     a running Vesktop reload live. The named palettes stay in place as
+#     manual alternatives pickable in Vesktop's theme list.
+apply_vesktop() {
+  local dir="$config/vesktop/themes"
+  local settings="$config/vesktop/settings/settings.json"
+  local src="$themes/$name/vesktop.css"
+
+  [ -f "$src" ] || return 0
+  mkdir -p "$dir"
+  cp -f "$src" "$dir/system24-current.theme.css"
+
+  # Enable the managed theme once. Afterwards the file watcher handles live
+  # reloads and the settings file is left alone: Vesktop rewrites it itself.
+  command -v jq >/dev/null 2>&1 || return 0
+  if [ ! -f "$settings" ]; then
+    mkdir -p "$(dirname "$settings")"
+    printf '{}\n' > "$settings"
+  fi
+  if ! jq -e '(.enabledThemes // []) | index("system24-current.theme.css")' "$settings" >/dev/null 2>&1; then
+    if pgrep -x vesktop >/dev/null 2>&1; then
+      echo "theme: enable 'system24-current' once in Vesktop themes (it is running)" >&2
+    else
+      local tmp
+      tmp=$(mktemp "$(dirname "$settings")/.settings.XXXXXX")
+      jq '.enabledThemes = (((.enabledThemes // []) + ["system24-current.theme.css"]) | unique)' \
+        "$settings" > "$tmp" && mv "$tmp" "$settings"
+    fi
+  fi
+}
+
+apply_typora
+apply_obsidian
+apply_claude
+apply_vesktop
+
+printf 'theme: %s (%s)\n' "$name" "$mode"

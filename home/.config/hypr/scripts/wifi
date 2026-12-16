@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+# Wi-Fi picker behind the waybar network icon.
+#
+#   wifi            menu of visible networks + actions (left click)
+#   wifi toggle     turn the radio on or off (right click)
+#   wifi settings   nm-connection-editor (middle click)
+set -uo pipefail
+
+notify() { notify-send -a "Wi-Fi" -i network-wireless "$1" "${2:-}" 2>/dev/null || true; }
+
+radio_state() { nmcli -t -f WIFI general 2>/dev/null || echo "unknown"; }
+
+wifi_device() {
+  nmcli -t -f DEVICE,TYPE device status 2>/dev/null | awk -F: '$2=="wifi"{print $1; exit}'
+}
+
+toggle_radio() {
+  if [ "$(radio_state)" = "enabled" ]; then
+    nmcli radio wifi off >/dev/null 2>&1 && notify "Wi-Fi off"
+  else
+    nmcli radio wifi on >/dev/null 2>&1 && notify "Wi-Fi on"
+  fi
+}
+
+connect_to() {
+  local ssid=$1 out
+  if out=$(nmcli --wait 30 device wifi connect "$ssid" 2>&1); then
+    notify "Connected" "$ssid"
+    return
+  fi
+  case "$out" in
+    # Needs a password (or the saved one is stale): ask in a terminal.
+    *[Ss]ecrets* | *password* | *802-11-wireless-security*)
+      ghostty --title="Wi-Fi: $ssid" -e bash -c \
+        'nmcli device wifi connect "$1" || { echo; read -rp "Press Enter to close…" _; }' _ "$ssid" &
+      ;;
+    *)
+      notify "Could not connect to $ssid" "$out"
+      ;;
+  esac
+}
+
+case "${1:-menu}" in
+  toggle)   toggle_radio; exit 0 ;;
+  settings) exec nm-connection-editor ;;
+esac
+
+# Radio off: nothing to scan, offer the two useful actions instead.
+if [ "$(radio_state)" != "enabled" ]; then
+  choice=$(printf '%s\n' "  Turn Wi-Fi on" "  Network settings" |
+    wofi --dmenu --prompt "Wi-Fi (off)" --width 380 --height 200) || exit 0
+  case "$choice" in
+    *"Turn Wi-Fi on"*) toggle_radio ;;
+    *"Network settings"*) nm-connection-editor ;;
+  esac
+  exit 0
+fi
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/wifi.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+
+# nmcli's terse mode escapes ":" and "\" inside SSIDs.
+nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID device wifi list --rescan auto 2>/dev/null |
+while IFS= read -r line; do
+  [ -n "$line" ] || continue
+  inuse=${line%%:*};  rest=${line#*:}
+  sig=${rest%%:*};    rest=${rest#*:}
+  sec=${rest%%:*};    ssid=${rest#*:}
+  ssid=${ssid//\\:/:}
+  [ -n "$ssid" ] || continue
+
+  mark=" "
+  [ "$inuse" = "*" ] && mark=$(printf '\uf00c')   # check mark
+  lock=" "
+  [ -n "$sec" ] && [ "$sec" != "--" ] && lock=$(printf '\uf023')   # padlock
+
+  printf '%s\n' "$ssid" >> "$work/ssids"
+  printf '%s\t%s%s %s  %s%%\n' "$sig" "$mark" "$lock" "$ssid" "$sig"
+done | sort -rn | cut -f2- > "$work/rows"
+
+choice=$(printf '%s\n' \
+  "$(cat "$work/rows")" \
+  "  Disconnect" \
+  "  Turn Wi-Fi off" \
+  "  Network settings" |
+  wofi --dmenu --prompt "Wi-Fi" --width 460 --height 540) || exit 0
+[ -n "${choice:-}" ] || exit 0
+
+case "$choice" in
+  *"  Disconnect")
+    dev=$(wifi_device)
+    [ -n "$dev" ] && nmcli device disconnect "$dev" >/dev/null 2>&1 && notify "Disconnected"
+    exit 0
+    ;;
+  *"  Turn Wi-Fi off") toggle_radio; exit 0 ;;
+  *"  Network settings") exec nm-connection-editor ;;
+esac
+
+# Longest known SSID contained in the selected row (names may contain spaces).
+ssid=""
+while IFS= read -r known; do
+  [ -n "$known" ] || continue
+  case "$choice" in
+    *"$known"*) [ "${#known}" -gt "${#ssid}" ] && ssid=$known ;;
+  esac
+done < "$work/ssids"
+
+[ -n "$ssid" ] || exit 0
+connect_to "$ssid"

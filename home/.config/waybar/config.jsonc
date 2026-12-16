@@ -1,0 +1,236 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 6,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+
+  "modules-left": ["hyprland/workspaces", "custom/kelou"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "custom/suzumushi",
+    "pulseaudio",
+    "network",
+    "bluetooth",
+    "battery",
+    "group/extra",
+    "custom/power"
+  ],
+
+  "group/extra": {
+    "orientation": "inherit",
+    "drawer": {
+      "click-to-reveal": true,
+      "transition-duration": 160
+    },
+    "modules": [
+      "custom/extra",
+      "tray",
+      "custom/updates",
+      "custom/tailscale",
+      "cpu",
+      "memory",
+      "custom/temp",
+      "idle_inhibitor",
+      "custom/theme",
+      "custom/keybinds"
+    ]
+  },
+
+  "custom/extra": {
+    "format": "\uf054",
+    "tooltip-format": "Show or hide more controls"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "10",
+      "default": "\u00b7"
+    },
+    "persistent-workspaces": {
+      "*": 5
+    }
+  },
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "format-alt": "{:%Y-%m-%d  %H:%M:%S}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  "custom/kelou": {
+    "exec-if": "command -v kelou",
+    "exec": "kelou status --waybar --watch",
+    "return-type": "json",
+    "escape": true,
+    "max-length": 48,
+    "restart-interval": 5,
+    "on-click": "kelou open",
+    "on-click-right": "kelou toggle"
+  },
+
+  "custom/suzumushi": {
+    "exec": "@HOME@/.config/hypr/scripts/suzumushi-widget",
+    "return-type": "json",
+    "restart-interval": 5,
+    "hide-empty-text": true,
+    "format": "{text}",
+    "exec-on-event": false,
+    "tooltip": true,
+    "on-click": "@HOME@/.config/hypr/scripts/suzumushi-widget play-pause",
+    "on-click-middle": "@HOME@/.config/hypr/scripts/suzumushi-widget previous",
+    "on-click-right": "@HOME@/.config/hypr/scripts/suzumushi-widget next"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "\udb81\udf5f {volume}%",
+    "format-icons": {
+      "default": ["\udb81\udd81", "\udb81\udd7f", "\udb81\udd80", "\udb81\udd7e"],
+      "headphone": "\uf025",
+      "headset": "\uf025"
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+
+  "network": {
+    "interval": 5,
+    "format-wifi": "{icon}",
+    "format-ethernet": "{icon}",
+    "format-disconnected": "{icon}",
+    "format-disabled": "{icon}",
+    "format-linked": "{icon}",
+    "format-icons": {
+      "wifi": "\udb81\udda9",
+      "ethernet": "\udb80\ude00",
+      "disconnected": "\udb81\uddaa",
+      "disabled": "\udb81\uddaa",
+      "linked": "\udb82\udd2f"
+    },
+    "tooltip-format-wifi": "{essid}\n{signalStrength}% \u00b7 {frequency} GHz\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+    "tooltip-format-disconnected": "Not connected",
+    "tooltip-format-disabled": "Wi-Fi disabled (rfkill)",
+    "on-click": "@HOME@/.config/hypr/scripts/wifi",
+    "on-click-right": "nmcli radio wifi toggle",
+    "on-click-middle": "nm-connection-editor"
+  },
+
+  "custom/updates": {
+    "exec": "@HOME@/.config/hypr/scripts/update --watch",
+    "return-type": "json",
+    "exec-on-event": false,
+    "on-click": "@HOME@/.config/hypr/scripts/update",
+    "on-click-right": "@HOME@/.config/hypr/scripts/update --refresh"
+  },
+  "custom/tailscale": {
+    "exec-if": "command -v tailscale",
+    "exec": "@HOME@/.config/hypr/scripts/tailscale-widget",
+    "return-type": "json",
+    "format": "\udb81\udd82",
+    "interval": 5,
+    "tooltip": true,
+    "exec-on-event": true,
+    "on-click": "@HOME@/.config/hypr/scripts/tailscale-widget toggle"
+  },
+
+  "bluetooth": {
+    "format": "\uf293",
+    "format-disabled": "\udb80\udcb2",
+    "format-off": "\udb80\udcb2",
+    "tooltip-format": "{controller_alias}\n{status}",
+    "tooltip-format-connected": "{controller_alias}\n{device_alias}",
+    "on-click": "blueman-manager"
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "\uf2db {usage}%",
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "tooltip": true,
+    "on-click": "ghostty --title=btop -e btop"
+  },
+
+  "memory": {
+    "interval": 5,
+    "format": "\udb80\udf5b {percentage}%",
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "tooltip": true,
+    "on-click": "ghostty --title=btop -e btop"
+  },
+
+  "custom/temp": {
+    "format": "\uf2c9 {text}",
+    "exec": "@HOME@/.config/hypr/scripts/temp",
+    "return-type": "json",
+    "interval": 10,
+    "tooltip": true,
+    "on-click": "ghostty --title=btop -e btop"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "\udb80\udd76",
+      "deactivated": "\udb83\udfaa"
+    },
+    "tooltip-format-activated": "Caffeine on \u2014 idle lock and DPMS inhibited",
+    "tooltip-format-deactivated": "Caffeine off \u2014 click to keep the screen awake",
+    "on-click": "toggle"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 10
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "\udb80\udc84 {capacity}%",
+    "format-plugged": "\uf1e6 {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+  },
+
+  "custom/theme": {
+    "exec": "@HOME@/.config/hypr/scripts/theme-widget",
+    "return-type": "json",
+    "interval": 5,
+    "on-click": "@HOME@/.local/bin/theme toggle"
+  },
+
+  "custom/keybinds": {
+    "format": "\uf11c",
+    "tooltip": "Keybindings\nClick to search every binding (SUPER + K)",
+    "on-click": "@HOME@/.config/hypr/scripts/keybindings"
+  },
+
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip": "Power menu",
+    "on-click": "@HOME@/.config/hypr/scripts/power-menu"
+  }
+}

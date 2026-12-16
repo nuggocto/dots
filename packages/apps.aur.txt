@@ -1,0 +1,4 @@
+suzumushi-bin
+t3code-bin
+typora
+vesktop-bin

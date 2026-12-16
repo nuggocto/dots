@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Small wofi power menu, opened by the Waybar power button (top right).
+set -euo pipefail
+
+here=$(dirname "$(readlink -f "$0")")
+
+choice=$(printf '%s\n' "Update" "Lock" "Log out" "Suspend" "Reboot" "Shutdown" \
+  | wofi --dmenu --prompt "Power" --width 260 --height 340)
+
+case "$choice" in
+  Update)    exec "$here/update" ;;
+  Lock)      exec hyprlock ;;
+  "Log out") exec hyprctl dispatch 'hl.dsp.exit()' ;;
+  Suspend)   exec systemctl suspend ;;
+  Reboot)    exec systemctl reboot ;;
+  Shutdown)  exec systemctl poweroff ;;
+esac

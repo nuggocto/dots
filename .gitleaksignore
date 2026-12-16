@@ -1,0 +1,3 @@
+# Fictional API_KEY in a vendored skill's explicitly labeled anti-pattern example.
+# Keep this exception line-specific; do not ignore the skill or config directory.
+home/.agents/skills/workers-best-practices/references/configuration.md:generic-api-key:82

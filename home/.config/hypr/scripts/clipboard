@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Clipboard history browser (cliphist is started from autostart.lua).
+set -euo pipefail
+
+entry=$(cliphist list | wofi --dmenu --prompt "Clipboard" --width 760 --height 460) || exit 0
+[ -n "${entry:-}" ] || exit 0
+
+# cliphist entries are "id<TAB>preview"; decode takes the id back.
+printf '%s' "$entry" | cliphist decode | wl-copy

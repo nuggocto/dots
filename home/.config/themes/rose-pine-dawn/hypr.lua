@@ -1,0 +1,17 @@
+return {
+  name = "rose-pine-dawn",
+  mode = "light",
+  background = "#faf4ed",
+  background_alt = "#fffaf3",
+  foreground = "#575279",
+  muted = "#9893a5",
+  accent = "#286983",
+  active_border = "#56949f",
+  inactive_border = "#dfdad9",
+  red = "#b4637a",
+  green = "#286983",
+  yellow = "#ea9d34",
+  blue = "#286983",
+  magenta = "#907aa9",
+  cyan = "#56949f",
+}

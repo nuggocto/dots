@@ -1,0 +1,71 @@
+# Backups and maintenance
+
+## Check for drift
+
+Run `dots diff` from anywhere after a desktop restore, or `./dots diff`
+from this checkout. Use `--only nvim` to narrow the comparison. The checker
+renders your home path and profile before comparing files. If you installed
+my saved monitor layout, include `--hardware source`.
+
+A difference can be intentional. Apps rewrite settings, and the public
+snapshot omits personal paths and account data. Check each path before
+copying anything. The command checks managed home files, not unrelated
+files, system settings or package versions. It exits with status 1 when
+files differ. It never writes the changes back.
+
+`dots doctor` checks the full desktop. A partial install can report missing
+programs. A running timer doesn't prove a backup completed. Follow the
+[recovery guide](recovery.md) to test one.
+
+## Recover a file
+
+If you need to roll back the whole machine, take a system snapshot before
+installing. The installer backs up files it replaces. Those copies won't
+reverse package upgrades, service changes, the login shell or GSettings.
+
+Each restore that writes home files creates a directory under
+`~/.local/state/dots-backups/`. Open the latest `receipt.json` there and
+find the path you want to recover.
+
+- If `backup` contains a path, use `cp -a` to copy the saved file back to
+  the location in `path`. Save any edits you've made since the restore first.
+- If `backup` is `null`, the installer created the file. There's no earlier copy.
+
+Look under `/var/lib/dots-backups/<timestamp>/` for system files. The
+directory mirrors the original paths, including `etc/` and `usr/local/`.
+
+If the restore stopped midway, check the receipt before retrying. Fix
+the problem and preview the command again without `--apply`.
+
+## Try a restore in an empty directory
+
+This writes the desktop profile to a temporary directory. It leaves your
+home files, packages and services alone.
+
+```sh
+preview=$(mktemp -d)
+./restore.sh --home "$preview" --profile desktop --apply
+ls -a "$preview"
+```
+
+## Edit the dotfiles
+
+Copy only the settings you want to share. Replace personal home paths with
+`@HOME@`. Keep credentials, account data and browser profiles out of the repo.
+
+Install the [CI tools](../.github/workflows) once.
+
+```sh
+sudo pacman -Syu --needed git python python-gobject gtk4 ruff shellcheck fish lua gitleaks
+```
+
+After reviewing your changes, refresh the [manifest](../manifest.json) and
+run the checks from the repo root.
+
+```sh
+python3 scripts/update-manifest.py --write
+./scripts/check.sh
+```
+
+If you only changed the docs, run `./scripts/check.sh` without rewriting
+the manifest.

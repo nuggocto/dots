@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Searchable list of every registered Hyprland binding.
+#
+#   keybindings          open the list in wofi (scroll + type to search)
+#   keybindings --list   print the same list to stdout
+set -euo pipefail
+
+list() {
+  hyprctl binds -j | python3 -c '
+import json, sys
+
+# Display order of modifiers, like Hyprland bind notation.
+MODS = [(64, "SUPER"), (4, "CTRL"), (8, "ALT"), (1, "SHIFT"),
+        (2, "CAPS"), (16, "MOD2"), (32, "MOD3"), (128, "MOD5")]
+
+KEYS = {
+    "mouse:272": "drag (left)",
+    "mouse:273": "drag (right)",
+    "mouse_down": "scroll down",
+    "mouse_up": "scroll up",
+    "RETURN": "ENTER",
+    "ESCAPE": "ESC",
+    "PRINT": "PRINT",
+    "left": "Left",
+    "right": "Right",
+    "up": "Up",
+    "down": "Down",
+    "SPACE": "SPACE",
+}
+
+rows = []
+for bind in json.load(sys.stdin):
+    description = (bind.get("description") or "").strip()
+    if not description:
+        continue
+
+    key = bind["key"]
+    key = KEYS.get(key, key)
+    if key.startswith("XF86"):
+        key = key[4:]
+    if len(key) == 1:
+        key = key.upper()
+
+    mods = [name for bit, name in MODS if bind["modmask"] & bit]
+    combo = " + ".join(mods + [key])
+
+    mask = bind["modmask"]
+    # SUPER first, then the modifier variants, then bare keys / media keys.
+    order = (0 if mask & 64 else 1, mask, key.lower())
+    rows.append((order, combo, description))
+
+rows.sort()
+width = max(len(combo) for _, combo, _ in rows)
+for _, combo, description in rows:
+    print(f"{combo:<{width}}   {description}")
+'
+}
+
+if [ "${1:-}" = "--list" ] || [ "${1:-}" = "-l" ]; then
+  list
+  exit 0
+fi
+
+list | wofi --dmenu --prompt "Keybindings" --width 900 --height 640 --insensitive --no-actions >/dev/null

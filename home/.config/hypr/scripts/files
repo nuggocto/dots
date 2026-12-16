@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# File manager launcher: Nautilus.
+#
+#   files            -> home directory
+#   files /some/path -> that directory
+#   files --cwd      -> directory of the shell running in the focused terminal
+set -euo pipefail
+
+cwd_of_terminal() {
+  local pid
+  pid=$(hyprctl activewindow -j 2>/dev/null | jq -r '.pid // empty' 2>/dev/null || true)
+  [ -n "${pid:-}" ] || return 0
+
+  # Breadth-first through the terminal's process tree; the first shell found is
+  # the one the terminal is actually attached to (kitty/ghostty also spawn
+  # helper processes, so "deepest child" is not reliable).
+  local -a queue=("$pid")
+  local p c exe fallback=""
+  while ((${#queue[@]})); do
+    p="${queue[0]}"
+    queue=("${queue[@]:1}")
+    for c in $(pgrep -P "$p" 2>/dev/null || true); do
+      queue+=("$c")
+      exe=$(basename "$(readlink -f "/proc/$c/exe" 2>/dev/null)" 2>/dev/null || true)
+      case "$exe" in
+        fish | bash | zsh | sh | dash | nu | elvish | xonsh | tcsh | ksh)
+          readlink -f "/proc/$c/cwd" 2>/dev/null && return 0
+          ;;
+      esac
+      [ -n "$fallback" ] || fallback=$(readlink -f "/proc/$c/cwd" 2>/dev/null || true)
+    done
+  done
+
+  [ -n "$fallback" ] && echo "$fallback"
+  return 0
+}
+
+target=""
+case "${1:-}" in
+  --cwd) target=$(cwd_of_terminal) ;;
+  "") ;;
+  *) target=$1 ;;
+esac
+[ -d "${target:-}" ] || target="$HOME"
+
+if ! command -v nautilus >/dev/null 2>&1; then
+  echo "files: nautilus is not installed" >&2
+  exit 1
+fi
+exec nautilus --new-window "$target"

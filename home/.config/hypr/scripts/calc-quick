@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Quick calculator: type an expression, the result goes to the clipboard.
+# Bound separately (SUPER + SHIFT + C) from the GUI calculator.
+set -euo pipefail
+
+expr=$(wofi --dmenu --prompt "=" --width 460 --height 120 --lines 1) || exit 0
+[ -n "${expr:-}" ] || exit 0
+
+result=$(python3 - "$expr" <<'PY'
+import ast, operator, sys
+
+OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+}
+FUNCS = {
+    "sqrt": lambda x: x ** 0.5,
+    "sin": __import__("math").sin,
+    "cos": __import__("math").cos,
+    "tan": __import__("math").tan,
+    "log": __import__("math").log,
+    "abs": abs,
+    "round": round,
+}
+
+def evaluate(node):
+    if isinstance(node, ast.Expression):
+        return evaluate(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return node.value
+    if isinstance(node, ast.BinOp) and type(node.op) in OPS:
+        return OPS[type(node.op)](evaluate(node.left), evaluate(node.right))
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        value = evaluate(node.operand)
+        return value if isinstance(node.op, ast.UAdd) else -value
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in FUNCS:
+        return FUNCS[node.func.id](*[evaluate(a) for a in node.args])
+    raise ValueError("unsupported expression")
+
+value = evaluate(ast.parse(sys.argv[1].replace("^", "**"), mode="eval"))
+if isinstance(value, float) and value.is_integer():
+    value = int(value)
+print(f"{value:.10g}")
+PY
+) || exit 1
+
+printf '%s' "$result" | wl-copy
+notify-send -a calc "$expr = $result" 2>/dev/null || true

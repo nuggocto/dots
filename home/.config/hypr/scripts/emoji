@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# Emoji picker: search by name, copy the glyph to the clipboard.
+set -euo pipefail
+
+read -r -d '' LIST <<'EOF' || true
+😀 grinning
+😄 smile
+😁 grin
+😂 joy
+🤣 rofl
+🙂 slight smile
+😉 wink
+😊 blush
+😇 innocent
+🥰 love
+😍 heart eyes
+😘 kiss
+😎 cool
+🤓 nerd
+🧐 monocle
+🤔 thinking
+🤨 raised eyebrow
+😐 neutral
+😑 expressionless
+😶 no mouth
+🙄 eye roll
+😏 smirk
+😣 persevere
+😥 sad relieved
+😮 surprised
+😯 hushed
+😲 astonished
+🥱 yawn
+😴 sleeping
+🤤 drool
+😪 sleepy
+😌 relieved
+😔 pensive
+🤯 exploding head
+🥳 party
+😭 cry
+😢 sad
+😤 triumph
+😠 angry
+🤬 cursing
+😱 scream
+😨 fearful
+😰 anxious
+🤗 hug
+🤫 shush
+🤭 oops
+🫡 salute
+🫠 melting
+🤝 handshake
+👏 clap
+🙌 raised hands
+🙏 thanks
+👍 thumbs up
+👎 thumbs down
+👌 ok
+✌️ victory
+🤞 fingers crossed
+🫰 finger heart
+💪 muscle
+🧠 brain
+👀 eyes
+🫀 heart organ
+❤️ red heart
+🧡 orange heart
+💛 yellow heart
+💚 green heart
+💙 blue heart
+💜 purple heart
+🖤 black heart
+🤍 white heart
+💔 broken heart
+✨ sparkles
+🔥 fire
+⭐ star
+🌟 glowing star
+⚡ zap
+💥 boom
+💯 hundred
+✅ check
+❌ cross
+⚠️ warning
+🚀 rocket
+🎉 tada
+🎊 confetti
+🎯 target
+🏆 trophy
+🥇 gold medal
+💡 idea
+🔧 wrench
+🛠️ tools
+⚙️ gear
+🧪 test tube
+🐛 bug
+📦 package
+📌 pin
+📎 paperclip
+🔒 lock
+🔑 key
+🗑️ trash
+📝 memo
+📄 page
+📊 chart
+📈 trending up
+📉 trending down
+🗓️ calendar
+⏰ alarm
+⌛ hourglass
+💻 laptop
+🖥️ desktop
+⌨️ keyboard
+🖱️ mouse
+📱 phone
+🎧 headphones
+🎵 music
+📷 camera
+🎬 clapper
+☕ coffee
+🍵 tea
+🍺 beer
+🍕 pizza
+🍔 burger
+🍣 sushi
+🥗 salad
+🍎 apple
+🍋 lemon
+🥑 avocado
+🌙 moon
+☀️ sun
+🌧️ rain
+⛅ partly cloudy
+❄️ snow
+🌈 rainbow
+🌊 wave
+🌲 tree
+🌵 cactus
+🐱 cat
+🐶 dog
+🦊 fox
+🐼 panda
+🦉 owl
+🐙 octopus
+🦀 crab
+🐝 bee
+EOF
+
+sel=$(printf '%s\n' "$LIST" | wofi --dmenu --prompt "Emoji" --width 520 --height 460) || exit 0
+[ -n "${sel:-}" ] || exit 0
+
+glyph=${sel%% *}
+printf '%s' "$glyph" | wl-copy
+notify-send -a emoji "Copied $glyph" 2>/dev/null || true

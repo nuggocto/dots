@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Report the hottest CPU sensor, ignoring GPU, disk and motherboard temperatures.
+set -uo pipefail
+
+max=0
+for device in "${HWMON_ROOT:-/sys/class/hwmon}"/hwmon*; do
+  [ -r "$device/name" ] || continue
+  case "$(<"$device/name")" in
+    coretemp|k10temp|zenpower) ;;
+    *) continue ;;
+  esac
+
+  for sensor in "$device"/temp*_input; do
+    [ -r "$sensor" ] || continue
+    read -r value < "$sensor" || continue
+    [[ $value =~ ^[0-9]+$ ]] || continue
+    (( value > max )) && max=$value
+  done
+done
+
+(( max > 0 )) || exit 0
+degrees=$((max / 1000))
+class=""
+if (( degrees >= 85 )); then
+  class="critical"
+elif (( degrees >= 75 )); then
+  class="warning"
+fi
+
+printf '{"text":"%d°C","tooltip":"CPU %d°C","class":"%s"}\n' "$degrees" "$degrees" "$class"

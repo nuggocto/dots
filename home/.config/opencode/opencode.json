@@ -1,0 +1,111 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "orchestrator",
+  "model": "openai/gpt-6.3-astra",
+  "agents": {
+    "orchestrator": {
+      "mode": "primary",
+      "model": "openai/gpt-6.3-astra#high",
+      "description": "Leads the task, delegates scoped work, and verifies the result.",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "flash-worker", "effect": "allow" }
+      ]
+    },
+    "flash-worker": {
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "description": "Investigates or implements a scoped task and reports changes and checks.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "command": [
+          "bun",
+          "x",
+          "chrome-devtools-mcp@latest"
+        ],
+        "disabled": false,
+        "type": "local"
+      },
+      "cloudflare-api": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-bindings": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://bindings.mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-builds": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://builds.mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-docs": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://docs.mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-observability": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://observability.mcp.cloudflare.com/mcp"
+      },
+      "context7": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "planetscale": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.pscale.dev/mcp/planetscale"
+      },
+      "playwright": {
+        "command": [
+          "bun",
+          "x",
+          "@playwright/mcp@latest"
+        ],
+        "disabled": false,
+        "type": "local"
+      },
+      "sentry": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.sentry.dev/mcp?utm_source=plugin"
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "@HOME@/.local/bin/browse",
+          "mcp"
+        ],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "*",
+      "effect": "allow",
+      "resource": "*"
+    }
+  ],
+  "update": "disable"
+}

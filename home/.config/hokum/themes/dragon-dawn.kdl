@@ -1,0 +1,61 @@
+// Dragon & Dawn — Kanagawa Dragon for dark, Rosé Pine Dawn for light.
+// Structure follows the desktop: compact mono cards, 10pt corners, a hairline
+// border and a wave-blue (Dragon) / foam (Dawn) accent.
+name "Dragon & Dawn"
+
+tokens {
+    width 360
+    radius 10
+    badge-radius 6
+    padding 12
+    gap 6
+    spacing 10
+    icon-size 20
+    font "mono"
+    font-size 12
+    title-weight 650
+    shadow "soft"
+    mark "icon"
+    enter "slide"
+    motion 0.32 0.12
+}
+
+tokens "dark" {
+    fill "#1d1c19" "#181616"
+    text "#c5c9c5"
+    muted "#a6a69c"
+    faint "#625e5a"
+    border 1 "#393836"
+    accent "#8ba4b0"
+}
+
+tokens "light" {
+    fill "#fffaf3" "#faf4ed"
+    text "#575279"
+    muted "#797593"
+    faint "#9893a5"
+    border 1 "#dfdad9"
+    accent "#56949f"
+}
+
+// Header with the app icon and time, then the message. Pictures and progress
+// bars are drawn when the notification carries them.
+template "card" {
+    row gap=8 align="center" {
+        badge
+        text "{source}" size=11 weight=550 color="muted" lines=1 grow=#true
+        text "{time}" size=10 color="faint"
+        close
+    }
+    if "summary" { text "{summary}" weight="title" lines=2 }
+    if "body" { text "{body}" color="muted" lines=6 }
+    if "value" { progress }
+    if "image" { image width=328 height=160 radius=8 }
+    actions
+}
+
+// Critical cards get Hokum's automatic danger border and accent. Leaving the
+// fill alone keeps body text readable in both appearances.
+rule urgency="critical" {
+    tokens { accent "danger" }
+}

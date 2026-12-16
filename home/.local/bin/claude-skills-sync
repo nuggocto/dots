@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Link every shared agent skill into Claude Code's personal skills directory.
+#
+#   claude-skills-sync
+#
+# Source of truth: the shared ~/.agents/skills directory.
+# Existing real directories in ~/.claude/skills are left alone; only symlinks
+# are created or refreshed.
+set -euo pipefail
+
+src="${1:-$HOME/.agents/skills}"
+dest="$HOME/.claude/skills"
+
+[ -d "$src" ] || { echo "claude-skills-sync: missing $src" >&2; exit 1; }
+mkdir -p "$dest"
+
+linked=0
+for d in "$src"/*/; do
+  [ -f "$d/SKILL.md" ] || continue
+  name=$(basename "$d")
+  if [ -e "$dest/$name" ] && [ ! -L "$dest/$name" ]; then
+    echo "keep  $name (real directory)"
+    continue
+  fi
+  ln -sfn "$(readlink -f "$d")" "$dest/$name"
+  linked=$((linked + 1))
+done
+
+echo "linked $linked skill(s) into $dest"

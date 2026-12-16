@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Screenshot helper: region | window | full | menu
+#
+# Region/window/screen are captured with grim. If satty is installed the shot
+# opens in an annotation editor (arrows, text, blur, crop) and is saved to
+# ~/Pictures/Screenshots; otherwise it is saved straight away. Either way the
+# image lands on the clipboard immediately, so a stray Escape never loses it.
+set -euo pipefail
+
+dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$dir"
+
+notify() { notify-send -a screenshot -i "$1" "Screenshot saved" "$1" 2>/dev/null || true; }
+
+pick_mode() {
+  local choice
+  choice=$(printf '%s\n' "Region" "Window" "Screen" |
+    wofi --dmenu --prompt "Capture" --width 300 --height 200) || exit 0
+  case "$choice" in
+    Region) echo region ;;
+    Window) echo window ;;
+    Screen) echo full ;;
+    *) exit 0 ;;
+  esac
+}
+
+grab() {
+  case "$1" in
+    region)
+      local geom
+      geom=$(slurp -d -b '#00000055' -c '#c5c9c5ff' -w 2) || exit 0
+      grim -g "$geom" -
+      ;;
+    window)
+      local geom
+      # wofi may still be closing when this runs from the menu.
+      sleep 0.25
+      geom=$(hyprctl activewindow -j |
+        jq -r 'if .size then "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])" else empty end')
+      if [ -z "$geom" ]; then
+        notify-send -a screenshot "Screenshot" "No active window" 2>/dev/null || true
+        exit 0
+      fi
+      grim -g "$geom" -
+      ;;
+    full) grim - ;;
+    *) echo "usage: screenshot region|window|full|menu" >&2; exit 1 ;;
+  esac
+}
+
+mode="${1:-menu}"
+[ "$mode" = menu ] && mode=$(pick_mode)
+
+tmp="${XDG_RUNTIME_DIR:-/tmp}/screenshot-$$.png"
+trap 'rm -f "$tmp"' EXIT
+
+grab "$mode" >"$tmp"
+[ -s "$tmp" ] || exit 0
+
+# Always have the raw capture on the clipboard, even if the editor is cancelled.
+wl-copy --type image/png <"$tmp"
+
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+
+if command -v satty >/dev/null 2>&1; then
+  satty --filename "$tmp" --output-filename "$file" >/dev/null 2>&1 || true
+  if [ -f "$file" ]; then
+    wl-copy --type image/png <"$file"
+    notify "$file"
+  fi
+else
+  mv "$tmp" "$file"
+  trap - EXIT
+  notify "$file"
+fi

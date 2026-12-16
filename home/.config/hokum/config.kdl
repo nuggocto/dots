@@ -1,0 +1,11 @@
+// Hokum's configuration. The settings window edits this file too, keeping your comments.
+theme "dragon-dawn"
+
+behaviour {
+    position "top-right"
+    stay 8
+    show-at-most 5
+    pause-on-hover #true
+    do-not-disturb #false
+    appearance "dark"
+}

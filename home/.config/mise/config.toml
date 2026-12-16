@@ -1,0 +1,12 @@
+# Keep the system toolchain on PATH. Only these commands use Mise launchers.
+[tools]
+atlas-community = "1.4.0"
+"aqua:planetscale/cli" = "0.365.0"
+checkov = "3.4.15"
+air = "1.67.7"
+terraform = "1.17.3"
+"aqua:pressly/goose" = "3.30.2"
+grpcurl = "1.9.4"
+k6 = "2.4.0"
+terraform-docs = "0.25.1"
+"npm:cf" = "1.1.0"

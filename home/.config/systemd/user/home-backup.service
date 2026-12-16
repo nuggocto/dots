@@ -1,0 +1,11 @@
+[Unit]
+Description=Encrypted home backup to the external Backups drive
+ConditionPathIsMountPoint=/run/media/%u/Backups
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/home-backup
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=6h

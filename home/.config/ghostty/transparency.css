@@ -1,0 +1,5 @@
+/* Ghostty removes .background when background-opacity < 1. Keep the global
+ * GTK theme's solid window background from overriding that transparency. */
+window.window:not(.background) {
+  background-color: transparent;
+}

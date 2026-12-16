@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Waybar widget: sun or moon for the active theme. Click to toggle.
+# Glyphs are written as printf escapes so the file stays plain ASCII.
+set -uo pipefail
+
+theme_bin="$HOME/.local/bin/theme"
+name=$("$theme_bin" status 2>/dev/null || echo kanagawa-dragon)
+
+if [ "$name" = "rose-pine-dawn" ]; then
+  icon=$'\U000f0599'   # md-weather-sunny
+  label="Light · Rosé Pine Dawn"
+else
+  icon=$'\U000f0594'   # md-weather-night
+  label="Dark · Kanagawa Dragon"
+fi
+
+printf '{"text":"%s","tooltip":"%s — click to toggle","class":"%s"}\n' \
+  "$icon" "$label" "$name"

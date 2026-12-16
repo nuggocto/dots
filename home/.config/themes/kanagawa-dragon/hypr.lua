@@ -1,0 +1,17 @@
+return {
+  name = "kanagawa-dragon",
+  mode = "dark",
+  background = "#181616",
+  background_alt = "#12120f",
+  foreground = "#c5c9c5",
+  muted = "#7a8382",
+  accent = "#8ba4b0",
+  active_border = "#8ba4b0",
+  inactive_border = "#393836",
+  red = "#c4746e",
+  green = "#8a9a7b",
+  yellow = "#c4b28a",
+  blue = "#8ba4b0",
+  magenta = "#a292a3",
+  cyan = "#8ea4a2",
+}

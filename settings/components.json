@@ -1,0 +1,168 @@
+{
+  "desktop": {
+    "description": "Hyprland, panels, launchers, audio, fonts and desktop services",
+    "requires": [
+      "shell"
+    ],
+    "home": [
+      ".config/hypr",
+      ".config/arch-update/trusted.json",
+      ".config/waybar",
+      ".config/wofi",
+      ".config/hokum",
+      ".config/dunst",
+      ".config/fontconfig",
+      ".config/gtk-3.0",
+      ".config/gtk-4.0",
+      ".config/mimeapps.list",
+      ".config/user-dirs.dirs",
+      ".config/user-dirs.locale",
+      ".config/xdg-terminals.list",
+      ".config/pavucontrol.ini",
+      ".config/kwalletrc",
+      ".config/systemd/user/dunst.service",
+      ".local/bin/gnome-keyring-start",
+      ".local/bin/update",
+      ".local/share/helium-fonts",
+      ".config/environment.d/10-arch-path.conf"
+    ]
+  },
+  "shell": {
+    "description": "Fish, Ghostty, Starship, Fastfetch and terminal preferences",
+    "requires": [
+      "theme"
+    ],
+    "home": [
+      ".config/fish",
+      ".config/ghostty",
+      ".config/starship.toml",
+      ".config/fastfetch",
+      ".config/btop",
+      ".bashrc",
+      ".bash_profile",
+      ".bash_logout"
+    ]
+  },
+  "theme": {
+    "description": "Shared Kanagawa Dragon / Rose Pine Dawn palettes and theme switcher",
+    "requires": [],
+    "home": [
+      ".config/themes",
+      ".local/bin/theme"
+    ]
+  },
+  "nvim": {
+    "description": "Standalone Neovim configuration, plugins and language tools",
+    "requires": [],
+    "home": [
+      ".config/nvim",
+      ".config/mise/conf.d/oxc.toml",
+      ".local/bin/oxfmt",
+      ".local/bin/oxlint"
+    ]
+  },
+  "opencode": {
+    "description": "OpenCode settings, themes, MCP definitions and skills",
+    "requires": [
+      "skills"
+    ],
+    "home": [
+      ".config/opencode"
+    ]
+  },
+  "zed": {
+    "description": "Zed settings, custom themes and extension auto-install list",
+    "requires": [],
+    "home": [
+      ".config/zed",
+      ".config/environment.d/20-editor.conf",
+      ".local/bin/zed-wait",
+      ".config/mise/conf.d/oxc.toml",
+      ".local/bin/oxfmt",
+      ".local/bin/oxlint"
+    ]
+  },
+  "skills": {
+    "description": "Shared agent instructions and reference files",
+    "requires": [],
+    "home": [
+      ".agents"
+    ]
+  },
+  "agents": {
+    "description": "Claude and Hex preferences, Antigravity skill discovery and shared skills",
+    "requires": [
+      "skills"
+    ],
+    "home": [
+      ".claude",
+      ".gemini/config/skills.json",
+      ".local/share/hex",
+      ".local/bin/claude-skills-sync"
+    ]
+  },
+  "sql": {
+    "description": "psql, MySQL/MariaDB and SQLite clients, SQL formatting and query tools",
+    "requires": [],
+    "home": [
+      ".config/mise/conf.d/sql.toml",
+      ".local/bin/lazysql"
+    ]
+  },
+  "dev": {
+    "description": "Additional developer CLIs, opt-in Mise tools and container commands",
+    "requires": [],
+    "home": [
+      ".config/mise/config.toml",
+      ".config/dlv",
+      ".config/lazydocker",
+      ".local/bin/air",
+      ".local/bin/atlas",
+      ".local/bin/checkov",
+      ".local/bin/cf",
+      ".local/bin/cloudflare",
+      ".local/bin/pscale",
+      ".local/bin/terraform",
+      ".local/bin/task",
+      ".config/mise/conf.d/oxc.toml",
+      ".local/bin/goose",
+      ".local/bin/grpcurl",
+      ".local/bin/k6",
+      ".local/bin/terraform-docs",
+      ".local/bin/oxfmt",
+      ".local/bin/oxlint"
+    ]
+  },
+  "apps": {
+    "description": "Media and writing applications, T3 Code, and their themes",
+    "requires": [
+      "theme"
+    ],
+    "home": [
+      ".config/mpv",
+      ".config/Typora",
+      ".config/vesktop",
+      ".t3/userdata/settings.json",
+      ".t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json"
+    ]
+  },
+  "git": {
+    "description": "Optional Git, GitHub CLI and Lazygit preferences; no identity",
+    "requires": [],
+    "home": [
+      ".config/git",
+      ".config/gh",
+      ".config/lazygit"
+    ]
+  },
+  "backup": {
+    "description": "Optional encrypted home backups to an external drive",
+    "requires": [],
+    "home": [
+      ".local/bin/home-backup",
+      ".config/restic/excludes",
+      ".config/systemd/user/home-backup.service",
+      ".config/systemd/user/home-backup.timer"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+launcher=$(readlink -f "$0")
+case ${1:-} in
+  ""|--all|--official|--aur|--clean)
+    # Hyprland may inherit tty1 while hiding both output streams.
+    if [[ ! -t 0 || ! -t 1 || ! -t 2 ]]; then
+      exec ghostty --title="System update" -e "$launcher" "$@"
+    fi
+    ;;
+esac
+exec python3 -B "${launcher%/*}/updater.py" "$@"

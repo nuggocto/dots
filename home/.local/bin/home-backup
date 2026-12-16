@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Only write backups while the dedicated backup drive is mounted.
+set -euo pipefail
+umask 077
+
+backup_mount="/run/media/$(id -un)/Backups"
+if ! mountpoint -q "$backup_mount"; then
+  printf 'Backup skipped: mount the external backup drive at %s.\n' "$backup_mount"
+  exit 0
+fi
+
+home_source=$(findmnt -n -o SOURCE --target "$HOME")
+backup_source=$(findmnt -n -o SOURCE --mountpoint "$backup_mount")
+# Btrfs reports a virtual device number; resolve its actual backing device.
+home_source=${home_source%%\[*}
+backup_source=${backup_source%%\[*}
+if [[ "$home_source" == "$backup_source" ]]; then
+  printf 'Refusing to back up onto the home filesystem.\n' >&2
+  exit 1
+fi
+if [[ ! -b "$home_source" || ! -b "$backup_source" ]]; then
+  printf 'The backup destination must be a separate physical drive.\n' >&2
+  exit 1
+fi
+home_disks=$(lsblk -srno MAJ:MIN,TYPE "$home_source" | awk '$2 == "disk" { print $1 }')
+backup_disks=$(lsblk -srno MAJ:MIN,TYPE "$backup_source" | awk '$2 == "disk" { print $1 }')
+if [[ -z "$backup_disks" || -z "$home_disks" ]]; then
+  printf 'Cannot identify both physical drives.\n' >&2
+  exit 1
+fi
+for disk in $home_disks; do
+  if grep -qxF -- "$disk" <<< "$backup_disks"; then
+    printf 'Refusing to back up onto the internal home drive.\n' >&2
+    exit 1
+  fi
+done
+
+host=$(uname -n)
+export RESTIC_REPOSITORY="$backup_mount/$host-restic"
+export RESTIC_PASSWORD_FILE="$HOME/.config/restic/password"
+if [[ ! -s "$RESTIC_PASSWORD_FILE" ]]; then
+  printf 'Missing backup password file; refusing to initialize a repository.\n' >&2
+  exit 1
+fi
+
+if [[ ! -e "$RESTIC_REPOSITORY/config" ]]; then
+  restic init
+fi
+restic backup "$HOME" --host "$host" --tag home \
+  --exclude-caches --exclude-file "$HOME/.config/restic/excludes"
+restic check

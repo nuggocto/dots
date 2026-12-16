@@ -1,0 +1,195 @@
+/* Rosé Pine Dawn for Typora — generated for the laptop theme switcher.
+   Palette matches the rest of the desktop (waybar, ghostty, GTK). */
+
+:root {
+  --bg-color: #faf4ed;
+  --text-color: #575279;
+  --side-bar-bg-color: #fffaf3;
+  --control-text-color: #9893a5;
+  --control-text-hover-color: #575279;
+  --active-file-bg-color: #f2e9e1;
+  --active-file-text-color: #575279;
+  --active-file-border-color: #56949f;
+  --item-hover-bg-color: #f2e9e1;
+  --item-hover-text-color: #575279;
+  --select-text-bg-color: rgba(86,148,159,.20);
+  --select-text-font-color: #575279;
+  --code-block-bg-color: #fffaf3;
+  --code-block-text-color: #575279;
+  --primary-color: #56949f;
+  --rawblock-edit-panel-bd: #dfdad9;
+  --md-char-color: #797593;
+  --meta-color: #9893a5;
+  --window-border: 1px solid #dfdad9;
+  --search-select-bg-color: rgba(86,148,159,.20);
+  --monospace: "OpenMono Nerd", "JetBrainsMono Nerd Font", monospace;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: "OpenMono Nerd", "JetBrainsMono Nerd Font", monospace;
+  color: var(--text-color);
+  background: var(--bg-color);
+  line-height: 1.7;
+}
+
+#write {
+  max-width: 54em;
+  margin: 0 auto;
+  padding: 48px 56px 120px;
+  font-size: 1rem;
+}
+
+#write > *:first-child { margin-top: 0; }
+
+/* ---------- headings ---------- */
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  color: #575279;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.6em;
+  margin-bottom: .6em;
+}
+
+#write h1 { font-size: 2em; border-bottom: 1px solid #dfdad9; padding-bottom: .3em; }
+#write h2 { font-size: 1.55em; border-bottom: 1px solid #dfdad9; padding-bottom: .25em; }
+#write h3 { font-size: 1.3em; }
+#write h4 { font-size: 1.1em; }
+#write h5 { font-size: 1em; }
+#write h6 { font-size: .95em; color: #9893a5; }
+
+/* ---------- text ---------- */
+#write p,
+#write li,
+#write dd { color: var(--text-color); }
+
+#write a { color: #56949f; text-decoration: none; border-bottom: 1px solid transparent; }
+#write a:hover { border-bottom-color: #56949f; }
+
+#write strong { color: #575279; }
+#write em { color: #797593; }
+
+#write hr {
+  border: none;
+  border-top: 1px solid #dfdad9;
+  margin: 2em 0;
+}
+
+/* ---------- code ---------- */
+#write code,
+#write tt {
+  font-family: var(--monospace);
+  font-size: .9em;
+  color: #286983;
+  background: #fffaf3;
+  border: 1px solid #dfdad9;
+  border-radius: 4px;
+  padding: .1em .35em;
+}
+
+#write .md-fences {
+  background: #fffaf3;
+  border: 1px solid #dfdad9;
+  border-radius: 8px;
+  padding: 1em 1.15em;
+  margin: 1.2em 0;
+  font-size: .875rem;
+}
+
+#write .md-fences code { border: none; background: transparent; padding: 0; font-size: 1em; }
+
+#write pre.md-meta-block {
+  background: #fffaf3;
+  color: #9893a5;
+  border: 1px solid #dfdad9;
+  border-radius: 8px;
+  padding: 1em;
+  font-size: .85rem;
+}
+
+/* ---------- quotes and tables ---------- */
+#write blockquote {
+  margin: 1em 0;
+  padding: .6em 1em;
+  color: #9893a5;
+  background: #fffaf3;
+  border-left: 3px solid #56949f;
+  border-radius: 0 6px 6px 0;
+}
+
+#write table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+  font-size: .95em;
+}
+
+#write table th,
+#write table td {
+  border: 1px solid #dfdad9;
+  padding: .5em .75em;
+}
+
+#write table th { background: #fffaf3; color: #575279; font-weight: 700; }
+#write table tr:nth-child(2n) td { background: #f2e9e1; }
+
+/* ---------- task lists ---------- */
+#write .task-list-item input[type="checkbox"] { accent-color: #56949f; }
+
+/* ---------- sidebar ---------- */
+#typora-sidebar {
+  background: var(--side-bar-bg-color);
+  border-right: 1px solid #dfdad9;
+  color: #9893a5;
+}
+
+#typora-sidebar .sidebar-tabs { border-bottom: 1px solid #dfdad9; }
+
+#typora-sidebar .file-list-item {
+  border-bottom: 1px solid transparent;
+  color: #9893a5;
+}
+
+#typora-sidebar .file-list-item.active {
+  background: var(--active-file-bg-color);
+  color: #575279;
+  border-left: 2px solid #56949f;
+}
+
+#typora-sidebar .file-list-item:hover { background: #f2e9e1; color: #575279; }
+
+#outline-content .outline-item:hover { background: #f2e9e1; }
+#outline-content .outline-active > .outline-item { color: #56949f; }
+
+/* ---------- chrome ---------- */
+.megamenu-content,
+.megamenu-opened header { background: #faf4ed; }
+
+#top-titlebar, #top-titlebar * { color: #9893a5; }
+
+#typora-quick-open { background: #fffaf3; border: 1px solid #dfdad9; }
+#typora-quick-open-item.active { background: #f2e9e1; color: #575279; }
+
+.modal-dialog { background: #fffaf3; border: 1px solid #dfdad9; }
+.modal-dialog .modal-title { border-bottom: 1px solid #dfdad9; }
+
+.ty-tooltip { background: #fffaf3; color: #575279; border: 1px solid #dfdad9; }
+
+footer.ty-footer { background: #fffaf3; border-top: 1px solid #dfdad9; color: #9893a5; }
+
+/* ---------- source / focus mode ---------- */
+.cm-s-typora-default .cm-header { color: #575279; }
+.cm-s-typora-default .cm-link { color: #56949f; }
+.cm-s-typora-default .cm-string { color: #286983; }
+.cm-s-typora-default .cm-comment { color: #9893a5; }
+
+.on-focus-mode #write > *:not(.md-focus):not(.md-focus-container) { opacity: .35; }

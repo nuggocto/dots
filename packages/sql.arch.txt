@@ -1,0 +1,7 @@
+mariadb-clients
+mise
+postgresql-libs
+sqlc
+sqlfluff
+sqlite
+sqlx-cli

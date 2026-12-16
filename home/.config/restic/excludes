@@ -1,0 +1,19 @@
+# Re-downloadable tools, caches, and temporary build output.
+@HOME@/.cache
+@HOME@/.local/share/Trash
+@HOME@/.local/share/Steam
+@HOME@/.steam
+@HOME@/.local/share/mise
+@HOME@/.local/share/nvim/lazy
+@HOME@/.local/share/nvim/mason
+@HOME@/.cargo/registry
+@HOME@/go/pkg
+@HOME@/.npm
+@HOME@/.bun/install/cache
+@HOME@/.codex/packages
+@HOME@/.codex/tmp
+**/node_modules
+**/.venv
+**/target
+**/__pycache__
+@HOME@/.config/restic/password

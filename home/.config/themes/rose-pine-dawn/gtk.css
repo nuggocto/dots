@@ -1,0 +1,91 @@
+@define-color theme_bg_color #faf4ed;
+@define-color theme_fg_color #575279;
+@define-color theme_base_color #fffaf3;
+@define-color theme_text_color #575279;
+@define-color theme_selected_bg_color #56949f;
+@define-color theme_selected_fg_color #faf4ed;
+@define-color theme_unfocused_bg_color #faf4ed;
+@define-color borders #dfdad9;
+window, .background { background-color: #faf4ed; color: #575279; }
+headerbar { background-color: #fffaf3; color: #575279; border-color: #dfdad9; }
+
+/* libadwaita/GTK4 named colours so GNOME apps (Nautilus, Calculator, …) match */
+@define-color window_bg_color #faf4ed;
+@define-color window_fg_color #575279;
+@define-color view_bg_color #fffaf3;
+@define-color view_fg_color #575279;
+@define-color headerbar_bg_color #fffaf3;
+@define-color headerbar_fg_color #575279;
+@define-color headerbar_border_color #dfdad9;
+@define-color headerbar_backdrop_color #faf4ed;
+@define-color card_bg_color #fffaf3;
+@define-color card_fg_color #575279;
+@define-color popover_bg_color #fffaf3;
+@define-color popover_fg_color #575279;
+@define-color sidebar_bg_color #f2e9e1;
+@define-color sidebar_fg_color #575279;
+@define-color accent_bg_color #56949f;
+@define-color accent_fg_color #faf4ed;
+@define-color accent_color #56949f;
+@define-color destructive_bg_color #b4637a;
+@define-color destructive_fg_color #faf4ed;
+@define-color destructive_color #b4637a;
+@define-color success_bg_color #286983;
+@define-color success_fg_color #faf4ed;
+@define-color success_color #286983;
+@define-color warning_bg_color #ea9d34;
+@define-color warning_fg_color #faf4ed;
+@define-color warning_color #ea9d34;
+@define-color error_bg_color #b4637a;
+@define-color error_fg_color #faf4ed;
+@define-color error_color #b4637a;
+@define-color dialog_bg_color #faf4ed;
+@define-color dialog_fg_color #575279;
+@define-color shade_color #f2e9e1;
+@define-color scrollbar_outline_color #dfdad9;
+@define-color border_color #dfdad9;
+@define-color borders #dfdad9;
+
+/* Context menus (Waybar tray, GTK3) */
+menu, .menu, .context-menu {
+  background-color: #fffaf3;
+  color: #575279;
+  border: 1px solid #dfdad9;
+  padding: 4px;
+}
+menuitem, menuitem label {
+  color: #575279;
+}
+menuitem:hover, menuitem:focus {
+  background-color: #56949f;
+  color: #faf4ed;
+}
+menuitem:hover label, menuitem:focus label {
+  color: #faf4ed;
+}
+menuitem:disabled, menuitem:disabled label {
+  color: #9893a5;
+}
+separator {
+  background-color: #dfdad9;
+  min-height: 1px;
+}
+popover, popover.background {
+  background-color: #fffaf3;
+  color: #575279;
+}
+popover modelbutton:hover {
+  background-color: #56949f;
+  color: #faf4ed;
+}
+
+/* Waybar/GTK tooltips */
+tooltip, tooltip.background {
+  background-color: #fffaf3;
+  color: #575279;
+  border: 1px solid #dfdad9;
+  border-radius: 6px;
+}
+tooltip label {
+  color: #575279;
+}

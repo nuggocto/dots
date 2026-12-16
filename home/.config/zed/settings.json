@@ -1,0 +1,111 @@
+{
+  "language_models": {
+    "opencode": {
+      "show_zen_models": false
+    }
+  },
+  "cli_default_open_behavior": "existing_window",
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "agent_buffer_font_size": 16.0,
+  "agent_ui_font_size": 16.0,
+  "agent_servers": {
+    "opencode": {
+      "type": "custom",
+      "command": "opencode",
+      "args": [
+        "acp"
+      ],
+      "default_config_options": {
+        "effort": "max",
+        "model": "opencode-go/deepseek-v4.1-flash"
+      }
+    }
+  },
+  "vim_mode": true,
+  "agent": {
+    "dock": "right",
+    "tool_permissions": {
+      "default": "confirm"
+    },
+    "message_editor_min_lines": 4,
+    "default_profile": "ask",
+    "play_sound_when_agent_done": "always"
+  },
+  "ui_font_weight": 600.0,
+  "buffer_font_weight": 700.0,
+  "terminal": {
+    "minimum_contrast": 65.0,
+    "cursor_shape": "block",
+    "font_size": 13.0,
+    "font_family": "OpenMono Nerd"
+  },
+  "ui_font_family": "OpenMono Nerd",
+  "buffer_font_family": "OpenMono Nerd",
+  "icon_theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "base_keymap": "VSCode",
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
+  "theme": {
+    "mode": "system",
+    "light": "Rose Pine Dawn",
+    "dark": "Kanagawa Dragon"
+  },
+  "auto_install_extensions": {
+    "angular": true,
+    "astro": true,
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "csharp": true,
+    "csv": true,
+    "dart": true,
+    "discord-presence": true,
+    "docker-compose": true,
+    "dockerfile": true,
+    "elixir": true,
+    "env": true,
+    "fish": true,
+    "git-firefly": true,
+    "gleam": true,
+    "haskell": true,
+    "helm": true,
+    "html": true,
+    "ini": true,
+    "java": true,
+    "kotlin": true,
+    "latex": true,
+    "lua": true,
+    "make": true,
+    "nginx": true,
+    "nix": true,
+    "odin": true,
+    "oxc": true,
+    "php": true,
+    "prisma": true,
+    "proto": true,
+    "ruby": true,
+    "sql": true,
+    "svelte": true,
+    "swift": true,
+    "terraform": true,
+    "toml": true,
+    "vue": true,
+    "xml": true,
+    "zig": true,
+    "ziggy": true
+  }
+}

@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+# Wallpaper switcher for hyprpaper.
+#
+#   wallpaper                 pick an image from ~/Pictures/wallpaper
+#   wallpaper next | prev     cycle through the folder alphabetically
+#   wallpaper set <file|name> apply one image and remember it
+#   wallpaper restore         start hyprpaper and reapply the last choice (login)
+#   wallpaper status          print the image currently on screen
+#
+# Choices are remembered in $XDG_STATE_HOME/wallpaper/current, so a restart
+# comes back to the same picture. Override the folder with WALLPAPER_DIR.
+set -uo pipefail
+
+dir="${WALLPAPER_DIR:-$HOME/Pictures/wallpaper}"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper/current"
+here=$(dirname "$(readlink -f "$0")")
+
+notify() {
+  notify-send -a "Wallpaper" -i "${1:-preferences-desktop-wallpaper}" "${2:-}" 2>/dev/null || true
+}
+
+images() {
+  find "$dir" -maxdepth 1 -type f \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \
+       -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.bmp' \) \
+    -print 2>/dev/null | sort
+}
+
+saved() { cat "$state" 2>/dev/null || true; }
+
+start_daemon() {
+  pgrep -x hyprpaper >/dev/null 2>&1 && return 0
+  setsid hyprpaper >/dev/null 2>&1 < /dev/null &
+  local i
+  for i in $(seq 1 40); do
+    hyprctl hyprpaper listactive >/dev/null 2>&1 && return 0
+    sleep 0.1
+  done
+  echo "wallpaper: hyprpaper did not start" >&2
+  return 1
+}
+
+apply() {
+  local file=$1 mon
+  if [ ! -f "$file" ]; then
+    echo "wallpaper: no such file: $file" >&2
+    return 1
+  fi
+  start_daemon || return 1
+
+  while IFS= read -r mon; do
+    [ -n "$mon" ] || continue
+    hyprctl hyprpaper wallpaper "$mon,$file,cover" >/dev/null 2>&1 \
+      || hyprctl hyprpaper wallpaper "$mon,$file" >/dev/null 2>&1
+  done < <(hyprctl monitors -j 2>/dev/null | jq -r '.[].name')
+
+  mkdir -p "$(dirname "$state")"
+  printf '%s\n' "$file" > "$state"
+}
+
+pick() {
+  local choice
+  if [ ! -d "$dir" ] || [ -z "$(images)" ]; then
+    notify "dialog-information" "No wallpapers in $dir"
+    exit 0
+  fi
+  choice=$("$here/wallpaper-picker" "$dir" "$(saved)") || exit 0
+  [ -n "$choice" ] || exit 0
+  apply "$choice" || exit 1
+  notify "preferences-desktop-wallpaper" "$(basename "$choice")"
+}
+
+cycle() {
+  local step=$1 files cur idx n i
+  mapfile -t files < <(images)
+  n=${#files[@]}
+  if [ "$n" -eq 0 ]; then
+    notify "dialog-warning" "No images in $dir"
+    exit 1
+  fi
+
+  cur=$(saved)
+  idx=-1
+  for i in "${!files[@]}"; do
+    [ "${files[$i]}" = "$cur" ] && idx=$i
+  done
+
+  if [ "$idx" -lt 0 ]; then
+    if [ "$step" -ge 0 ]; then idx=0; else idx=$((n - 1)); fi
+  else
+    idx=$(((idx + step + n) % n))
+  fi
+
+  apply "${files[$idx]}" || exit 1
+  notify "preferences-desktop-wallpaper" "$(basename "${files[$idx]}")"
+}
+
+set_one() {
+  local want=$1 found
+  if [ -z "$want" ]; then
+    echo "usage: wallpaper set <file|name>" >&2
+    exit 1
+  fi
+  if [ -f "$want" ]; then
+    apply "$want"
+    return
+  fi
+  if [ -f "$dir/$want" ]; then
+    apply "$dir/$want"
+    return
+  fi
+  found=$(grep -iF -m1 -- "$want" < <(images) || true)
+  if [ -z "$found" ]; then
+    echo "wallpaper: nothing matching '$want' in $dir" >&2
+    exit 1
+  fi
+  apply "$found"
+}
+
+restore() {
+  local file want
+  file=$(saved)
+  if [ -n "$file" ] && [ -f "$file" ]; then
+    apply "$file"
+    return
+  fi
+
+  # First run: start on the wallpaper that matches the active theme, if any.
+  case "$(readlink -f "${XDG_CONFIG_HOME:-$HOME/.config}/themes/current" 2>/dev/null)" in
+    *rose-pine*) want='*rose*' ;;
+    *)           want='*kanagawa*' ;;
+  esac
+
+  file=$(grep -iF -m1 -- "${want//\*/}" < <(images) || true)
+  [ -n "$file" ] || file=$(head -1 < <(images))
+  if [ -n "$file" ]; then
+    apply "$file"
+  fi
+}
+
+case "${1:-pick}" in
+  pick | "") pick ;;
+  next) cycle 1 ;;
+  prev) cycle -1 ;;
+  set) shift; set_one "${1:-}" ;;
+  restore) restore ;;
+  status)
+    file=$(saved)
+    if [ -n "$file" ] && [ -f "$file" ]; then
+      printf '%s\n' "$file"
+    else
+      echo "none"
+      exit 1
+    fi
+    ;;
+  *)
+    sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    exit 1
+    ;;
+esac

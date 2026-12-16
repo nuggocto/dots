@@ -1,0 +1,53 @@
+# See https://git-scm.com/docs/git-config
+
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status
+[init]
+	defaultBranch = master
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+[color "diff"]
+	meta = yellow bold
+	frag = magenta bold
+	func = cyan bold
+	old = red
+	new = green
+	commit = yellow bold
+	whitespace = red reverse
+	oldMoved = red
+	newMoved = green
+	oldMovedAlternative = red dim
+	newMovedAlternative = green dim
+[commit]
+	verbose = true
+	gpgsign = false
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = -version:refname
+[rerere]
+	enabled = true
+	autoupdate = true
+[gpg]
+	format = ssh
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+
+# Private identity and optional signing settings live outside this project.
+[include]
+	path = local.conf

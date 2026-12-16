@@ -1,0 +1,126 @@
+/**
+ * @name system24 (Solitude)
+ * @author refact0r; palette adapted by nuggocto
+ * @version 3.0.0
+ * @description Solitude palette with System24 ASCII styling.
+ * @source https://github.com/refact0r/system24
+ */
+
+@import url('https://refact0r.github.io/system24/build/system24.css');
+
+body {
+  --font: 'OpenMono Nerd';
+  --code-font: 'OpenMono Nerd';
+  font-weight: 400;
+  letter-spacing: -0.05ch;
+  --gap: 12px;
+  --divider-thickness: 4px;
+  --border-thickness: 2px;
+  --border-hover-transition: 0.2s ease;
+  --animations: off;
+  --list-item-transition: 0.2s ease;
+  --dms-icon-svg-transition: 0.4s ease;
+  --top-bar-height: var(--gap);
+  --top-bar-button-position: titlebar;
+  --top-bar-title-position: off;
+  --subtle-top-bar-title: off;
+  --custom-window-controls: off;
+  --window-control-size: 14px;
+  --custom-dms-icon: off;
+  --custom-dms-background: off;
+  --background-image: off;
+  --transparency-tweaks: off;
+  --remove-bg-layer: off;
+  --panel-blur: off;
+  --bg-floating: var(--bg-3);
+  --small-user-panel: on;
+  --unrounding: on;
+  --round-pfp: off;
+  --remove-pfp-decor: off;
+  --custom-spotify-bar: on;
+  --ascii-titles: on;
+  --ascii-loader: system24;
+  --panel-labels: on;
+  --label-color: var(--text-5);
+  --label-font-weight: 500;
+}
+
+:root {
+  --colors: on;
+  --font: 'OpenMono Nerd';
+  --code-font: 'OpenMono Nerd';
+  --text-0: #101315;
+  --text-1: #eef0f0;
+  --text-2: #d3d6d7;
+  --text-3: #d3d6d7;
+  --text-4: #b9bec0;
+  --text-5: #8b9397;
+  --bg-1: #33393d;
+  --bg-2: #282d30;
+  --bg-3: #171b1d;
+  --bg-4: #101315;
+  --hover: #d3d6d710;
+  --active: #46545b66;
+  --active-2: #46545b99;
+  --message-hover: #d3d6d708;
+  --accent-1: #9bbbd5;
+  --accent-2: #86a9c7;
+  --accent-3: #86a9c7;
+  --accent-4: #9bbbd5;
+  --accent-5: #82b8b3;
+  --accent-new: var(--red-2);
+  --mention: linear-gradient(to right, #86a9c71a 40%, transparent);
+  --mention-hover: linear-gradient(to right, #86a9c726 40%, transparent);
+  --reply: linear-gradient(to right, #d3d6d710 40%, transparent);
+  --reply-hover: linear-gradient(to right, #d3d6d71a 40%, transparent);
+  --online: var(--green-2);
+  --dnd: var(--red-2);
+  --idle: var(--yellow-2);
+  --streaming: var(--purple-2);
+  --offline: var(--text-5);
+  --border-light: #33393d;
+  --border: #46545b;
+  --border-hover: #86a9c7;
+  --button-border: #46545b;
+  --red-1: #e39a92;
+  --red-2: #d9847c;
+  --red-3: #d9847c;
+  --red-4: color-mix(in srgb, #d9847c, black 10%);
+  --red-5: color-mix(in srgb, #d9847c, black 20%);
+  --green-1: #b3cf9f;
+  --green-2: #9fbd8a;
+  --green-3: #9fbd8a;
+  --green-4: color-mix(in srgb, #9fbd8a, black 10%);
+  --green-5: color-mix(in srgb, #9fbd8a, black 20%);
+  --blue-1: #9bbbd5;
+  --blue-2: #86a9c7;
+  --blue-3: #86a9c7;
+  --blue-4: color-mix(in srgb, #86a9c7, black 10%);
+  --blue-5: color-mix(in srgb, #86a9c7, black 20%);
+  --yellow-1: #dfca91;
+  --yellow-2: #d1b879;
+  --yellow-3: #d1b879;
+  --yellow-4: color-mix(in srgb, #d1b879, black 10%);
+  --yellow-5: color-mix(in srgb, #d1b879, black 20%);
+  --purple-1: #c5acd7;
+  --purple-2: #b39ac8;
+  --purple-3: #b39ac8;
+  --purple-4: color-mix(in srgb, #b39ac8, black 10%);
+  --purple-5: color-mix(in srgb, #b39ac8, black 20%);
+}
+
+/* Preserve the existing code palette and unread-channel contrast. */
+.hljs { color: #d3d6d7; background: #171b1d; }
+.hljs-comment { color: #707a80 !important; font-style: italic; }
+.hljs-keyword { color: #b39ac8 !important; }
+.hljs-string { color: #9fbd8a !important; }
+.hljs-number, .hljs-literal { color: #d49a70 !important; }
+.hljs-type, .hljs-built_in { color: #82b8b3 !important; }
+.hljs-title, .hljs-title.function_ { color: #86a9c7 !important; }
+.hljs-attr { color: #c996aa !important; }
+[class*='modeUnreadImportant'] [class*='name'],
+[class*='modeUnreadImportant'] [class*='channelName'] {
+  color: var(--text-1) !important;
+  font-weight: 650;
+  opacity: 1 !important;
+}

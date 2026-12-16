@@ -1,0 +1,3 @@
+#!/bin/sh
+# Arch names the Taskfile runner go-task to avoid a Taskwarrior collision.
+exec /usr/bin/go-task "$@"

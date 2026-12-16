@@ -1,0 +1,230 @@
+@import url("../themes/current/waybar.css");
+
+* {
+  font-family: "OpenMono Nerd", "Noto Sans CJK SC",
+    "Noto Color Emoji", "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: @bg;
+  color: @fg;
+  border: 1px solid @muted;
+  border-radius: 12px;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  padding: 0 8px;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  color: @muted;
+  background: transparent;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  color: @bg;
+  background: @accent;
+}
+
+#workspaces button.urgent {
+  color: @bg;
+  background: @urgent;
+}
+
+#workspaces button:hover {
+  background: @bg-alt;
+  color: @fg;
+}
+
+#clock {
+  padding: 0 12px;
+  color: @fg;
+  font-weight: 700;
+}
+
+#tray,
+#pulseaudio,
+#network,
+#custom-updates,
+#custom-tailscale,
+#bluetooth,
+#cpu,
+#memory,
+#custom-temp,
+#idle_inhibitor,
+#battery,
+#custom-theme,
+#custom-extra,
+#custom-keybinds,
+#custom-power {
+  padding: 0 10px;
+  color: @fg;
+}
+
+/* Give icons their own width while keeping the numbers in OpenMono. */
+#pulseaudio,
+#battery,
+#cpu,
+#memory,
+#custom-temp,
+#custom-extra,
+#network,
+#bluetooth,
+#custom-updates,
+#custom-tailscale,
+#idle_inhibitor,
+#custom-theme,
+#custom-keybinds,
+#custom-power {
+  font-family: "Symbols Nerd Font", "OpenMono Nerd", "Noto Sans CJK SC", "Noto Color Emoji", monospace;
+}
+
+#network,
+#bluetooth,
+#custom-updates,
+#custom-tailscale,
+#idle_inhibitor,
+#custom-theme,
+#custom-keybinds,
+#custom-power {
+  font-size: 15px;
+  font-weight: normal;
+  padding: 0 7px;
+}
+
+#pulseaudio.muted,
+#network.disconnected,
+#network.disabled {
+  color: @urgent;
+}
+
+#custom-updates {
+  color: @accent;
+}
+
+#custom-updates.security {
+  color: @urgent;
+}
+
+#custom-updates.warning {
+  color: @warning;
+}
+
+#custom-tailscale.disconnected {
+  color: @muted;
+}
+
+#custom-tailscale.connected {
+  color: @ok;
+}
+
+#custom-tailscale.warning {
+  color: @warning;
+}
+
+#custom-tailscale.error {
+  color: @urgent;
+}
+
+#cpu.warning,
+#memory.warning,
+#custom-temp.warning {
+  color: @warning;
+}
+
+#cpu.critical,
+#memory.critical,
+#custom-temp.critical {
+  color: @urgent;
+}
+
+#custom-suzumushi {
+  margin: 4px 2px;
+  padding: 0 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: @fg;
+  background: alpha(@accent, 0.14);
+  box-shadow: inset 0 0 0 1px alpha(@accent, 0.24);
+}
+
+#custom-suzumushi.paused {
+  color: mix(@muted, @fg, 0.4);
+  background: alpha(@muted, 0.09);
+}
+
+#custom-suzumushi:hover {
+  background: alpha(@accent, 0.26);
+}
+
+#idle_inhibitor {
+  color: @muted;
+}
+
+#idle_inhibitor.activated {
+  color: @accent;
+}
+
+#custom-theme {
+  color: @accent;
+}
+
+#custom-theme.rose-pine-dawn {
+  color: @warning;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @ok;
+}
+
+#battery.warning {
+  color: @warning;
+}
+
+#battery.critical:not(.charging) {
+  color: @urgent;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+#custom-power {
+  color: @accent;
+  padding-right: 12px;
+}
+
+#custom-keybinds {
+  color: @accent;
+}
+
+#custom-keybinds:hover {
+  color: @fg;
+}
+
+#custom-extra {
+  font-size: 15px;
+  font-weight: normal;
+  padding: 0 7px;
+  color: @muted;
+}
+
+#custom-extra:hover {
+  color: @accent;
+}
+
+@keyframes blink {
+  to { color: @bg; background: @urgent; }
+}
+
+/* Added by kelou setup waybar */
+@import url("kelou/kelou.css");

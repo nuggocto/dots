@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# Waybar status and connection toggle. First click opens a terminal if setup is needed.
+set -uo pipefail
+
+notify() { notify-send -a Tailscale -i network-vpn "$1" "${2:-}" 2>/dev/null || true; }
+
+status_json() {
+  local status
+  status=$(timeout 3s tailscale status --json 2>/dev/null) || return 1
+  jq -e 'type == "object" and (.BackendState | type == "string")' \
+    >/dev/null 2>&1 <<< "$status" || return 1
+  printf '%s\n' "$status"
+}
+
+show_status() {
+  local status
+  if ! status=$(status_json); then
+    jq -cn '{text: "", class: "error", tooltip: "Tailscale unavailable\nClick to start the service / set up permissions"}'
+    return
+  fi
+
+  jq -c '
+    .BackendState as $state |
+    (if $state == "Running" then
+      {class: (if (.Health // [] | length) > 0 or .Self.Online == false then "warning" else "connected" end),
+       label: "Tailscale connected", action: "Click to disconnect"}
+    elif $state == "Stopped" then
+      {class: "disconnected", label: "Tailscale disconnected", action: "Click to connect"}
+    elif $state == "NeedsLogin" then
+      {class: "warning", label: "Tailscale: login required", action: "Click to sign in"}
+    elif $state == "NeedsMachineAuth" then
+      {class: "warning", label: "Tailscale: device approval required", action: "Approve this device in the Tailscale admin console"}
+    elif $state == "Starting" then
+      {class: "warning", label: "Tailscale connecting", action: "Click to disconnect"}
+    else
+      {class: "warning", label: ("Tailscale: " + $state), action: "Click to connect"}
+    end) as $view |
+    {text: "", class: $view.class, tooltip: ([
+      $view.label,
+      (if $state == "Running" then
+        (.Self.HostName // ""),
+        ((.TailscaleIPs // []) | join("\n")),
+        ("Online peers: " + ([.Peer // {} | .[] | select(.Online)] | length | tostring)),
+        (if .Self.Online == false then "Control server: offline" else empty end),
+        (.Health // [])[]
+      else empty end),
+      "", $view.action
+    ] | join("\n") | @html)}
+  ' <<< "$status"
+}
+
+operator_user() { timeout 3s tailscale get operator 2>/dev/null; }
+
+# Runs in Ghostty so sudo and any login link are visible, never hidden inside Waybar.
+terminal_setup() {
+  local action=$1
+  printf 'Tailscale Waybar setup\n\n'
+  printf 'The background service starts at boot; the icon controls the VPN connection.\n'
+  printf 'Your user will be allowed to control Tailscale without sudo.\n\n'
+  if ! systemctl is-enabled --quiet tailscaled || ! systemctl is-active --quiet tailscaled; then
+    sudo systemctl enable --now tailscaled || return 1
+  fi
+  if [ "$(operator_user)" != "$(id -un)" ]; then
+    sudo tailscale set --operator="$(id -un)" || return 1
+  fi
+  if [ "$action" = up ]; then
+    tailscale up --timeout=2m
+  else
+    timeout 10s tailscale down
+  fi
+}
+
+mode=${1:-status}
+case "$mode" in
+  status) show_status; exit 0 ;;
+  toggle|setup) ;;
+  *) printf 'Usage: %s [status|toggle|setup [up|down]]\n' "$0" >&2; exit 2 ;;
+esac
+
+# Ignore rapid repeated clicks while an operation or setup terminal is active.
+exec 9>"${XDG_RUNTIME_DIR:?}/waybar-tailscale.lock"
+flock -n 9 || exit 0
+
+if [ "$mode" = setup ]; then
+  action=${2:-up}
+  case "$action" in up|down) ;; *) exit 2 ;; esac
+  if terminal_setup "$action"; then
+    notify "Tailscale updated"
+  else
+    notify "Tailscale setup / connection failed" "See the terminal for details."
+    printf '\n'
+    read -rp 'Press Enter to close...' _
+    exit 1
+  fi
+  exit 0
+fi
+
+status=$(status_json) || status='{"BackendState":"Unavailable"}'
+state=$(jq -r '.BackendState' <<< "$status")
+action=up
+case "$state" in Running|Starting) action=down ;; esac
+
+if [ "$state" = Unavailable ] || [ "$(operator_user)" != "$(id -un)" ] || [ "$state" = NeedsLogin ]; then
+  # The terminal child takes its own lock after this process releases it.
+  flock -u 9
+  exec ghostty --title=Tailscale -e "$0" setup "$action"
+fi
+
+if output=$(timeout 25s tailscale "$action" 2>&1); then
+  if [ "$action" = up ]; then
+    notify "Tailscale connected"
+  else
+    notify "Tailscale disconnected"
+  fi
+else
+  notify "Could not toggle Tailscale" "${output:-Operation timed out; hover the icon for the current status.}"
+  exit 1
+fi
