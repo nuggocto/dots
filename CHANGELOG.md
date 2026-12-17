@@ -1,5 +1,21 @@
 # Release notes
 
+## 1.0.2 - 2026-12-17
+
+`dots sync` now finds new Neovim Lua settings and plugins, OpenCode and
+Zed themes, and Markdown instructions referenced by OpenCode.
+
+- Preview discoveries with `dots sync`. After `dots sync --apply`, use
+  `git status --short` to find new files. Review them before staging.
+- OpenCode includes a reviewer and a synthesizer. Delegation requires
+  approval. Sync imports agent names, descriptions and models while keeping
+  local permissions and MCP credentials out of the checkout.
+- Updated the pinned versions of nvim-lspconfig, rustaceanvim and vim-dadbod-ui.
+
+See [what gets copied](docs/maintenance.md#what-gets-copied) and the
+[agent settings](docs/setup.md#coding-assistants). Pulling the release
+leaves your live configuration unchanged.
+
 ## 1.0.1 - 2026-12-17
 
 Preview changes from your home directory with `dots sync`. Run

@@ -97,11 +97,16 @@ Otherwise it downloads that release and verifies it. It skips matching fonts.
 
 ## Coding assistants
 
-OpenCode uses Claude Opus with a DeepSeek Flash worker. Sign in to each
-provider separately. Both agents can read and search project files. They
-ask before running shell commands or editing files. Direct reads of
-`.env` and `.env.*` files are denied. Review commands before approving
-them because shell commands and searches can still expose secrets.
+Claude Opus coordinates tasks using the [orchestration rules](../home/.config/opencode/instructions/orchestrator.md).
+DeepSeek Flash handles scoped work. Two GPT-6.3 Astra agents review changes
+and combine worker reports. Sign in to each provider separately.
+
+The orchestrator asks before delegating. The worker asks before editing
+files or running shell commands. The reviewer can request approval for
+Git inspection commands. The synthesizer cannot edit files or run commands.
+
+Direct reads of `.env` and `.env.*` files are denied. Review commands before
+approving them because shell commands and searches can still expose secrets.
 
 The [MCP servers](../home/.config/opencode/opencode.json) are disabled
 by default. Review the command or URL for each server you want to use,

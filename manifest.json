@@ -1548,7 +1548,7 @@
     {
       "path": "home/.config/nvim/lazy-lock.json",
       "kind": "file",
-      "sha256": "9994a1395958736dfe2e1eca0dddbaae51edbe9325f6d684bc8b6959a3964f2c",
+      "sha256": "5948c1d20644c3435adaf00c586e2c7375abe725c1f753d957a9e63acd6570ea",
       "mode": 420
     },
     {
@@ -1696,9 +1696,15 @@
       "mode": 384
     },
     {
+      "path": "home/.config/opencode/instructions/orchestrator.md",
+      "kind": "file",
+      "sha256": "9aef02753813ee310a2f546dee478c9a4efbfc5369b7ff70aba4950e1c9b2b8e",
+      "mode": 420
+    },
+    {
       "path": "home/.config/opencode/opencode.json",
       "kind": "file",
-      "sha256": "9aae886a53202896226b481d4dde87f42c4de47e5250588ae7982b703311ac37",
+      "sha256": "7fad8c70d6c83e2b60ea540d988d26eab6248104a55fb05c38479bd3a7b7647e",
       "mode": 420
     },
     {

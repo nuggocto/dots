@@ -39,7 +39,7 @@ and ReGreet, sets a US keyboard layout and uses the `en_US.UTF-8` locale.
 Git preferences are a [separate step](docs/setup.md#git).
 
 OpenCode asks before running shell commands, editing files or delegating
-to the Flash worker. MCP servers start disabled. See the
+to a subagent. MCP servers start disabled. See the
 [OpenCode settings](docs/setup.md#coding-assistants) before enabling them.
 
 Close Helium so the installer can update its settings. Stay at the terminal
@@ -93,7 +93,8 @@ git diff
 ```
 
 The first command previews the files. The second copies portable settings
-into the checkout and updates the manifest. Use `--only nvim` or
+into the checkout and updates the manifest. Check `git status` for new files.
+Use `--only nvim` or
 `--only opencode` to [sync selected tools](docs/maintenance.md#sync-your-settings).
 
 ## Guides

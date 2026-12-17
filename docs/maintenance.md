@@ -29,6 +29,7 @@ run these commands from the checkout.
 ```sh
 dots sync --only opencode --only nvim
 dots sync --only opencode --only nvim --apply
+git status --short
 git diff
 ./scripts/check.sh
 ```
@@ -37,6 +38,8 @@ Omit `--only` to check every component. See `./restore.sh --list` for names.
 Sync checks only the components you name. Use `--home PATH` to read another
 home directory.
 
+- **ADD** means sync found a new file. Git lists it as untracked after
+  `--apply`. Open the file to review it. Plain `git diff` skips untracked files.
 - **UPDATE** means the file has portable changes. With `--apply`, sync
   writes those files and their hashes to the checkout. You decide what to
   stage, commit and push.
@@ -47,10 +50,23 @@ home directory.
 
 ### What gets copied
 
-Sync considers regular files already listed under `home/` in the manifest.
-It skips missing files, symlinks, new files, system settings and package
-inventories. It keeps home paths portable and preserves the laptop battery
-module when syncing a desktop bar.
+Sync checks regular files in the manifest and looks for new files directly
+inside these directories under `~/.config/`.
+
+| Directory | New files |
+| --- | --- |
+| `nvim/lua/config` and `nvim/lua/plugins` | Lua settings and plugins |
+| `zed/themes` and `opencode/themes` | JSON themes |
+| `opencode/instructions` | Markdown files referenced in `opencode.json` |
+
+Use letters, numbers, underscores and hyphens in new filenames. The
+[discovery rules](../scripts/discovery.py) skip names such as `local.lua`
+and `private.md`. Sync skips symlinks and never deletes files. Review
+new scripts and instructions before sharing them.
+
+Sync imports OpenCode subagents by name, model and description. New ones
+start with read and search access. The orchestrator asks before delegating.
+Edit permissions in the checkout if an agent needs additional tools.
 
 OpenCode, Zed, Claude, T3 Code, Hex and Vesktop mix preferences with local
 state. Sync copies [selected fields](../scripts/sync.py) from those files.

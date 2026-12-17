@@ -156,3 +156,84 @@ class SyncTest(unittest.TestCase):
 
         self.run_sync("--overwrite", "--apply")
         self.assertEqual((self.saved / ".bashrc").read_text(), "echo second")
+
+    def test_discovers_agents_and_only_referenced_public_instructions(self):
+        name = ".config/opencode/opencode.json"
+        folder = ".config/opencode/instructions"
+        local = json.loads((self.saved / name).read_text())
+        local["agents"]["auditor"] = {
+            "mode": "subagent",
+            "model": "example/auditor",
+            "description": "Review changes.",
+            "permissions": [{"action": "*", "resource": "*", "effect": "allow"}],
+            "environment": {"API_KEY": "not-for-export"},
+        }
+
+        self.write(f"{folder}/audit.md", "Check the diff.\n")
+        self.write(f"{folder}/notes.md", "Unreferenced notes")
+        self.write(f"{folder}/private.md", "Personal notes")
+        (self.home / folder / "link.md").symlink_to("notes.md")
+        local["instructions"] = [
+            str(self.home / folder / "audit.md"),
+            f"~/{folder}/private.md",
+            f"~/{folder}/link.md",
+            "~/Documents/notes.md",
+        ]
+        self.write(name, json.dumps(local))
+
+        preview = self.run_sync("--only", "opencode")
+        self.assertIn(f"ADD    home/{folder}/audit.md", preview)
+        self.assertFalse((self.saved / folder / "audit.md").exists())
+
+        self.run_sync("--only", "opencode", "--apply")
+        saved = json.loads((self.saved / name).read_text())
+        auditor = saved["agents"]["auditor"]
+        self.assertEqual(auditor["model"], "example/auditor")
+        self.assertEqual(auditor["permissions"][0]["effect"], "deny")
+        self.assertNotIn("environment", auditor)
+        self.assertIn(
+            {"action": "subagent", "resource": "auditor", "effect": "ask"},
+            saved["agents"]["orchestrator"]["permissions"],
+        )
+
+        self.assertIn(f"~/{folder}/audit.md", saved["instructions"])
+        self.assertNotIn("~/Documents/notes.md", saved["instructions"])
+        for excluded in ("notes.md", "private.md", "link.md"):
+            self.assertFalse((self.saved / folder / excluded).exists())
+
+        self.assertIn("No eligible changes", self.run_sync())
+        subprocess.run(
+            ["python3", self.repo / "scripts/update-manifest.py"], check=True, capture_output=True
+        )
+
+    def test_discovery_respects_components_and_skips_local_files(self):
+        plugin = ".config/nvim/lua/plugins/outline.lua"
+        theme = ".config/zed/themes/sunrise.json"
+        private = ".config/nvim/lua/config/local.lua"
+        self.write(plugin, "return {}\n")
+        self.write(private, "return {}\n")
+        self.write(theme, '{"name":"Sunrise"}')
+
+        self.run_sync("--only", "nvim", "--apply")
+        self.assertTrue((self.saved / plugin).is_file())
+        self.assertFalse((self.saved / private).exists())
+        self.assertFalse((self.saved / theme).exists())
+
+        self.run_sync("--only", "zed", "--apply")
+        self.assertTrue((self.saved / theme).is_file())
+        self.assertIn("No eligible changes", self.run_sync())
+
+    def test_new_instruction_with_credentials_blocks_the_import(self):
+        name = ".config/opencode/opencode.json"
+        instruction = ".config/opencode/instructions/demo.md"
+        original = (self.saved / name).read_bytes()
+        manifest = self.manifest.read_bytes()
+
+        self.write(instruction, "password: private-value")
+        self.write(name, json.dumps({"instructions": ["~/" + instruction]}))
+
+        output = self.run_sync("--apply", success=False)
+        self.assertNotIn("private-value", output)
+        self.assertFalse((self.saved / instruction).exists())
+        self.assertEqual((self.saved / name).read_bytes(), original)
+        self.assertEqual(self.manifest.read_bytes(), manifest)
