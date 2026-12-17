@@ -79,18 +79,16 @@ and compiler support before adopting any of these flags.
 - Generate `compile_commands.json` (`CMAKE_EXPORT_COMPILE_COMMANDS=ON`, Meson
   does it by default, or a compilation database generator for Make) so clangd
   and clang-tidy see the real flags.
-- A unity build compiles one `.c` file that includes the others. It is simple
-  and fast to rebuild fully; keep every included file `static`-clean so names do
-  not collide.
+- A unity build compiles one `.c` file that includes the others. Compare full
+  and incremental rebuilds before adopting it. Even file-local names can collide
+  in the combined translation unit.
 - `mold` speeds up linking and `sccache` or `ccache` speeds up rebuilds; both are
   optional and must not change the output.
 
 ## Tools
 
-- **Build.** a `build.sh` unity build for your own programs, Meson for
-  libraries and cross-platform projects, CMake with Ninja when the project must
-  fit the wider CMake ecosystem, and Make for small projects. Follow whatever
-  the repository already uses.
+- **Build.** Keep the project's build system. For new work, weigh a small
+  script or Make against the target and integration needs of Meson or CMake.
 - **Compilers.** Exercise both GCC and Clang for portability changes when
   the project supports both.
 - **Editor.** clangd with `compile_commands.json` (CMake export, Meson's build

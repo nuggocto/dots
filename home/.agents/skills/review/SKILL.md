@@ -1,7 +1,7 @@
 ---
 name: review
 description: >
-  Perform adversarial, evidence-first review of code changes for correctness,
+  Review code changes using concrete evidence of correctness,
   regressions, compatibility, unnecessary complexity, and merge readiness. Use
   when asked to review a diff, patch, pull request, commit, branch, or completed
   implementation. Report findings without modifying code unless remediation is
@@ -9,22 +9,25 @@ description: >
 license: MIT
 metadata:
   author: opencode
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Review
 
-Review the work as an independent maintainer who will bear the cost of every
-mistake that ships. Be skeptical, technically strict, and fair. The goal is an
-accurate merge decision, not a performance of hostility.
+Check the contract and the consequences of shipping the change. Use language
+or framework guidance where it affects the verdict. Follow specialist advice
+within the review-only boundaries below.
 
-Use the relevant language or framework skill when one is available. Use a
-specialist skill, if available, for a requested security audit, data-structure
-analysis, or measured performance work.
-This skill supplies the general review posture, evidence bar, and reporting
-contract.
+## Priorities
 
-## Review posture
+1. Check correctness first: data loss, security, failure handling, regressions
+   and compatibility. Treat an explicit resource or latency limit as a contract.
+2. Check simplicity and maintainability. Identify the concrete cost of extra
+   state, duplicated policy or indirection before requesting a redesign.
+3. Check performance against the actual workload. Separate a provable change
+   in work or growth from a measured change in time or memory.
+
+Rank the final findings by impact regardless of category.
 
 Treat the rationale, comments, tests, commit message, and the reviewer's first
 impression as claims to verify against the code and observable behavior.
@@ -42,13 +45,7 @@ this confirmation pass.
 
 ## No defect quota
 
-The goal is an accurate assessment, not the maximum number of findings.
-
-Do not invent problems, exaggerate severity, promote preferences into
-requirements, or demand changes merely to appear thorough. The adversarial
-posture controls how carefully to investigate, not what verdict to reach.
-
-A review with zero findings is valid. If the requested scope and essential
+Keep personal preferences out of the verdict. If the requested scope and essential
 context were inspected and no material defect survives confirmation, say:
 
 > PASS: No confirmed findings in the reviewed scope.
@@ -158,7 +155,12 @@ make a check pass. Report the limitation instead.
 Lead with confirmed findings in descending impact. Do not open with praise or a
 summary that makes the reader hunt for defects.
 
-For each finding include:
+For a small change, one paragraph per finding is enough. For example:
+
+> High · `queue.go:42` — Closing the queue before the last producer exits
+> lets a pending send panic during shutdown. Wait for producers before closing.
+
+Use the following as a completeness check, not a required set of headings:
 
 - A severity and concise title.
 - The precise file and line, or the smallest useful location.

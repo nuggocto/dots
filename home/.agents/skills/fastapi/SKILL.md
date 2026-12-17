@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: opencode
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # FastAPI
@@ -20,18 +20,11 @@ Preserve the project's architecture, tools, and deployment choices.
 
 ## Compatibility
 
-Read `pyproject.toml`, the lockfile, installed package metadata, and CI to
-identify the supported Python range and actual FastAPI, Starlette, Pydantic,
-HTTP client, and ASGI server versions. Check features against the oldest
-supported combination. Keep existing pins unless the task calls for an upgrade.
-
-For new services, check [FastAPI package metadata](https://pypi.org/project/fastapi/)
-and choose the latest stable combination supported by the deployment platform.
-FastAPI dropped Python 3.10 in 0.162.6, raising its minimum to Python 3.11.
-Check the selected release and dependencies for any higher requirements.
-Resolve and lock the stack together rather than independently forcing transitive
-versions. For upgrades, review the intervening [release notes](https://fastapi.tiangolo.com/release-notes/)
-and test affected behavior on the target stack.
+For a route fix, check the installed stack and relevant contract tests.
+Keep existing pins. For new services, upgrades, or changes to route inspection,
+dependency scopes, teardown order or request validation, check the
+[compatibility guide](references/compatibility.md) against the oldest supported
+combination.
 
 ## Structure and routing
 
@@ -40,9 +33,8 @@ and test affected behavior on the target stack.
 - Let handlers translate HTTP input, call the application operation, and
   map its result. Keep business policy independent of transport types where
   practical. Use an app factory when tests need isolated configuration or state.
-- For nested routers, check the routes exposed by the assembled application.
-  For programmatic inspection, `iter_route_contexts()` is available from
-  FastAPI 0.137.2. Do not assume a flat `router.routes` list.
+- Check the routes exposed by the assembled application, including nested
+  prefixes and dependencies. Do not assume a flat `router.routes` list.
 - Change generator inputs first, then regenerate clients or schemas with the
   project's pinned tools. Review the diff for unintended contract changes.
 
@@ -53,9 +45,9 @@ resources explicitly rather than opening connections or loading models on import
 
 | Lifetime | When to use it |
 | --- | --- |
-| Function | FastAPI 0.121.0+ supports `Depends(provider, scope="function")` for cleanup after the handler and before sending the response. Do not close a resource the stream still needs. |
-| Request | The default for `yield` dependencies. FastAPI 0.118.0 restored cleanup after sending the response. Check teardown timing on older versions, especially for streams. |
-| Lifespan | FastAPI 0.166.0+ supports `Depends(provider, scope="lifespan")` for a shared client, pool, or model initialized once per application lifespan in each worker. |
+| Function | Release after the handler when serialization and streaming no longer need the resource. |
+| Request | Hold through response delivery when a stream still reads from the resource. Verify teardown timing on the pinned version. |
+| Lifespan | Share a client, pool or model across requests within one application lifespan in each worker. |
 
 - Keep a working `FastAPI(lifespan=...)` handler where appropriate. It also
   works on versions predating lifespan dependencies. With a lifespan handler,
@@ -66,13 +58,9 @@ resources explicitly rather than opening connections or loading models on import
 - Lifespan dependencies may depend only on other lifespan dependencies.
   A request-scoped generator cannot depend on a function-scoped resource
   it needs for cleanup. Keep user identity and request sessions out of shared state.
-- Prefer `Annotated[T, Depends(provider)]` for injected values. FastAPI
-  0.167.0+ also accepts annotated dependency aliases in `dependencies=[...]`
-  when the caller does not need the result. On older versions, use
-  `Depends(provider)` entries in that list.
-- FastAPI 0.168.0+ can enter providers decorated with `@contextmanager` or
-  `@asynccontextmanager` when passed directly to `Depends`. For compatibility,
-  use a plain generator dependency that enters the context and yields its value.
+- Prefer `Annotated[T, Depends(provider)]` for injected values. If the caller
+  needs only the check, use a route dependency. A plain generator dependency
+  can enter a context manager and yield its value across supported stacks.
 - Request dependencies normally reuse a cached result. Use `use_cache=False`
   only for a deliberate fresh evaluation. Keep cleanup in `finally` and
   re-raise caught exceptions unless intentionally translating them.
@@ -110,16 +98,14 @@ and [yield dependency scopes](https://fastapi.tiangolo.com/tutorial/dependencies
 - Decide whether to coerce values and accept extra fields. Headers, query
   parameters, and forms start as strings. Check `extra="forbid"` against
   fields supplied to other dependencies in the same location.
-- On FastAPI 0.148.0+, omitted parameter defaults normally skip validation.
-  Use `validate_default=True` where required and supported. Test the actual
-  route when changing defaults, aliases, forms, or unions.
+- Test omitted and supplied values on the actual route when changing defaults,
+  aliases, forms or unions. Validate defaults when the contract requires it.
 - Prefer Pydantic v2 `model_validate`, `model_dump`, `field_validator`, and
   `model_validator` on v2 projects. Keep validators deterministic and free of
   I/O. Use `json_schema_extra` for schema extensions. Reserve `model_construct()`
   for trusted, already validated data.
-- FastAPI 0.132.0+ checks JSON `Content-Type` by default. Keep strict checks
-  enabled. Test legacy clients and requests with missing or wrong media types
-  before considering an exception.
+- Keep strict JSON `Content-Type` checks enabled. Test legacy clients and
+  requests with missing or wrong media types before considering an exception.
 - Raise `HTTPException` for expected HTTP failures. Map domain errors centrally.
   Preserve the service's error envelope and stable machine-readable codes.
   Return a generic 500 for unexpected failures. Keep credentials, raw bodies,

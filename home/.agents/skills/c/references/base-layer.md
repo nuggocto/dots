@@ -1,9 +1,7 @@
 # Base-layer patterns
 
-Read this reference when writing new C modules in the default style, or when a
-repository already uses arenas, `String8`-style strings, nil sentinels, or
-lanes. These patterns follow Ryan Fleury's articles and the RAD Debugger
-`src/base` layer; adapt names to the repository.
+Use the sections that fit the workload or existing code. These optional
+patterns follow Ryan Fleury's articles and the RAD Debugger `src/base` layer.
 
 ## Layering
 
@@ -34,14 +32,14 @@ static Temp temp_begin(Arena *a) { return (Temp){a, a->pos}; }
 static void temp_end(Temp t)     { t.arena->pos = t.pos; }
 ```
 
-- Reserve a large address range (`mmap` with `PROT_NONE`, `VirtualAlloc` with
-  `MEM_RESERVE`) and commit pages as `pos` grows. A gigabyte reservation costs
-  address space, not memory, on 64-bit systems.
+- For bounded lifetimes, a fixed buffer can suffice. Consider a virtual address
+  reservation with incremental commitment when pointer stability matters
+  and the target's address space and resource limits allow it.
 - Compute the aligned end with `ckd_add` and fail cleanly when it exceeds the
   reservation; return `nullptr` or the repository's error value, and mark the
   push function `[[nodiscard]]`.
-- Zero pushed memory by default so new objects start in their zero state. Offer
-  a `_no_zero` variant only for buffers that are written before being read.
+- Initialize typed objects explicitly when all-zero bytes may differ from
+  their intended initial value. Check that reused storage is initialized too.
 - `temp_begin`/`temp_end` give a nested lifetime inside an arena: everything
   pushed after `temp_begin` disappears at `temp_end`.
 
@@ -82,9 +80,8 @@ static Node nil_node = {.next = &nil_node};
 Node *node_find(Node *first, String8 name); // returns &nil_node when absent
 ```
 
-- Reading through the nil object is always safe and yields zeros, so callers
-  can chain lookups without NULL checks. Never write to it; keep it `static` and
-  check for it (`n == &nil_node`) before mutation.
+- The sentinel's `next` points to itself. End traversal at `&nil_node`, not
+  NULL. Keep it private and never mutate it through a lookup result.
 
 ## Lifetimes and handles
 
@@ -94,14 +91,16 @@ Node *node_find(Node *first, String8 name); // returns &nil_node when absent
 - Free lists inside an arena recycle fixed-size objects without returning them
   to the OS.
 
-## Multi-core by default
+## Partitioned work
 
-- Start one lane (thread) per core and run the same entry point on all of them.
-  Each lane computes its range from its index and the lane count:
+- Choose lanes based on available CPU and independent work. For a positive
+  lane count and `lane_idx < lane_count`, distribute the remainder without
+  multiplying the full input count by the lane index:
 
 ```c
-uint64_t first = count * lane_idx / lane_count;
-uint64_t one_past_last = count * (lane_idx + 1) / lane_count;
+uint64_t width = count / lane_count, extra = count % lane_count;
+uint64_t first = width * lane_idx + (lane_idx < extra ? lane_idx : extra);
+uint64_t one_past_last = first + width + (lane_idx < extra);
 ```
 
 - Write results into per-lane slots, wait at a barrier, then combine. Single-lane

@@ -14,6 +14,23 @@ directives, GODEBUG settings, or code whose behavior depends on the toolchain.
 - Read the release notes for every skipped minor release and inspect security
   fixes for the selected patch.
 
+## Version-sensitive choices
+
+Check the file's effective language version and the oldest supported toolchain
+separately. Verify syntax such as `new(expression)` and generic methods against
+the selected language specification before using them. Check the project's
+vet configuration for `stdversion` diagnostics.
+
+| Task | Option to check | Earlier toolchains |
+| --- | --- | --- |
+| Join non-panicking tasks without results | `sync.WaitGroup.Go` (1.25+) | Call `Add` before launching and defer `Done` inside the goroutine. |
+| Test timing behavior | `testing/synctest` (1.25+) | Inject a clock and synchronize explicitly. |
+| Keep test artifacts | `t.ArtifactDir()` and `go test -artifacts` (1.26+) | Use the project's artifact workflow. |
+| Benchmark a loop | `for b.Loop()` (1.24+) | Use `b.N` and account for setup time. |
+
+For fallible tasks using `errgroup.WithContext`, bound fan-out, observe
+cancellation and call `Wait`. Do not reuse the derived context after `Wait`.
+
 ## Upgrade review
 
 - Treat the `go` directive as more than a toolchain floor. It selects the

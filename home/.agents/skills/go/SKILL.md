@@ -1,18 +1,20 @@
 ---
 name: go
 description: >
-  Production-grade Go guidance focused on idiomatic code, clear architecture
-  boundaries, reliability, and testability. Use when working with Go code, .go
-  files, go.mod modules, libraries, CLIs, services, APIs, or workers.
+  Write, debug or review Go code, .go files, Go modules and workspaces.
+  Use for Go package design, error contracts, goroutine lifetimes, tests,
+  profiling and toolchain changes.
 license: MIT
 metadata:
   author: opencode
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
 # Go
 
-Use this skill for production-grade Go applications, libraries, services, APIs, workers, and tooling. Apply the backend stack options only when creating or extending a backend service. Prefer the repository's existing patterns over generic defaults.
+For a local fix, start with the affected package, callers and tests. Check
+the module's minimum Go version. Expand to the wider workflow for changes to
+public contracts, build settings or behavior across packages.
 
 The `go` directive sets the minimum toolchain and the language semantics. Before consulting APIs, resolve it together with the `toolchain` directive, `GOTOOLCHAIN`, dependency versions, build tags, and CI matrix from `go.mod`, `go.work`, `go.sum`, and automation.
 
@@ -31,12 +33,12 @@ For new projects, check the [Go release history](https://go.dev/doc/devel/releas
 
 - Prefer the standard library and small dependencies.
 - Prefer concrete types first; introduce interfaces only for real seams.
-- Prefer explicit dependencies, per-call context propagation, and structured service logging.
+- Pass dependencies explicitly. Let applications choose logging policy.
 - Prefer simple package layouts over layered ceremony.
 - Do not add abstractions, frameworks, or concurrency machinery before they are needed.
 
-For new backend stack selection or changes to HTTP, persistence, migrations,
-logging, startup, or shutdown, read
+For backend services that need HTTP, persistence, migrations, structured
+logging, startup or shutdown guidance, read
 [references/backend-stack.md](references/backend-stack.md).
 
 Keep packages cohesive and tests beside the code as `*_test.go`. Add layers only when they clarify ownership or isolate a dependency.
@@ -50,7 +52,9 @@ Keep packages cohesive and tests beside the code as `*_test.go`. Add layers only
 - Use `ErrX` for sentinel errors. Name constructors `New` when the package already supplies the type context, `NewX` when it distinguishes among exported types, or use a descriptive factory name when construction semantics matter.
 - Use an unexported custom type for context keys.
 - Give exported declarations useful doc comments beginning with the declared name. Error strings normally start lowercase and omit terminal punctuation because callers compose them.
-- Use generic methods, `new(expression)`, self-referential generic constraints, and nested field selectors as struct literal keys only when the module's `go` directive permits them. Interface methods cannot declare type parameters or be implemented by generic methods. `go test` runs the `stdversion` vet check, which reports standard-library symbols newer than the file's Go version.
+- Check new language features and standard-library calls against the oldest
+  supported toolchain. See [toolchain upgrades](references/toolchain-upgrades.md)
+  when changing the version or adopting newer syntax.
 
 ## Interfaces, packages, and dependency flow
 
@@ -63,11 +67,12 @@ Keep packages cohesive and tests beside the code as `*_test.go`. Add layers only
 ## Errors and observability
 
 - Never ignore errors without explicit justification.
-- Add context to errors. Wrap with `%w` only when callers should inspect the underlying error; otherwise use `%v` or translate it to a package-owned error. Use `errors.Is` and `errors.As` for documented error chains. Do not wrap a pointer `*E` when `E` itself implements `error`; vet reports it because type checks against `E` then fail.
-- Keep transport error mapping in handlers, not in services or repositories.
-- Log an operational failure once, at the boundary that handles or terminates it; otherwise return it. Follow the repository's stable structured attribute names.
-- Include request-scoped keys such as `request_id`, `user_id`, and `trace_id` when available.
-- Do not use `fmt.Println` for operational logs.
+- Wrap with `%w` when callers should inspect the underlying error. Otherwise
+  translate it to a package-owned error or add text with `%v`. Test the
+  documented `errors.Is` and `errors.As` behavior, including pointer versus
+  value targets.
+- Return failures to the caller that can handle them. Log once at the handling
+  boundary. Keep command output separate from diagnostics.
 
 ## Context and concurrency
 
@@ -75,16 +80,29 @@ Keep packages cohesive and tests beside the code as `*_test.go`. Add layers only
 - Do not store contexts in structs in new APIs. A documented exception may be justified when preserving API compatibility, as with request-like values.
 - Propagate context through DB, cache, queue, and HTTP client calls.
 - For every goroutine, make its owner and termination condition clear. Add cancellation when work can outlive its caller or become unnecessary, propagate errors when they matter, and wait during shutdown when correctness requires completion.
-- For non-panicking tasks without an error result, use `sync.WaitGroup.Go` on Go 1.25+ or register work before launch with `Add` and defer `Done` on older versions. For related fallible work, consider `errgroup.WithContext`: bound fan-out, observe cancellation, and call `Wait`. Do not reuse the derived context after `Wait`.
+- Register work before launch and wait for completion. For related fallible
+  tasks, propagate the first failure and define what happens to sibling work.
+  See [version-sensitive choices](references/toolchain-upgrades.md#version-sensitive-choices).
 - Avoid unbounded goroutine creation; use worker pools or backpressure for fan-out.
 - Run the affected tests with `-race` for concurrency changes where supported. Check the selected runtime's available profiles when investigating leaks.
+
+## Diagnose slow or stuck work
+
+- For a suspected leak, compare goroutine stacks at idle, under load and
+  after draining. Group repeated stacks by wait location. Find the sender,
+  receiver or owner that should release them and exercise early cancellation.
+- For high latency, compare CPU samples with blocking and mutex profiles.
+  Check which goroutine holds a contested lock and what it does in that
+  interval. Use a short execution trace when scheduling order matters.
+- For memory growth, compare live heap after equivalent cleanup with total
+  allocation volume. Use a representative benchmark to confirm the change
+  in allocations per operation. Keep profiling local and bounded.
 
 ## Security boundaries
 
 - Treat outbound URLs as SSRF boundaries; bound request, response, decompression, and collection sizes.
 - Confine user-influenced paths to the intended directory. Use `os.Root` on Go 1.24+ or a reviewed equivalent that handles symlink races.
-- Protect cookie-authenticated state-changing endpoints with `http.CrossOriginProtection` (Go 1.25+) or an equivalent reviewed CSRF defense.
-- Use Argon2id only for human-chosen passwords. Generate opaque bearer tokens with `crypto/rand` or use a vetted token format, and never log secrets or raw tokens.
+- Use `crypto/rand` for unpredictable secrets. Never log secrets or raw tokens.
 - Do not introduce RSA PKCS #1 v1.5 encryption. Use OAEP for RSA encryption, and keep v1.5 decryption only for reviewed legacy protocol compatibility.
 - Check the selected crypto API's randomness contract. Use only supported test controls for determinism and keep them isolated from production code.
 
@@ -100,11 +118,11 @@ Keep packages cohesive and tests beside the code as `*_test.go`. Add layers only
 
 - Prefer table-driven tests when a behavior has multiple cases.
 - Use `t.Run`, `t.Helper()`, `t.Cleanup()`, and `t.Parallel()` where they improve clarity and speed.
-- For timing-sensitive tests, use `testing/synctest` on Go 1.25+ or an injected clock and explicit synchronization. Avoid arbitrary sleeps.
-- Use `t.Log` for routine diagnostics. For retained files, `t.ArtifactDir()` and `go test -artifacts` require Go 1.26+. On older toolchains, use the project's artifact workflow.
+- For timing-sensitive tests, control time and synchronize on events instead
+  of sleeping. Use the project's supported testing and artifact APIs.
 - Add integration tests with real dependencies when mocks would hide important behavior.
 - Use fuzz tests, benchmarks, or golden tests when the problem shape justifies them.
-- For performance work, use `for b.Loop()` on Go 1.24+ or a `b.N` loop on older versions. Compare repeated samples and allocations with representative inputs.
+- For performance work, compare repeated samples and allocations with representative inputs.
 - For packaging, startup, migration, or deployment changes, exercise the affected path with the shipped binary, server, or a program that imports the library.
 - Run `go test ./...` and `go vet ./...` for module-wide changes or when required by the repository.
 - Preserve tool pins. For new tooling on Go 1.24+, consider `tool` directives in `go.mod` and `go tool <name>`.

@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: opencode
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Zig
@@ -18,6 +18,10 @@ Use this skill for production-grade Zig applications, libraries, tools, systems
 software, and C interoperability. Prefer the repository's established structure,
 toolchain pin, build graph, allocation policy, and target matrix over generic
 defaults.
+
+For a local fix, check the affected declarations, call sites and tests with
+the project's compiler. Expand to the build graph and target matrix when the
+change affects them. Consult only the references needed for the task.
 
 Compare `zig version` with CI, toolchain files, and `build.zig`. Treat
 `minimum_zig_version` in `build.zig.zon` as a lower bound, not an exact pin.
@@ -79,7 +83,7 @@ Keep the principle, not an uncompiled code sample.
 - Prefer slices for bounded borrowed sequences. Use many-item, sentinel, C, and
   raw pointers only when the contract requires them.
 - Prefer runtime safety in testing and production unless a documented, measured
-  requirement justifies compiling a relevant module with `-Ofast` or `-Osmall`.
+  requirement justifies disabling checks in a particular module.
   Treat `@setRuntimeSafety(false)` as a narrowly scoped unsafe optimization with
   a local proof; never make correctness or security depend on a check that may
   be disabled.
@@ -100,10 +104,6 @@ Keep the principle, not an uncompiled code sample.
 - Use `///` for declaration documentation and `//!` for module documentation.
   Document ownership, lifetime, invalidation, errors, and safety requirements of
   public APIs.
-- Use `@splat` to initialize repeated array values and `{}` for the `void`
-  value.
-- Read target facts from `@import("builtin").target` (`.cpu`, `.os`, `.abi`,
-  `.ofmt`).
 - Use Zig's official terms "safety-checked Illegal Behavior" and "unchecked
   Illegal Behavior." `std.debug.assert` and `unreachable` express programmer
   assertions: violations panic when runtime safety is enabled and become
@@ -157,8 +157,7 @@ Keep the principle, not an uncompiled code sample.
   cleanup or recovery.
 - Slices and pointers do not own storage. Container growth, replacement, or
   deinitialization can invalidate views and element pointers; do not retain them
-  across mutation without an explicit stability guarantee. Safe builds detect
-  some `ArrayList` pointer-stability violations; do not rely on that as proof.
+  across mutation without an explicit stability guarantee.
 - Do not return stack-backed, arena-backed, scratch, or temporary storage beyond
   its lifetime. Do not read uninitialized padding or expose it across an ABI,
   hash, equality, persistence, or network boundary.
@@ -202,15 +201,11 @@ Keep the principle, not an uncompiled code sample.
   provenance, aliasing, lifetime, and bounds argument.
 - Never let a safety-mode check be the only proof protecting an unsafe pointer
   operation in `fast` or `small` builds.
-- `@bitCast` reinterprets the logical bit representation. For arrays and
-  vectors, the logical layout is element by element and can differ from the
-  in-memory bytes; check the result on every target endianness instead of
-  assuming a memory reinterpretation.
+- For bit reinterpretation, verify logical layout against in-memory bytes on
+  each target endianness. Check [version-sensitive builtins](references/toolchain-changes.md#compiler-specific-examples).
 - Use `extern struct` or `extern union` only for an ABI contract and `packed`
   types only for deliberate bit layout. Verify size, alignment, offsets, backing
-  types, endianness, and target assumptions at compile time and in tests. Convert
-  integer-backed enums to and from integers with `@backingInt` and
-  `@fromBackingInt`.
+  types, endianness, and target assumptions at compile time and in tests.
 - Verify packed, extern, enum, union, pointer-alignment, and vector rules against
   the selected compiler. Do not rely on apparent layout equivalence or compiler
   diagnostics as a complete lifetime proof.

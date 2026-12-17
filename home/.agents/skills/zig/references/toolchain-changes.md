@@ -37,6 +37,22 @@ I/O, concurrency, or C translation.
 - Packed and extern layout, vectors, pointer alignment, generated bindings, and
   every supported ABI affected by the change.
 
+## Compiler-specific examples
+
+Look up these spellings and semantics in the pinned compiler before copying
+them into source or CI. Older releases can use different names.
+
+- Check optimize flags such as `-Ofast` and `-Osmall` against compiler help.
+  Verify runtime safety per module, including local overrides.
+- For target queries, check `@import("builtin").target` and its `.cpu`,
+  `.os`, `.abi` and `.ofmt` fields. Check `@splat` for repeated array values.
+- For integer-backed enums, verify `@backingInt` and `@fromBackingInt` or the
+  selected release's equivalents. Validate external values before conversion.
+- Check `@bitCast` on arrays and vectors with known bytes on the target.
+  Logical element order can differ from a raw memory reinterpretation.
+- Some safe builds diagnose `ArrayList` pointer invalidation. Exercise growth
+  explicitly even when no diagnostic fires.
+
 ## C translation
 
 - Preserve the project's supported C translation mechanism. When using the

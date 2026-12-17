@@ -52,6 +52,20 @@ tests/
 migrations/
 ```
 
+## Service contracts
+
+- Keep response and error envelopes stable. Map internal errors to public
+  codes at the boundary. Use `http::StatusCode` constants in application code.
+  Record request and trace identifiers without logging secrets.
+- Enforce authorization from server-owned identity and resource scope.
+  Enable CORS only for required origins, methods and headers. Use Argon2id
+  for password hashing and random opaque tokens or a vetted token format.
+  Validate the required claims.
+- Bound body size, decompression, outbound timeouts and response reads.
+  Use parameterized SQL and check repeated queries on hot paths. Before
+  schema or performance-sensitive changes, check the database's lock behavior,
+  mixed-version compatibility and backfill costs.
+
 ## Axum and Tower
 
 - Build one `Router` from feature-oriented route modules. Keep handlers focused
@@ -71,6 +85,9 @@ migrations/
 
 ## Tokio
 
+- In `tokio::select!` loops, preserve partial state and check branch fairness
+  and shutdown priority. Use `tokio::sync::Mutex` when a guard must span
+  `.await` and the lock order allows it.
 - Use one runtime and pass cancellation explicitly. A dropped `JoinHandle`
   detaches its task; retain handles for work whose completion or failure matters.
 - Prefer bounded channels, semaphores, and task sets. Use `spawn_blocking` only

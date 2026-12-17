@@ -1,5 +1,20 @@
 # Release notes
 
+## 1.0.3 - 2026-12-17
+
+`dots sync` now discovers new skills in `~/.agents/skills/` and updates
+their Markdown references. Preview the changes with `dots sync --only skills`.
+Add `--apply` to copy them into the checkout.
+
+- Added nine skills covering API design, architecture, concurrency,
+  debugging, Linux, Lua, networking, performance and simplicity.
+- Updated existing guides and added references for FastAPI and Odin.
+- Fixed false alarms on phrases such as “password hashing” in skill docs.
+  Sync still checks the rest of the line for credentials.
+
+See [what gets copied](docs/maintenance.md#what-gets-copied) for details.
+Review new files with `git status --short` before staging them.
+
 ## 1.0.2 - 2026-12-17
 
 `dots sync` now finds new Neovim Lua settings and plugins, OpenCode and

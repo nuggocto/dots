@@ -61,6 +61,12 @@ PRIVATE = re.compile(
 )
 
 
+# Keep checking the rest of the line, including assignments in documentation.
+SKILL_PROSE = re.compile(
+    r"\b(?:password hashing|authorization from|token (?:bytes|format))\b", re.I
+)
+
+
 def copy_preference(source, target, keys):
     """Follow an approved key path without importing its siblings."""
     key, *rest = keys
@@ -197,6 +203,9 @@ def candidate(home, name, original, additions):
         raise ValueError("GitHub account settings must stay local")
 
     added = set(text.splitlines()) - set(before.splitlines())
+    if name.startswith(".agents/skills/") and name.endswith(".md"):
+        added = {SKILL_PROSE.sub("", line) for line in added}
+
     if any(PRIVATE.search(line) for line in added):
         raise ValueError(f"Possible private setting in {name}. Review it locally.")
 

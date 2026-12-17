@@ -237,3 +237,36 @@ class SyncTest(unittest.TestCase):
         self.assertFalse((self.saved / instruction).exists())
         self.assertEqual((self.saved / name).read_bytes(), original)
         self.assertEqual(self.manifest.read_bytes(), manifest)
+
+    def test_discovers_skill_docs_without_private_files_or_scripts(self):
+        skill = ".agents/skills/example"
+        guide = "Check password hashing and the token format.\n"
+        self.write(f"{skill}/SKILL.md", guide)
+        self.write(f"{skill}/references/guide.md", "Copy token bytes carefully.\n")
+        self.write(f"{skill}/LICENSE", "Example licence\n")
+        self.write(f"{skill}/references/private.md", "Local notes")
+        self.write(f"{skill}/scripts/run.sh", "exit 1")
+        self.write(".agents/skills/unfinished/references/draft.md", "Draft")
+        (self.home / skill / "references/link.md").symlink_to("guide.md")
+
+        self.assertIn("No eligible changes", self.run_sync("--only", "opencode"))
+        self.assertIn(f"ADD    home/{skill}/SKILL.md", self.run_sync("--only", "skills"))
+        self.assertFalse((self.saved / skill).exists())
+
+        self.run_sync("--only", "skills", "--apply")
+        folder = self.saved / skill
+        files = {str(p.relative_to(folder)) for p in folder.rglob("*") if p.is_file()}
+        self.assertEqual(files, {"SKILL.md", "references/guide.md", "LICENSE"})
+        self.assertFalse((self.saved / ".agents/skills/unfinished").exists())
+
+        self.write(f"{skill}/SKILL.md", "Updated guide\n")
+        self.run_sync("--apply")
+        self.assertEqual((folder / "SKILL.md").read_text(), "Updated guide\n")
+        self.assertIn("No eligible changes", self.run_sync())
+
+    def test_skill_prose_does_not_hide_credentials(self):
+        name = ".agents/skills/example/SKILL.md"
+        self.write(name, "Check password hashing. token: private-value")
+        output = self.run_sync("--only", "skills", "--apply", success=False)
+        self.assertNotIn("private-value", output)
+        self.assertFalse((self.saved / name).exists())

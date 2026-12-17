@@ -1,53 +1,49 @@
 ---
 name: visual-pr
-description: Only use when the user explicitly invokes this skill by name.
+description: >
+  Only use when the user explicitly names visual-pr. Draft a pull request
+  description with a short visual outline. Create or update a remote pull
+  request only when the user requests that action.
 ---
 
-# Describe a Pull Request
+# Visual pull request description
 
-Create or update the pull request for the current task with a concise description that helps a reviewer understand why the change exists and the shape of the implementation.
+## Choose the requested action
 
-## Workflow
+| Request | Action |
+| --- | --- |
+| "visual-pr", "describe this PR", "draft a description" | Return Markdown in chat. Save a file only if requested. |
+| "Update the description of PR 42" | Edit only the specified PR body. |
+| "Open a PR" or "create a draft PR" | Create a remote PR using the requested base, head and draft status. |
 
-1. Read the description template:
+When intent is unclear, provide the text. A request to write a description
+does not authorize committing, pushing, creating a remote draft, or editing
+an existing PR. Keep commits and pushes within explicit user instructions.
 
-   `Read({SKILLBASE}/references/pr_description_template.md)`
+## Write the description
 
-2. Identify or create the pull request:
-   - Check the current branch for a PR with `gh pr view --json url,number,title,state,baseRefName,headRefName 2>/dev/null`.
-   - If no PR exists, inspect `git status --short --branch` and the commits on the current branch.
-   - Commit task-related changes when needed, push the branch with an upstream, and create a PR for it. Follow the repository's git safety protocol.
-   - Ask the user to select a PR only when the current branch has no relevant work and there is no safe current-branch PR to create.
+1. Establish the target and comparison base. For local work, inspect branch
+   status, commits and the relevant diff. Distinguish committed changes from
+   pending work. For a remote PR, use its actual base and head. Keep unrelated
+   local edits out of the description.
+2. Read the relevant ticket, full change and enough surrounding code to
+   explain the effect. Identify tests that actually ran and any material gap.
+3. Use the repository's PR template when present. Otherwise use the
+   [description template](references/pr_description_template.md). Preserve
+   required checklists, human notes and issue links. Include a small visual
+   only when it makes the change clearer.
 
-3. Gather only the context needed to explain the change:
-   - Read the ticket and any relevant task artifacts.
-   - Read the complete PR diff and enough surrounding code to understand behavior and ownership.
-   - Use `gh pr view` to collect PR metadata and changed files.
-   - Read `{SKILLBASE}/references/show-me.md` for the visual-outline conventions used in the PR body.
+## Publish only on request
 
-4. Write the PR description using the template:
-   - Keep **Why the change** to exactly one sentence.
-   - Keep **Special things to note** to 1-3 bullets. Prioritize reviewer warnings, migrations, compatibility constraints, deliberate omissions, or surprising decisions. Write `- None.` when there are no special considerations.
-   - Make **Change outline** a compact, `/show-me`-inspired structural view rather than prose or a file-by-file changelog.
-   - Include only the views that help explain this PR:
-     - SQL table and endpoint contract changes, plus pseudocode for business logic.
-     - key data structure / type changes
-     - A shallow file tree showing changed responsibilities.
-     - React component tree changes, including important hooks, state, and package boundaries.
-     - Call-tree, call-stack, control-flow, or data-flow changes.
-   - Prefer `diff` blocks when showing changes to an existing shape. Show the complete target shape when most of it is new or diff notation would obscure ownership or order.
-   - Keep each view focused on what a reviewer needs. Omit categories that did not change.
-   - optionaL: if you are aware of a ticket id/url, a humanlayer task url, or related plan/document urls, or other relevant links, include them in the header, otherwise omit the header
-
-5. Save and publish the description:
-   - Use `.humanlayer/tasks/{task-slug}/pr-description.md` when the task directory exists; otherwise use `.humanlayer/tasks/pr-{number}/description.md`.
-   - Update the PR with `gh pr edit {number} --body-file {output-path}`.
-   - Confirm the update succeeded.
-
-6. Report completion:
-   - Read `{SKILLBASE}/references/describe_pr_final_answer.md`.
-   - Respond using that final answer template with the PR URL, saved description URL, and concise list of changed files.
-
-Always read and follow `{SKILLBASE}/references/pr_description_template.md`. Do not expand the PR body beyond that template.
-
-Write as one human talking to another: avoid jargon and slang, and use simple, coherent, concise language.
+- **Update:** verify the repository, PR number, state, head and current body.
+  Recheck before writing. If someone edited the body, reconcile their changes
+  first. With GitHub CLI, use `gh pr edit <number> --body-file -` with the
+  reviewed Markdown on stdin in the verified repository.
+- **Create:** check for an existing PR for that head and base. Distinguish a
+  failed lookup from an empty result. If the branch is not published and a
+  push was not requested, return the text and identify the missing step.
+  Use the available PR integration with explicit base and head.
+- Verify the resulting PR and body. If the result is uncertain, check the
+  remote state before retrying. Report the verified URL and action, or return
+  the draft with the specific blocker. Never invent file links or publication
+  status.

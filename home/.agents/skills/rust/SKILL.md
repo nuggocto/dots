@@ -1,19 +1,20 @@
 ---
 name: rust
 description: >
-  Production-grade Rust guidance focused on idiomatic design, explicit error
-  handling, safe concurrency, and reliable operations. Use when working with
-  Rust code, .rs files, Cargo projects, libraries, CLIs, services, APIs, or
-  workers.
+  Write, review or debug Rust code, .rs files, Cargo crates and workspaces.
+  Use for Rust ownership, public library contracts, feature selection,
+  unsafe code, async tasks, testing and releases.
 license: MIT
 metadata:
   author: opencode
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
 # Rust
 
-Use this skill for production-grade Rust applications, libraries, services, APIs, workers, and tooling. Apply the backend stack options only when creating or extending a backend service. Prefer the repository's existing stack over generic defaults.
+For a local fix, inspect the affected crate, callers, enabled features and
+tests. Use the wider workflow when public APIs, targets, dependencies or
+workspace settings change. Keep the project's conventions.
 
 Before consulting APIs, resolve the edition, workspace resolver, `rust-version`/MSRV, toolchain, Cargo configuration, features, and dependency versions from workspace and package manifests, `.cargo/config.toml`, `Cargo.lock`, `rust-toolchain.toml`, and CI. Virtual workspaces have no package edition from which to infer a resolver, so verify that `[workspace].resolver` is explicit.
 
@@ -32,11 +33,11 @@ For new projects, check [stable release notes](https://doc.rust-lang.org/stable/
 
 - Prefer stable Rust, explicit ownership, and strong type boundaries.
 - Prefer concrete types until an abstraction serves multiple implementations, downstream extensibility, or a useful design or testing boundary.
-- Prefer thin transport layers, explicit transactions, and structured observability.
 - Prefer clear synchronous-looking async code over clever abstractions.
 - Avoid `unsafe`, proc-macro complexity, and unnecessary generics without a concrete payoff. When `unsafe` is required, minimize and encapsulate it and make its contracts explicit.
 
-For backend stack selection, service layouts, or Axum, Tokio, Tower, and SQLx integration, read [references/backend-stack.md](references/backend-stack.md).
+For HTTP handlers, service logging, persistence, authentication or runtime
+integration, use the relevant part of [backend guidance](references/backend-stack.md).
 
 ## Rust conventions
 
@@ -58,6 +59,16 @@ For backend stack selection, service layouts, or Axum, Tokio, Tower, and SQLx in
 
 ## Library contracts
 
+- Sketch the simplest downstream call, including failure and cleanup. Borrow
+  inputs when the library only needs them during the call. Return owned data
+  when results must outlive the input. Document invalidation and cancellation.
+- Before adding a crate, check existing workspace dependencies, feature cost,
+  minimum compiler, native build requirements, license and maintenance.
+  Keep an implementation dependency private unless callers need its types.
+  Exposing a dependency's type can tie consumers to its version.
+- For an optional integration, check a small consumer both with and without
+  that feature. A workspace build can hide an undeclared requirement when
+  another member enables the feature.
 - For reusable crates, treat public items, trait implementations, error chains, feature names/defaults, auto-trait behavior, and MSRV as compatibility contracts.
 - Check Cargo's SemVer guidance before changing public structs, enums, traits, generic bounds, or exposed dependency errors, and run `cargo semver-checks` against the last published version before release. Keep features additive and test supported combinations.
 - Overriding inherited dependency defaults with `{ workspace = true, default-features = false }` requires **Edition 2024 and Rust 1.99+**. When the workspace leaves defaults enabled, Edition 2024 on Rust 1.85–1.98 rejects this override; earlier editions ignore it. For older toolchains, disable defaults at the workspace level if appropriate and opt members back in as needed. Check resolved features across consumers. See the [Edition Guide](https://doc.rust-lang.org/edition-guide/rust-2024/cargo-inherited-default-features.html).
@@ -68,11 +79,9 @@ For backend stack selection, service layouts, or Axum, Tokio, Tower, and SQLx in
 ## Errors and observability
 
 - Do not use `unwrap()`, `expect()`, or `panic!` for malformed input, unavailable resources, I/O failure, or other recoverable conditions in request paths, jobs, or business logic.
-- Use typed errors, often derived with `thiserror`, where callers need to inspect or recover from failures.
-- Add context at I/O boundaries with `anyhow::Context` or equivalent internal wrappers.
-- Convert infrastructure errors before they cross transport boundaries.
-- Never leak internal error details to clients; log internals and return stable public codes.
-- Use `tracing` fields and spans for request-scoped context such as `request_id`, `user_id`, and `trace_id`.
+- Expose typed errors where callers need to recover. Preserve useful causes
+  and add context at I/O boundaries using the project's existing error tools.
+  Let the application decide how to log or present a failure.
 
 ## Assertions, panics, and unsafe contracts
 
@@ -91,24 +100,18 @@ For backend stack selection, service layouts, or Axum, Tokio, Tower, and SQLx in
 
 ## Async and concurrency
 
-- Give long-lived or critical spawned tasks an explicit owner and lifecycle policy: track handles, propagate cancellation or shutdown, and await completion when correctness requires it. Dropping a Tokio `JoinHandle` detaches the task rather than cancelling it.
-- Treat cancellation as possible at every `.await`. Before racing or timing out a future, verify that dropping it is safe or isolate non-cancellation-safe work in an owned task with an explicit completion policy. In `tokio::select!` loops, preserve partial state and account for branch fairness and shutdown priority.
-- Prefer bounded concurrency (`Semaphore`, worker pools, backpressure) over unbounded fan-out.
-- Use `spawn_blocking` for bounded blocking work. Bound CPU-heavy parallelism or use a dedicated executor; started blocking tasks generally cannot be aborted, so account for shutdown behavior.
-- Do not hold a blocking `std::sync::Mutex` guard across `.await`. Keep all lock critical sections short; use `tokio::sync::Mutex` only when a guard genuinely must span `.await`.
+- Give spawned tasks an owner, a shutdown policy and a way to observe errors.
+  Check what dropping a handle means for the selected runtime.
+- Treat cancellation as possible at every `.await`. Before racing or timing
+  out a future, check what happens to partial work when it is dropped.
+- Bound fan-out and blocking work. Keep lock scopes short and release
+  blocking mutex guards before `.await`.
 - Prefer message passing when ownership transfer is clearer than shared mutable state.
 
-## HTTP, database, and security
+## Input boundaries
 
-- In application HTTP code, use `http::StatusCode` constants rather than numeric literals. Protocol tables and parser fixtures may use numbers when that is clearer.
-- Set body size limits, handler timeouts, outbound timeouts, and bounded response reads. Do not enable CORS unless a cross-origin browser client requires it; then allowlist exact trusted origins, methods, and headers.
-- Keep response and error envelopes stable within a service.
-- Keep SQL and persistence mapping in cohesive adapter modules where that boundary is useful; avoid policy logic in query plumbing.
-- Use parameterized queries only; watch for N+1 patterns on hot paths.
-- Before changing schema or performance-sensitive SQL, load the matching database skill. Account for table size, lock behavior, deployment order, and overlap between old and new application versions; prefer expand-and-contract changes and separate bounded backfills from deploy-time migrations.
-- Use Argon2id for password hashing. Use cryptographically random opaque tokens or a vetted token format, keep credentials short-lived where appropriate, and explicitly validate required token claims.
-- Use secret wrappers where practical and avoid logging sensitive values.
-- Bound request, response, decompression, and collection sizes and enforce authorization from server-owned identity and resource scope.
+- Bound input sizes, decompression, allocation and work before processing
+  untrusted data. Keep sensitive values out of logs and debug output.
 
 ## Serialization and API contracts
 

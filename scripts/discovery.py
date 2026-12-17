@@ -21,7 +21,41 @@ def public_name(name):
     return re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name) and not PRIVATE_NAME.search(name)
 
 
+def skill_files(home):
+    """Only discover documentation in real skill directories."""
+    root = home / ".agents/skills"
+    parents_are_real(root, home)
+    if root.is_symlink() or not root.is_dir():
+        return
+
+    for folder in sorted(root.iterdir()):
+        if folder.is_symlink() or not folder.is_dir() or not public_name(folder.name):
+            continue
+
+        guide = folder / "SKILL.md"
+        if guide.is_symlink() or not guide.is_file():
+            continue
+
+        yield str(guide.relative_to(home))
+
+        for filename in ("LICENSE", "LICENSE.md", "LICENSE.txt", "NOTICE", "NOTICE.md"):
+            path = folder / filename
+            if not path.is_symlink() and path.is_file():
+                yield str(path.relative_to(home))
+
+        references = folder / "references"
+        if references.is_symlink() or not references.is_dir():
+            continue
+
+        for path in sorted(references.glob("*.md")):
+            if public_name(path.stem) and not path.is_symlink() and path.is_file():
+                yield str(path.relative_to(home))
+
+
 def discover(home, prefixes):
+    if any(matches_prefix(".agents/skills", prefix) for prefix in prefixes):
+        yield from skill_files(home)
+
     for folder, suffix in FOLDERS.items():
         if not any(matches_prefix(folder, prefix) for prefix in prefixes):
             continue

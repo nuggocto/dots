@@ -1,14 +1,12 @@
 ---
 name: c
 description: >
-  Production-grade C guidance focused on arena-based lifetimes, length-based
-  strings, explicit undefined-behavior control, errors as values, multi-core
-  data partitioning, and hardened, sanitized builds. Use when working with C
-  code, .c/.h files, C libraries, CLIs, systems or game code, Makefiles or
-  CMake projects that build C, or gcc/clang C toolchains.
+  Write, debug or review C code, C headers, libraries, build targets and
+  toolchains. Use for C ownership, portability, data layout and undefined
+  behavior. Check the translation unit before assuming a .h file belongs to C.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # C
@@ -24,13 +22,10 @@ compiler releases and prefer explicit C23 mode (`-std=c23`) where the targets
 support it. Preserve existing dialects and extension policies. Probe uncertain
 features with the actual target flags, including any feature-test macros.
 
-For new code, and for codebases without an established style, default to the
-base-layer style from Ryan Fleury's writing and the RAD Debugger codebase:
-arenas, length-based strings, zero-initializable structs, nil sentinels, and
-multi-core code organized by lane. These are one experienced practitioner's
-choices, not language rules. When a repository already uses `malloc`/`free`
-ownership, GLib, kernel style, or another convention, follow it. For the
-patterns in detail, read `references/base-layer.md`.
+For a local fix, inspect the affected function, callers and build flags.
+Use the wider workflow when ownership, ABI, threading or target support changes.
+For projects that benefit from grouped lifetimes, nil sentinels or partitioned
+work, see [base-layer patterns](references/base-layer.md).
 
 ## Workflow
 
@@ -63,17 +58,12 @@ patterns in detail, read `references/base-layer.md`.
 
 ## Memory and lifetimes
 
-- Group allocations by lifetime instead of pairing a `free` with every `malloc`.
-  Give each lifetime (process, frame, request, parse, task) an arena and release
-  it in one place.
-- Functions that allocate take the destination `Arena *` as a parameter, so the
-  caller chooses the lifetime. Results live in that arena; document this in the
-  function name or header comment.
-- Use per-thread scratch arenas with temporary begin/end markers for
-  intermediate data. When the caller passes an output arena, request a scratch
-  arena that differs from it so the scratch reset cannot free the result.
-- Reserve large virtual ranges and commit on demand when the platform supports
-  it, so arenas rarely need chaining or resizing.
+- Use automatic storage for small bounded locals and caller-provided buffers
+  when the caller knows the capacity. For independent lifetimes, give each
+  allocation a clear owner and release path.
+- An arena fits many objects released together, such as a parse tree. Check
+  peak retained memory and the reset point. Keep escaping results outside
+  scratch storage. Pass the destination arena explicitly when callers own it.
 - Check sizes before allocating. Use `ckd_add` and `ckd_mul` when the target
   provides C23 `<stdckdint.h>`; otherwise check the bounds before arithmetic.
 - Pointers into resizable arrays become invalid when they grow. Store indexes or
@@ -84,16 +74,17 @@ patterns in detail, read `references/base-layer.md`.
 
 ## Strings and buffers
 
-- Represent strings as a pointer and a length (`String8` style). Slicing is then
-  free and strings can live in arenas. Produce NUL-terminated copies only at
-  libc, OS, and foreign-API boundaries.
+- Use pointer and length for slices and binary data. Keep NUL-terminated
+  strings where the API requires them. Check for embedded NULs before passing
+  a slice to an interface that would silently truncate it.
 - Never use `gets`, `strcpy`, `strcat`, `sprintf`, or unbounded `scanf`. Use
   `memcpy` with checked sizes, or `snprintf` and check its return for
   truncation.
 - Treat every length read from input as untrusted. Validate it against the
   buffer before indexing, copying, or allocating.
-- Format length-based strings with `"%.*s"` and an `int` length, checking the
-  length fits.
+- For text, `"%.*s"` stops at the first NUL. Check that the precision fits a
+  nonnegative `int` and pass a valid character pointer. For arbitrary bytes,
+  use a counted write and check how much was written.
 
 ## Errors and assertions
 
@@ -102,9 +93,9 @@ patterns in detail, read `references/base-layer.md`.
   be checked with `[[nodiscard]]` where supported.
 - Check the return value of every libc and system call that can fail, and read
   `errno` immediately after the failing call.
-- Prefer nil sentinels to NULL for lookups and tree or list links: return a
-  pointer to a shared, zeroed, read-only object so callers can read through it
-  without branching. Keep NULL checks at API boundaries.
+- Prefer a clear missing-value result such as NULL or an explicit status.
+  Use a sentinel when it simplifies a traversal with a well-defined end test.
+  Keep shared sentinels immutable and distinct from valid empty records.
 - Use `assert` and `static_assert` for invariants. `NDEBUG` removes `assert`, so
   keep its expression free of required side effects and never use it to
   validate input.
@@ -117,8 +108,12 @@ patterns in detail, read `references/base-layer.md`.
 - Treat undefined behavior as a correctness bug even when the output looks
   right: signed overflow, out-of-range shifts, out-of-bounds access, reading
   uninitialized memory, use after free, misaligned access, and data races.
-- Reinterpret bytes with `memcpy` or a union, not by casting between unrelated
-  pointer types; casting breaks strict aliasing.
+- A pointer cast does not establish alignment, lifetime or permission to
+  access an object through an unrelated type. Use `memcpy` into a suitably
+  typed object only for valid representations. Decode external bytes explicitly.
+- Check object size, alignment and member offsets on each supported ABI when
+  layout matters. Avoid arithmetic on null pointers even for empty ranges.
+  Check offsets before forming pointers, including the end of a slice.
 - Compile with `-Wconversion -Wsign-conversion` and fix narrowing and
   signed/unsigned mixing explicitly. Use fixed-width types (`uint32_t`,
   `int64_t`) for data formats and `size_t` at libc boundaries.
@@ -158,9 +153,8 @@ patterns in detail, read `references/base-layer.md`.
 
 - Keep the build reproducible and the flags in one place. Generate
   `compile_commands.json` for clangd and clang-tidy.
-- Unity builds (one translation unit that `#include`s the `.c` files) suit
-  applications and speed up full rebuilds; libraries still need a public
-  header and separately compilable sources.
+- Consider unity builds only when build measurements justify them. Check for
+  macro leakage, name collisions and accidental dependence on include order.
 - For compiler, CI, tooling, sanitizer, or hardening changes, read
   [references/build-and-hardening.md](references/build-and-hardening.md).
 

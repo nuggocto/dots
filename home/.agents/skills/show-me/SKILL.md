@@ -1,127 +1,51 @@
 ---
 name: show-me
-description: Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
+description: >
+  Use when the user wants a visual explanation, diagram, comparison, layout
+  sketch or interactive illustration. For ordinary code walkthroughs use
+  explaining-code. A request to see source text alone needs no diagram.
 ---
 
-Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
+# Show me
 
-- Show logic or an algorithm as pseudocode:
+Choose the smallest visual that answers the question. Use real names from
+the conversation or source. Label invented examples and estimates. Start
+with the visual when it stands on its own.
 
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
+| What the reader needs | View |
+| --- | --- |
+| Order and responsibility | A numbered flow or sequence diagram with named participants |
+| Available transitions | States connected by arrows labeled with events |
+| Alternatives | Aligned views with the same labels, units and scale |
+| Ownership | A shallow tree with a note at the relevant boundary |
+| Exact edits | A focused diff with enough context to identify the change |
+| Spatial layout or interactive behavior | A sketch or a focused HTML file |
 
-- Show runtime control flow as a call tree:
+## Make the view readable
 
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```tsx
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
+Prefer a fenced `text` block when renderer support is unknown. Use Mermaid
+when the destination supports it or the user requests its source. Use words
+or symbols as well as color. Stack comparisons on narrow screens. Name what
+an arrow means if it could indicate either a call or returned data.
 
 ```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
+Draft ──submit──▶ In review ──approve──▶ Published
+  ▲                   │
+  └──request edits────┘
 ```
 
-- Show component interaction, control flow, or data flow with Mermaid:
+Check the arrows, branches, labels and units against the source. Explain
+only what the reader cannot infer from the view. Add another view only if
+it answers a different question.
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
+## When interaction helps
 
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
+Use HTML when the reader needs to toggle states, inspect a layout, or explore
+a relationship that a static view hides. Keep one question per illustration.
+Use self-contained assets where practical, escape input, label controls and
+support keyboard navigation. Avoid exposing private data in shared files.
 
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1)
-  return `use the ${skillName} skill`
-}
-```
-
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file , a diagram, an infographic, or a short slide deck, whichever fits the point. Match the product's colors, type, spacing, and components; use real labels and data; support desktop and mobile. Then open it for the user:
-
-```
-Bash(open path/to/show-me-{description}.html)
-```
-
-### guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+Use the requested destination or an available preview workspace. Check the
+main interaction and narrow layout when a preview is available. Return the
+actual path or link. If preview is unavailable, say what was checked and
+include a readable summary. Do not assume a desktop opener or editor plugin.

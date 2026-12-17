@@ -1,19 +1,38 @@
 ---
 name: python
 description: >
-  Production-grade Python guidance focused on explicit APIs, typing, resource
-  lifecycles, structured concurrency, packaging, security, testing, and
-  measurable performance. Use when working with Python code, .py/.pyi files,
-  pyproject.toml, Python packages, scripts, services, CLIs, or async programs.
+  Write, debug or review Python scripts, .py and .pyi files, packages,
+  services, CLIs, async programs and Python project configuration. Use
+  the script workflow for small standalone utilities.
 license: MIT
 metadata:
   author: opencode
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Python
 
-Preserve the repository's interpreter, frameworks, and tooling during maintenance. For FastAPI-specific work, use the `fastapi` skill. For new projects, prefer uv, Ruff, ty, and pytest. Read [references/astral-tooling.md](references/astral-tooling.md) for tool setup or migrations.
+## Scripts and local fixes
+
+For a standalone utility, identify its interpreter, inputs, outputs and side
+effects. Start with a function and the standard library when they suffice.
+Keep normal output separate from diagnostics and signal failure with a nonzero
+exit status. Use explicit encodings and close resources on failure.
+
+Run a representative case and the most likely failure using disposable input
+when the script writes files. Check paths with spaces, missing input or empty
+data when relevant. Avoid adding packaging, dependencies or project tooling
+for a one-off script. Stop here unless the task needs a section below.
+
+For a small fix in a package, start with the affected caller and tests. Follow
+the repository's interpreter, frameworks and checks. Expand for public APIs,
+untrusted input, concurrent work, packaging or runtime changes.
+
+## Project compatibility
+
+For FastAPI-specific work, use the `fastapi` skill. For new projects, prefer
+uv, Ruff, ty and pytest. Read [Astral tooling](references/astral-tooling.md)
+for tool setup or migrations.
 
 Resolve the supported Python range and the interpreter that actually runs from `[project].requires-python`, lockfiles, `.python-version`, CI, containers, and deployment configuration. `requires-python` is a compatibility contract, not a runtime pin.
 

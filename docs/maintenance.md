@@ -50,8 +50,14 @@ home directory.
 
 ### What gets copied
 
-Sync checks regular files in the manifest and looks for new files directly
-inside these directories under `~/.config/`.
+Run `dots sync --only skills` to preview changes under `~/.agents/skills/`.
+Add `--apply` to copy them into `home/.agents/skills/`. Each skill needs
+a regular `SKILL.md`. Sync also picks up Markdown files directly under
+`references/` and common licence and notice files. Review new scripts
+and other assets separately. Check redistribution rights before publishing.
+
+Sync checks files in the manifest and looks for new files directly inside
+these directories under `~/.config/`.
 
 | Directory | New files |
 | --- | --- |

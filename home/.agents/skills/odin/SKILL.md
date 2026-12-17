@@ -8,7 +8,7 @@ description: >
   tools, and libraries.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Odin
@@ -16,6 +16,10 @@ metadata:
 Use this skill for Odin applications, libraries, games, tools, and C bindings.
 Prefer the repository's established structure, compiler pin, allocation policy,
 and style over generic defaults.
+
+For a local fix, follow the affected procedure, its callers and the owning
+package's checks. For allocator changes, leaks, crashes and profiling, see
+[allocator and debugging examples](references/diagnostics.md).
 
 Compare `odin version` with the repository's pin in CI, build scripts, or
 README. Check APIs against `base` and `core` under the matching `odin root`,
@@ -77,7 +81,7 @@ documented choices.
 
 ## Memory and allocators
 
-- Group allocations by lifetime instead of tracking each object. Use a
+- Group objects in an arena when they share a release point. Use a
   `core:mem/virtual.Arena` (`virtual.arena_init_growing` or
   `virtual.arena_init_static`, then `virtual.arena_allocator(&arena)`) for data
   that dies together, and `arena_temp_begin` / `arena_temp_end` for nested

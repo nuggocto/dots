@@ -50,6 +50,12 @@ If the repository already uses Echo, Gin, Fiber, GORM, Bun, or another establish
 
 ## HTTP, database, and security
 
+- Protect cookie-authenticated state changes with `http.CrossOriginProtection`
+  on Go 1.25+ or an equivalent reviewed CSRF defense. Use a password hashing
+  scheme such as Argon2id for human-chosen passwords and `crypto/rand` for
+  random opaque tokens.
+- Map errors to public responses at the transport boundary. Include relevant
+  request and trace identifiers in internal logs without exposing credentials.
 - In application HTTP code, use `http.Status...` constants rather than numeric literals. Protocol tables and parser fixtures may use numbers when that is clearer.
 - Configure `http.Server.ReadHeaderTimeout` and `IdleTimeout`, then choose `ReadTimeout` and `WriteTimeout` only after accounting for request bodies and streaming behavior.
 - Reuse `http.Client` and its `Transport`; choose an end-to-end client timeout, per-request context deadlines, or both according to the operation.

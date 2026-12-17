@@ -1,53 +1,28 @@
-[{RELEVANT LINK}]({RELEVANT LINK})  | [{RELEVANT LINK 2}]({RELEVANT LINK 2})  | ...
+# Description template
 
-## Why the change
+Use the headings below as needed. Replace the instructions with facts from
+the change. Keep existing ticket links and omit empty sections.
 
-{Exactly one sentence explaining the problem this PR solves and what becomes possible after it ships.}
+## Why
 
-## Special things to note
+State the problem and the effect a caller or maintainer will notice.
 
-- {List 1-3 reviewer-relevant warnings, migrations, constraints, deliberate omissions, or surprising decisions. Use "None." when there are no special considerations.}
+## What changed
 
-## Change outline
+Show the most useful view: a short flow for a behavioral change, a focused
+diff for a contract, or a shallow tree for a change in ownership. For example:
 
-{Use the smallest combination of the following `/show-me`-style views that explains the implementation. Prefer `diff` blocks for changes to existing shapes and complete blocks for mostly new shapes. Do not include headings for views that are not relevant.}
-
-{...short-description...}
-
-```diff|sql|json|etc
-{Show changed SQL tables, important columns and relationships, and endpoint request/response contracts.}
+```text
+Before: save → write file → report success
+After:  save → write temporary file → replace destination → report success
 ```
 
-{...short-description...}
+Use prose alone for a change that needs no drawing.
 
-```typescript|python|etc
-{show new data structures that are key to the implementation}
-```
+## Reviewer notes
 
-{...short-description...}
+Mention material compatibility, migration, rollout or failure considerations.
 
-```diff
-{Show concise pseudocode for the changed behavior.}
-```
+## Verification
 
-
-{...short-description...}
-
-```diff
-{Show a shallow file tree with changed responsibilities.}
-```
-
-
-{...short-description...}
-
-```diff
-{Show changed React component trees, important hooks or state, and package boundaries.}
-```
-
-{...short-description...}
-
-```diff
-{Show changed call trees, call stacks, control flow, or data flow.}
-```
-
-{Tell the story in the order that makes it easiest to understand. It may make sense to show files first, or it may make sense to establish a data structure, SQL table, or API contract first. All views and subheadings are optional. Use only the views that help explain the pr, and name or order them based on the change rather than a fixed template. It should be written as one human would write to another. Use `diff` for a focused change to an existing shape. Show the complete target shape in a language-specific or `text` block when it is new, high-level, or clearer without diff notation.}
+List checks actually run and their results. Label proposed checks separately.

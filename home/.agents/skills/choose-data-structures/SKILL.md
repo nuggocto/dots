@@ -1,6 +1,10 @@
 ---
 name: choose-data-structures
-description: Review and choose data structures from actual operations, scale, relationships, invariants, ownership, and storage constraints. Use when designing or changing core state, collection types, indexes, caches, queues, entity relationships, memory layout, or persistence models; when code complexity may be compensating for a poor representation; or when performance depends on access patterns.
+description: >
+  Choose or review core representations, collection types, indexes, queues,
+  caches, relationships and memory layouts based on workload and invariants.
+  Use when the representation is a design decision or a source of complexity,
+  not for routine use of an existing collection.
 ---
 
 # Choose data structures
@@ -37,9 +41,8 @@ Treat every container choice as contextual, including arrays of structs.
    requires repeated conversions, synchronized collections, or defensive repair
    code.
 
-For a new core representation, record four short points in working notes before
-implementation: dominant operations and scale, the selected representation, the
-best rejected alternative, and the invariants plus verification plan.
+For a local change, check only the affected operations and invariants. Explain
+a rejected alternative when the trade-off affects future callers.
 
 ## Simple starting point
 
@@ -67,6 +70,24 @@ Add structure only for a real access pattern:
   independent updates require them.
 - Treat persistent schemas as harder to change than in-memory layouts. Load the
   matching database skill before changing a database model or index.
+
+## Worked comparisons
+
+- **Scanning hot fields.** Suppose a million 128-byte records hold an 8-byte
+  position updated every frame. A separate position array packs those values
+  into 8 MB instead of spreading them across 128 MB of records. These figures
+  describe layout, not measured traffic. Compare frame time and the cost of
+  keeping positions aligned during deletion. Keep records together when most
+  operations consume the whole record.
+- **Lookup versus iteration.** A list of 12 commands scanned once at startup
+  needs at most 12 comparisons. A second index adds little. For repeated ID
+  lookups in a large ordered list, compare a sorted list with an ID-to-slot
+  map. Include index memory and update cost. After a swap removal, test that
+  the moved record's ID resolves to its new slot and the old ID is absent.
+- **Dense versus sparse IDs.** A direct table with a billion possible IDs
+  and 8 bytes per slot needs 8 GB even for a thousand live entries. A sparse
+  map trades lookup overhead for storage closer to the live count. If IDs are
+  dense and bounded, the same arithmetic can favor direct indexing.
 
 ## Warning signs
 

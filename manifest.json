@@ -3,6 +3,18 @@
   "architecture": "x86_64",
   "entries": [
     {
+      "path": "home/.agents/skills/api-design/SKILL.md",
+      "kind": "file",
+      "sha256": "88fa65bd504a2a33350e71208d3084e0d9176ef0d3327fc5400777408d0528ce",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/architecture/SKILL.md",
+      "kind": "file",
+      "sha256": "ac4fae5e2926393d4a15a0068d298f23793d936e0385c79031b49c1410871995",
+      "mode": 420
+    },
+    {
       "path": "home/.agents/skills/brand/SKILL.md",
       "kind": "file",
       "sha256": "0306d34542cd154ebfb5bca0140226b48b4e1ad12de19ad134867f3781560651",
@@ -11,19 +23,19 @@
     {
       "path": "home/.agents/skills/c/SKILL.md",
       "kind": "file",
-      "sha256": "8ecaca1f6ea5158a69e46a073ab5110485b6292c6f004cf4e7ca624b1e46eced",
+      "sha256": "c8e5ecef4048dea65444297258a03c811291d290255fde8647718af4520534fc",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/c/references/base-layer.md",
       "kind": "file",
-      "sha256": "0dda8e913ad205f80f43b5c3f3e84354597bd4823840b8ae0366b5cd081d0296",
+      "sha256": "ab37fd4a0de856e6f326a19d45585904a7e7c3dd069b0b6629a19063482a7fed",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/c/references/build-and-hardening.md",
       "kind": "file",
-      "sha256": "82e6dc7510737c7c2266e384e90ad978e86583c9a75fb8c68a4963995a00dd3c",
+      "sha256": "71ed612417e50af4fd1de4ea5806bf10a3fb84b8b6c27456a138e6cc3ac1bd95",
       "mode": 420
     },
     {
@@ -41,7 +53,7 @@
     {
       "path": "home/.agents/skills/choose-data-structures/SKILL.md",
       "kind": "file",
-      "sha256": "4ca85ca392a2a803c344b7a24d7358aedea610005ad92c1f9c9a28955a2fdbde",
+      "sha256": "1cef1abf2cedda0c6b31efd50f796b879091a30c26713299202df426ba0f2070",
       "mode": 420
     },
     {
@@ -81,6 +93,18 @@
       "mode": 420
     },
     {
+      "path": "home/.agents/skills/concurrency/SKILL.md",
+      "kind": "file",
+      "sha256": "06f9cc7c57663ce6b87bcb32d432e0855a594f491f2c2e21788d6a8f3d9f70ae",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/debugging/SKILL.md",
+      "kind": "file",
+      "sha256": "c3915bd9aef33d68f21ae508c62f8b447f536dd63ac85b52d5dee0d67ef85792",
+      "mode": 420
+    },
+    {
       "path": "home/.agents/skills/durable-objects/SKILL.md",
       "kind": "file",
       "sha256": "2468c1795f439f494f076eb13a2202a3c4e579e71e6e2ed98b4d1f5ce62fef1b",
@@ -107,19 +131,25 @@
     {
       "path": "home/.agents/skills/explaining-code/SKILL.md",
       "kind": "file",
-      "sha256": "3841703532b2faa4cabed22aaa82790121d0673227ba3deb6991278b38b7ac60",
+      "sha256": "73a9f0d3582562596c37ade776e0c33a66445bcab5f88f62300ded3d640d7eb2",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/fastapi/SKILL.md",
       "kind": "file",
-      "sha256": "5ee5f05de4689b45bd2cbd58553cb120e3c097c0508b551595b579a070c1009c",
+      "sha256": "10dc7cbc130998004b05672bb42690abfc60c43b61ae4449aa0b532da2c549bd",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/fastapi/references/authentication.md",
       "kind": "file",
       "sha256": "0bdcc2a6acc213e91b4980883bb7b1699456dbf44b1ecca9e16e66c109ec19e9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/fastapi/references/compatibility.md",
+      "kind": "file",
+      "sha256": "bcd1f0c5a30ac07b70d8755314da64ab7206accaae2d903b1995fdaaed69135d",
       "mode": 420
     },
     {
@@ -245,19 +275,31 @@
     {
       "path": "home/.agents/skills/go/SKILL.md",
       "kind": "file",
-      "sha256": "f7ebe5f8dd3e768bef940b0753a333f2aefff88b7fe761beaf57abb573f8306b",
+      "sha256": "5b7b455021508e1b08e1a07f57e7e264486b50f9ddd27d7a0f06115cb5182916",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/go/references/backend-stack.md",
       "kind": "file",
-      "sha256": "8db4cf0c4477032d1532da236490554861352d8a4c062d6cf117f0b79dd147d0",
+      "sha256": "e2f6872d60e6f5241f3ecb43f02013013127faa8938d603c6bfd78d46c22ceff",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/go/references/toolchain-upgrades.md",
       "kind": "file",
-      "sha256": "55f0f512f7d78a739c413b704a6963efe50bd5de2a2d152444c31a0abb09bda7",
+      "sha256": "7f11e040eba9b958b73122de7d407e911dc2b690d89b3dfafb811fd50ea63400",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/linux/SKILL.md",
+      "kind": "file",
+      "sha256": "feb28fdb0b7614ddf884a97e5f484d92f0d9f87ce210c81c09013d1ffe83ee8f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/lua/SKILL.md",
+      "kind": "file",
+      "sha256": "4bd21a5361fd4d6cc0a30377e6ba49f587bba679cb93913941f0212b17c7f47e",
       "mode": 420
     },
     {
@@ -375,9 +417,21 @@
       "mode": 420
     },
     {
+      "path": "home/.agents/skills/networking/SKILL.md",
+      "kind": "file",
+      "sha256": "2ed92e2c84d0d0b34c3f56a30579ef014b8f19b12eb2026405577402b71a7553",
+      "mode": 420
+    },
+    {
       "path": "home/.agents/skills/odin/SKILL.md",
       "kind": "file",
-      "sha256": "fc01a2701539a31dffc85b202e0a5f198962119b51002fab2649324ad197ed23",
+      "sha256": "a61c62e47b4985319c415d2cc4cc0513b739b7ab30ae5226e49634050aebb8e9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/odin/references/diagnostics.md",
+      "kind": "file",
+      "sha256": "1dbf55584f94c82af8646e5a0cbea6b8d45e703070cbe5481f4429e140adeefe",
       "mode": 420
     },
     {
@@ -390,6 +444,12 @@
       "path": "home/.agents/skills/odin/references/toolchain.md",
       "kind": "file",
       "sha256": "f988df2e8c91fbd15ebf6765c485da5718ed888ac63c77e00a8680d5d4f59150",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/performance/SKILL.md",
+      "kind": "file",
+      "sha256": "0adb9966b1c25b06626c9d21d0194d37b1cdcf2e3088812503137a383d80b351",
       "mode": 420
     },
     {
@@ -533,7 +593,7 @@
     {
       "path": "home/.agents/skills/python/SKILL.md",
       "kind": "file",
-      "sha256": "faf4b4cc28c20e7d5578e7d95c5c1f96afc5d89143f4cd548bbb25a96453da46",
+      "sha256": "8a4f54dd7c7b33800a0e3d0a156dc215335df0bd32d90a94f2331b16a64b0776",
       "mode": 420
     },
     {
@@ -557,19 +617,19 @@
     {
       "path": "home/.agents/skills/review/SKILL.md",
       "kind": "file",
-      "sha256": "b41ccd59bbb4b8adacbeca6568cfb4b8ce9cf2a5d25f3280c254bbcb06c4fcd2",
+      "sha256": "2e7ecec600e8104ba547796cca0029a59d628eed8e5a7548076746024e9d4d19",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/rust/SKILL.md",
       "kind": "file",
-      "sha256": "ba844f0cdbbc2900605e13e0fa86e8d487d5b62d4801a3f2b51bf1ed8f021210",
+      "sha256": "1bef1de9a82912549cc214b03a0130864fc37bbf7e3f2a534cc9fbb2cef4ec1b",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/rust/references/backend-stack.md",
       "kind": "file",
-      "sha256": "e5a06bf3707a59d1d3fb374e72444af3838a3a4890feb0bee1016de306c02d16",
+      "sha256": "28c00c31a70da02615b296dd9e3573b964144d80320d4ee9559546a5fa9788ce",
       "mode": 420
     },
     {
@@ -701,7 +761,13 @@
     {
       "path": "home/.agents/skills/show-me/SKILL.md",
       "kind": "file",
-      "sha256": "745e62f0456e02f7b23e4f0ddee1a0bb884c420948b15219da8ba49daac23e45",
+      "sha256": "ab058691ce249d2f134a88d76b571ccc031ce9c7897b7847efefc01fb073c9dc",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/simplicity/SKILL.md",
+      "kind": "file",
+      "sha256": "cbbda326ee4d197430fc516421048bb541153a17a5af60d465d352b30c6fab15",
       "mode": 420
     },
     {
@@ -965,7 +1031,7 @@
     {
       "path": "home/.agents/skills/visual-pr/SKILL.md",
       "kind": "file",
-      "sha256": "89df56774d8ec522bd0d0f03cd553dae5d70bff9364749874b5a0c0ae390eec0",
+      "sha256": "f283b96f4248b701445f913d109b6320457644f77aa77b42f305eb6745c3c51d",
       "mode": 420
     },
     {
@@ -977,7 +1043,7 @@
     {
       "path": "home/.agents/skills/visual-pr/references/pr_description_template.md",
       "kind": "file",
-      "sha256": "42d449ef3dd4e170fc193d9ded447c281bf467e2bb7f6630bb1683220357c378",
+      "sha256": "babc4067949d63618b0e9216158a70d124374d71d80163dce4fa99efa9bd96d3",
       "mode": 420
     },
     {
@@ -1061,7 +1127,7 @@
     {
       "path": "home/.agents/skills/zig/SKILL.md",
       "kind": "file",
-      "sha256": "124f7380cfc293972eb0aa2b872ce2280c899d3f5e5577d550fada0e9639ac70",
+      "sha256": "589c6d179cc3eda58451972a80eb3a7305c0ebb9abdeec40a41794ef48b2aae5",
       "mode": 420
     },
     {
@@ -1091,7 +1157,7 @@
     {
       "path": "home/.agents/skills/zig/references/toolchain-changes.md",
       "kind": "file",
-      "sha256": "6d3dd121e7f6f21c4dbea8fd3f998f0d69e1b1b080547bd3398d052184e88959",
+      "sha256": "62a323ee5aba31c30a9f3d23c4ca6745387dad61f5b2da86a883cc407378811e",
       "mode": 420
     },
     {
