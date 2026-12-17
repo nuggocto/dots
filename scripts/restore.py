@@ -155,9 +155,11 @@ class Restore:
         self.profile = args.profile
         if self.profile == "auto":
             self.profile = "laptop" if has_battery() else "desktop"
+
         self.timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         self.backup = self.home / ".local/state/dots-backups" / self.timestamp
         self.written = []
+
         self.catalog = json.loads((ROOT / "settings/components.json").read_text())
         self.selected = resolve_components(
             self.catalog, getattr(args, "only", None) or DEFAULT_COMPONENTS
@@ -580,6 +582,7 @@ def main():
         default="auto",
         help="Choose whether to show the battery and suspend after 15 minutes of inactivity",
     )
+
     for flag, description in [
         ("packages", "Install Arch packages and relevant OpenMono fonts"),
         ("aur", "Install AUR packages through Yay"),
@@ -594,69 +597,78 @@ def main():
         ),
     ]:
         parser.add_argument("--" + flag, action="store_true", help=description)
+
     args = parser.parse_args()
     if args.list:
         for name, spec in catalog.items():
             print(f"{name:12s} {spec['description']}")
         return
+
     if sys.version_info < (3, 12):  # noqa: UP036 -- give older bootstrap interpreters a clear error
         parser.error("Python 3.12+ is required (current Arch's python package is suitable).")
+
     manifest = json.loads((ROOT / "manifest.json").read_text())
+
     if args.verify:
         verify(manifest)
         return
+
+    phases = ("packages", "aur", "system", "services", "desktop_settings", "tools", "shell")
     if args.all:
-        for flag in [
-            "packages",
-            "aur",
-            "system",
-            "services",
-            "desktop_settings",
-            "tools",
-            "shell",
-        ]:
-            setattr(args, flag, True)
-    external = any(
-        getattr(args, f)
-        for f in ["packages", "aur", "system", "services", "desktop_settings", "tools", "shell"]
-    )
+        for phase in phases:
+            setattr(args, phase, True)
+
+    external = any(getattr(args, phase) for phase in phases)
     if external and args.home.absolute() != Path.home():
         parser.error("Alternate --home is supported only for file restores, not host-wide phases.")
+
     if args.apply and os.geteuid() == 0:
         parser.error("Run as the target user, not root; sudo is requested only for system changes.")
+
     if args.apply and external:
         if "ID=arch\n" not in Path("/etc/os-release").read_text():
             parser.error("Host-wide restore is supported only on Arch Linux.")
+
     if (args.packages or args.aur) and platform.machine() != manifest["architecture"]:
         parser.error(
             "These package lists target x86_64 Arch; another architecture needs a separate package port."
         )
+
     verify(manifest)
     print(
         f"{'APPLY' if args.apply else 'PREVIEW (no changes)'} -> {args.home}; hardware={args.hardware}"
     )
+
     restore = Restore(args, manifest)
     if "desktop" in restore.selected:
         print(f"Desktop profile: {restore.profile}")
+
     print("Components: " + ", ".join(sorted(restore.selected)))
+
     try:
         if args.packages:
             restore.packages()
         if args.aur:
             restore.aur()
+
         restore.files()
+
         if args.system:
             restore.system()
         if args.desktop_settings:
             restore.desktop_settings()
+
         if args.tools:
             restore.tools()
+
         if args.services:
             restore.services()
+
         if args.shell and "shell" in restore.selected:
             restore.run_command(["chsh", "-s", "/usr/bin/fish"])
     finally:
         restore.receipt()
+
     if args.apply and external:
         print("Setup complete. Sign in to apps and MCP servers separately.")
     elif args.apply:

@@ -244,6 +244,7 @@ def aur_info(recipes=None):
     baseline = STATE / "maintainers.json"
     known = json.loads(baseline.read_text()) if baseline.exists() else {}
     initial_names = set(known)
+
     trusted = trusted_packages()
     for name, policy in trusted.items():
         known.setdefault(name, policy["maintainer"])
@@ -346,8 +347,10 @@ def upstream_release(item):
 
 def release_checks(recipes):
     newer, unavailable = [], []
+
     with ThreadPoolExecutor(4) as pool:
         jobs = {name: pool.submit(upstream_release, item) for name, item in recipes.items()}
+
         for name, job in jobs.items():
             try:
                 line = job.result()
@@ -370,6 +373,7 @@ def check():
         upstream=[],
         alternatives={},
     )
+
     with ThreadPoolExecutor(4) as pool:
         jobs = {
             key: pool.submit(fn)
@@ -380,6 +384,7 @@ def check():
                 ("mise", mise_updates),
             )
         }
+
         for key, job in jobs.items():
             try:
                 value = job.result()
@@ -389,19 +394,23 @@ def check():
                     result[key] = value
             except Exception as error:
                 result["errors"][key] = clean(error)
+
     try:
         baseline = STATE / "maintainers.json"
         known = json.loads(baseline.read_text()) if baseline.exists() else {}
         result["alternatives"] = repository_options(packages("-Qm"), known)
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
         result["errors"]["repositories"] = clean(error)
+
     trusted = trusted_packages()
+
     with ThreadPoolExecutor(3) as pool:
         jobs = {
             name: pool.submit(check_sources, item)
             for name, item in recipes.items()
             if name in trusted
         }
+
         for name, job in jobs.items():
             try:
                 notes = job.result()
@@ -411,6 +420,7 @@ def check():
                 result["warnings"][name] = " · ".join(
                     filter(None, [result["warnings"].get(name), *notes])
                 )
+
     result["upstream"], missing = release_checks(recipes)
     if missing:
         result["warnings"]["Upstream lookup unavailable"] = ", ".join(missing)
@@ -753,18 +763,21 @@ def upgrade(mode):
         return 1
     if not yes(f"Continue with {mode} updates?"):
         return 0
+
     started = time.monotonic()
     report = dict(
         started=datetime.now().isoformat(timespec="seconds"), mode=mode, failed=[], skipped=[]
     )
     offset = LOG.stat().st_size
     status = 0
+
     try:
         if mode != "aur":
             heading("1  Official packages")
             status = subprocess.call(["sudo", "pacman", "-Syu"])
             if status:
                 report["failed"].append("official transaction")
+
         if not status and mode != "official":
             heading("󰏖  AUR review")
             if mode == "all" and not shutil.which("yay"):
@@ -772,8 +785,10 @@ def upgrade(mode):
                 report["skipped"].append("AUR review")
             else:
                 build(report)
+
         if not status and mode == "all" and shutil.which("mise"):
             upgrade_mise(report)
+
         if not status:
             heading("Security fixes still reported")
             print(query("arch-audit", "-u") or "None reported")
@@ -786,6 +801,7 @@ def upgrade(mode):
         EOFError,
     ) as error:
         report["failed"].append(clean(error) or "Interrupted")
+
     finish(report, started, offset)
     return status or int(bool(report["failed"]))
 
@@ -807,7 +823,7 @@ def maintenance():
     return 0
 
 
-def main():
+def parse_mode():
     parser = argparse.ArgumentParser(prog="update")
     group = parser.add_mutually_exclusive_group()
     for flag in (
@@ -834,43 +850,68 @@ def main():
             const=flag,
             help=argparse.SUPPRESS if flag in ("refresh", "watch") else None,
         )
-    mode = parser.parse_args().mode
+
+    return parser.parse_args().mode
+
+
+def choose_update():
+    resources()
+    print(
+        "\n  1  Update everything"
+        "\n  2  Official packages"
+        "\n  3  Review AUR updates"
+        "\n  4  System maintenance"
+        "\n  5  Update history"
+        "\n  q  Quit"
+    )
+
+    choices = {"1": "all", "2": "official", "3": "aur", "4": "clean", "5": "history"}
+    return choices.get(input("\nChoose  ").strip())
+
+
+def main():
+    mode = parse_mode()
+
     if mode in ("thorn", "thorn-refresh"):
         return thorn_check(refresh=mode == "thorn-refresh")
+
     if mode == "watch":
         return watch()
+
     if mode == "refresh":
         REFRESH.touch()
         return 0
+
     menu = mode is None
+
     if mode in (None, "check"):
         heading("󰏖  System update · checking packages and advisories…")
         data = check()
         print(details(data))
         if mode == "check":
             return int(bool(data["errors"]))
-        resources()
-        print(
-            "\n  1  Update everything\n  2  Official packages\n  3  Review AUR updates\n  4  System maintenance\n  5  Update history\n  q  Quit"
-        )
-        mode = {"1": "all", "2": "official", "3": "aur", "4": "clean", "5": "history"}.get(
-            input("\nChoose  ").strip()
-        )
+
+        mode = choose_update()
         if not mode:
             return 0
+
     if mode in ("all", "official", "aur"):
         return upgrade(mode)
+
     if mode == "clean":
         status = maintenance()
         if menu:
             input("Press Enter to close ")
         return status
+
     if mode == "health":
         return int(not health())
+
     if mode == "history":
         history()
         if menu:
             input("Press Enter to close ")
+
     if mode == "security":
         print(query("arch-audit") or "No advisories reported.")
     return 0

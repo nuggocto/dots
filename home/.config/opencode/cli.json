@@ -5,15 +5,27 @@
     "mode": "dark"
   },
   "diffs": {
-    "wrap": "word"
+    "wrap": "word",
+    "view": "auto"
   },
   "prompt": {
     "paste": "full"
   },
   "session": {
-    "sidebar": "auto",
+    "sidebar": "hide",
     "scrollbar": false,
-    "thinking": "show"
+    "thinking": "show",
+    "markdown": "rendered",
+    "verbosity": "low",
+    "permissions": "prompt"
   },
-  "animations": true
+  "animations": true,
+  "tabs": {
+    "mode": "auto",
+    "layout": "vertical",
+    "indicators": "status"
+  },
+  "attention": {
+    "notifications": false
+  }
 }

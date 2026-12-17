@@ -17,6 +17,53 @@ files differ. It never writes the changes back.
 programs. A running timer doesn't prove a backup completed. Follow the
 [recovery guide](recovery.md) to test one.
 
+## Sync your settings
+
+Apps write to your home directory. Git tracks a separate copy under
+`home/`. Run `dots sync` to see which files you can bring back.
+Nothing runs in the background.
+
+For example, after changing OpenCode tabs and updating Neovim plugins,
+run these commands from the checkout.
+
+```sh
+dots sync --only opencode --only nvim
+dots sync --only opencode --only nvim --apply
+git diff
+./scripts/check.sh
+```
+
+Omit `--only` to check every component. See `./restore.sh --list` for names.
+Sync checks only the components you name. Use `--home PATH` to read another
+home directory.
+
+- **UPDATE** means the file has portable changes. With `--apply`, sync
+  writes those files and their hashes to the checkout. You decide what to
+  stage, commit and push.
+- **KEEP** means Git already has edits to that file. Review them first.
+  To replace them, preview with `dots sync --only nvim --overwrite` and
+  repeat with `--apply`. A stale manifest must be [refreshed](#edit-the-dotfiles)
+  after manual edits. Unpacked release archives have no Git history to check.
+
+### What gets copied
+
+Sync considers regular files already listed under `home/` in the manifest.
+It skips missing files, symlinks, new files, system settings and package
+inventories. It keeps home paths portable and preserves the laptop battery
+module when syncing a desktop bar.
+
+OpenCode, Zed, Claude, T3 Code, Hex and Vesktop mix preferences with local
+state. Sync copies [selected fields](../scripts/sync.py) from those files.
+For example, OpenCode tabs and model choices sync. Permission rules and
+MCP credentials stay out of the import. Fish universal variables, Git
+identity, monitor layouts, AUR trust rules and machine-specific backup
+settings stay local. That means `dots diff` can still list differences.
+
+Before writing, sync checks for private data and runs Gitleaks on a temporary
+copy. The desktop package list includes Gitleaks. On an older installation,
+run `sudo pacman -Syu --needed gitleaks` if it is missing. Review the diff
+before publishing. A scanner can miss personal information in scripts or notes.
+
 ## Recover a file
 
 If you need to roll back the whole machine, take a system snapshot before

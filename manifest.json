@@ -1440,7 +1440,7 @@
     {
       "path": "home/.config/hypr/scripts/updater.py",
       "kind": "file",
-      "sha256": "d85ae867e1bc9bda2b6c54aa3f5e8cdea544680d9a9fba053fa5fb369ce6af79",
+      "sha256": "ec462b839b45ae073f6ce3221a9cd95c50f6149f6b07a885e2c4740fa28b0108",
       "mode": 420
     },
     {
@@ -1548,7 +1548,7 @@
     {
       "path": "home/.config/nvim/lazy-lock.json",
       "kind": "file",
-      "sha256": "67bc3d5ba89c9b8485e5381e11d0b16f6fe3023bb598a32d6ed4ff1c6a93b8df",
+      "sha256": "9994a1395958736dfe2e1eca0dddbaae51edbe9325f6d684bc8b6959a3964f2c",
       "mode": 420
     },
     {
@@ -1692,13 +1692,13 @@
     {
       "path": "home/.config/opencode/cli.json",
       "kind": "file",
-      "sha256": "a4c62c31ffb35796f4d3e237d1e3ba78340f2f83e3f080694817c1abb21a5faa",
+      "sha256": "b0c30d4f39008a94fbe91bb83fc619200fcd93f401ce8d14800ecde8382cdd4a",
       "mode": 384
     },
     {
       "path": "home/.config/opencode/opencode.json",
       "kind": "file",
-      "sha256": "7fe7d7babcb86e9fe03d72c353f5df936a75830f8c12576d9c95f5e0bf735bd7",
+      "sha256": "9aae886a53202896226b481d4dde87f42c4de47e5250588ae7982b703311ac37",
       "mode": 420
     },
     {
@@ -2318,7 +2318,7 @@
     {
       "path": "packages/desktop.arch.txt",
       "kind": "file",
-      "sha256": "b0fc0d42d62e8bb216ea5f5744e7d90ba1ac5664deceac034fb43f158518f1d9",
+      "sha256": "856771079bf6dd3ba263cde9a3e783afebe69409dd4997ae9bb46371d4e60d04",
       "mode": 420
     },
     {

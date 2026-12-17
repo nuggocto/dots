@@ -32,21 +32,27 @@ def install_mode(path: Path, relative: str) -> int:
 
 def build_manifest():
     entries = []
+
     for directory in MANAGED:
         for path in sorted((ROOT / directory).rglob("*")):
             if "__pycache__" in path.parts or path.suffix == ".pyc":
                 continue
+
             relative = str(path.relative_to(ROOT))
+
             if path.is_symlink():
                 target = os.readlink(path)
                 if target != "/dev/null" and not (path.parent / target).resolve().is_relative_to(
                     ROOT
                 ):
                     raise ValueError(f"Symlink leaves the project: {relative}")
+
                 entries.append({"path": relative, "kind": "symlink", "target": target})
+
             elif path.is_file():
                 with path.open("rb") as stream:
                     checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+
                 entries.append(
                     {
                         "path": relative,
@@ -55,6 +61,7 @@ def build_manifest():
                         "mode": install_mode(path, relative),
                     }
                 )
+
     return {"version": 1, "architecture": "x86_64", "entries": entries}
 
 
@@ -64,8 +71,10 @@ def main():
         "--write", action="store_true", help="Update manifest.json; default only checks"
     )
     args = parser.parse_args()
+
     data = json.dumps(build_manifest(), indent=2) + "\n"
     destination = ROOT / "manifest.json"
+
     if args.write:
         destination.write_text(data)
         print("Updated manifest.json")

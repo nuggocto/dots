@@ -8,6 +8,7 @@ cliphist
 fontconfig
 gdk-pixbuf2
 git
+gitleaks
 gnome-calculator
 gnome-keyring
 greetd-regreet

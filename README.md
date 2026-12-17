@@ -38,9 +38,9 @@ the configs and makes Fish your login shell. It also enables NetworkManager
 and ReGreet, sets a US keyboard layout and uses the `en_US.UTF-8` locale.
 Git preferences are a [separate step](docs/setup.md#git).
 
-The full setup includes my [OpenCode permissions](home/.config/opencode/opencode.json).
-They allow all tools, including shell commands, without asking. Review them
-and the remote MCP servers before using OpenCode on your projects.
+OpenCode asks before running shell commands, editing files or delegating
+to the Flash worker. MCP servers start disabled. See the
+[OpenCode settings](docs/setup.md#coding-assistants) before enabling them.
 
 Close Helium so the installer can update its settings. Stay at the terminal
 to review package prompts and AUR builds.
@@ -80,6 +80,21 @@ to see which home files differ from the checkout. It prints paths only.
 
 A desktop restore links `dots` into `~/.local/bin`. Keep the checkout in place
 or rerun the desktop restore after moving it.
+
+## Save changes back to dots
+
+After changing a tool's settings or updating Neovim plugins, run these
+commands from the checkout.
+
+```sh
+./dots sync
+./dots sync --apply
+git diff
+```
+
+The first command previews the files. The second copies portable settings
+into the checkout and updates the manifest. Use `--only nvim` or
+`--only opencode` to [sync selected tools](docs/maintenance.md#sync-your-settings).
 
 ## Guides
 

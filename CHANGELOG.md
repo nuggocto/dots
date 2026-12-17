@@ -1,5 +1,24 @@
 # Release notes
 
+## 1.0.1 - 2026-12-17
+
+Preview changes from your home directory with `dots sync`. Run
+`dots sync --apply` to copy portable settings into the checkout and update
+the manifest. Review the result with `git diff`. Sync never commits or pushes.
+
+- Use [component filters](docs/maintenance.md#sync-your-settings) to import
+  selected settings. Sync checks for secrets and skips uncommitted edits
+  by default. Existing installations need Gitleaks for this step.
+- OpenCode uses vertical tabs and Claude Opus with a DeepSeek Flash worker.
+  The public defaults ask before shell commands, edits and delegation.
+  MCP servers start disabled.
+- Updated Neovim's pinned versions of Tokyo Night, nvim-lspconfig and SchemaStore.
+- Split the health checks and updater menu into smaller functions.
+
+**Upgrading from 1.0.0** — Pulling the changes leaves your live OpenCode
+settings alone. Restoring OpenCode with `--apply` backs up and replaces
+those files. Review the [new defaults](docs/setup.md#coding-assistants) first.
+
 ## 1.0.0 - 2026-12-16
 
 This first release covers my Arch Linux setup for laptops and desktops.

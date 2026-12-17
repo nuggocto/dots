@@ -1,15 +1,23 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "orchestrator",
-  "model": "openai/gpt-6.3-astra",
+  "model": "claude-agent/opus",
   "agents": {
     "orchestrator": {
       "mode": "primary",
-      "model": "openai/gpt-6.3-astra#high",
+      "model": "claude-agent/opus#high",
       "description": "Leads the task, delegates scoped work, and verifies the result.",
       "permissions": [
-        { "action": "subagent", "resource": "*", "effect": "deny" },
-        { "action": "subagent", "resource": "flash-worker", "effect": "allow" }
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "flash-worker",
+          "effect": "ask"
+        }
       ]
     },
     "flash-worker": {
@@ -17,14 +25,46 @@
       "model": "opencode-go/deepseek-v4.1-flash#high",
       "description": "Investigates or implements a scoped task and reports changes and checks.",
       "permissions": [
-        { "action": "*", "resource": "*", "effect": "deny" },
-        { "action": "read", "resource": "*", "effect": "allow" },
-        { "action": "read", "resource": "*.env", "effect": "deny" },
-        { "action": "read", "resource": "*.env.*", "effect": "deny" },
-        { "action": "glob", "resource": "*", "effect": "allow" },
-        { "action": "grep", "resource": "*", "effect": "allow" },
-        { "action": "edit", "resource": "*", "effect": "allow" },
-        { "action": "shell", "resource": "*", "effect": "allow" }
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "glob",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "grep",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "ask"
+        }
       ]
     }
   },
@@ -36,41 +76,41 @@
           "x",
           "chrome-devtools-mcp@latest"
         ],
-        "disabled": false,
+        "disabled": true,
         "type": "local"
       },
       "cloudflare-api": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp"
       },
       "cloudflare-bindings": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://bindings.mcp.cloudflare.com/mcp"
       },
       "cloudflare-builds": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://builds.mcp.cloudflare.com/mcp"
       },
       "cloudflare-docs": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://docs.mcp.cloudflare.com/mcp"
       },
       "cloudflare-observability": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://observability.mcp.cloudflare.com/mcp"
       },
       "context7": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://mcp.context7.com/mcp"
       },
       "planetscale": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://mcp.pscale.dev/mcp/planetscale"
       },
@@ -80,11 +120,11 @@
           "x",
           "@playwright/mcp@latest"
         ],
-        "disabled": false,
+        "disabled": true,
         "type": "local"
       },
       "sentry": {
-        "disabled": false,
+        "disabled": true,
         "type": "remote",
         "url": "https://mcp.sentry.dev/mcp?utm_source=plugin"
       },
@@ -96,15 +136,41 @@
         ],
         "environment": {
           "OPENCODE_BROWSER_RUNTIME": "auto-update"
-        }
+        },
+        "disabled": true
       }
     }
   },
   "permissions": [
     {
       "action": "*",
-      "effect": "allow",
-      "resource": "*"
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
     }
   ],
   "update": "disable"

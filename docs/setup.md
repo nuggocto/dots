@@ -97,9 +97,21 @@ Otherwise it downloads that release and verifies it. It skips matching fonts.
 
 ## Coding assistants
 
-Sign in to each provider separately. Review [OpenCode's permissions and
-remote MCP servers](../home/.config/opencode/opencode.json) before opening
-a project. The default model is GPT-6.3 Astra with a DeepSeek Flash worker.
+OpenCode uses Claude Opus with a DeepSeek Flash worker. Sign in to each
+provider separately. Both agents can read and search project files. They
+ask before running shell commands or editing files. Direct reads of
+`.env` and `.env.*` files are denied. Review commands before approving
+them because shell commands and searches can still expose secrets.
+
+The [MCP servers](../home/.config/opencode/opencode.json) are disabled
+by default. Review the command or URL for each server you want to use,
+then set its `disabled` field to `false` in your local
+`~/.config/opencode/opencode.json`.
+
+`dots sync` leaves permissions and MCP settings out of imports. A restore
+with `--apply` replaces your local OpenCode settings with the public defaults.
+The installer [backs up the previous files](maintenance.md#recover-a-file).
+
 The optional [browse helper](https://opencode.ai/browse/install) needs its
 own installation and browser connection.
 
