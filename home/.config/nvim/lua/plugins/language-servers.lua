@@ -68,6 +68,14 @@ return {
               .. "/mason/packages/typescript-language-server/node_modules/typescript/lib"
           end,
         },
+        blood = {
+          enabled = vim.fn.executable("blood") == 1,
+          mason = false,
+          cmd = { "blood", "lsp" },
+          filetypes = { "blood" },
+          root_markers = { "workspace.blood", "package.blood" },
+          workspace_required = true,
+        },
         clangd = { mason = false },
         denols = {
           mason = false,

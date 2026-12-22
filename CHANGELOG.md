@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.0.7 - 2026-12-22
+
+Neovim and Zed now run `blood lsp` using the compiler on your PATH.
+Blood 0.0.19 provides hover information, go to definition, document and
+workspace symbols, and folding ranges.
+
+Open a project containing `workspace.blood` or `package.blood`. Neovim
+prefers the workspace root. Zed starts the server after you trust the project.
+
+The release includes the compiled Zed extension, its Rust source and
+rebuild instructions.
+
 ## 1.0.6 - 2026-12-22
 
 Blood 0.0.19 is available through the `dev` component. The installer checks

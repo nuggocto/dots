@@ -193,7 +193,17 @@ The `nvim` and `zed` components add Blood syntax highlighting, four-space
 indentation and line comments. Restart open editors after restoring.
 Neovim installs its parser through nvim-treesitter. Zed loads the bundled
 [extension](../extras/zed-blood) without a marketplace download.
-Neither editor starts a language server for Blood.
+
+Both editors run `blood lsp` from your PATH. Install the `dev` component
+with `--packages --tools` if you need the compiler. Open a project containing
+`package.blood` or `workspace.blood`. Neovim looks for a workspace first,
+then a package. Standalone files still get syntax highlighting. Zed starts
+the server when you trust the project.
+
+Blood 0.0.19 provides hover information, go to definition, document and
+workspace symbols, and folding ranges. It does not advertise completion or
+rename. The [Zed adapter source and build instructions](../tools/zed-blood)
+are included for maintainers.
 
 To rebuild Zed’s grammar, check out the [pinned Tree-sitter source](https://github.com/anomalyco/tree-sitter-blood/tree/53868306130cb4039580b2d12bf9d57684f93ab8)
 and run `tree-sitter build --wasm -o blood.wasm` there. The bundled build

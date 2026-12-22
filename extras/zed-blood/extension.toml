@@ -1,10 +1,10 @@
 id = "blood"
 name = "Blood"
 description = "Blood language support"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 languages = ["languages/blood"]
-authors = ["Anomaly"]
+authors = ["Anomaly", "nuggocto"]
 repository = "https://github.com/anomalyco/blood"
 
 # Pinned to the dedicated `anomalyco/tree-sitter-blood` mirror, which holds the
@@ -20,3 +20,13 @@ repository = "https://github.com/anomalyco/blood"
 [grammars.blood]
 repository = "https://github.com/anomalyco/tree-sitter-blood"
 rev = "53868306130cb4039580b2d12bf9d57684f93ab8"
+
+[lib]
+kind = "Rust"
+version = "0.7.0"
+
+[language_servers.blood]
+languages = ["Blood"]
+
+[language_servers.blood.language_ids]
+Blood = "blood"

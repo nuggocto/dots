@@ -2250,7 +2250,7 @@
     {
       "path": "home/.config/nvim/lua/plugins/language-servers.lua",
       "kind": "file",
-      "sha256": "c8ea43e07cfe5d41e1450144bc63f9ebd5710c32a148ccabf637c4d0610697bb",
+      "sha256": "ede5a7e24c41c253dfb7335772b8cd7c7538a1ba26a3cb7f360a054ee56b73d5",
       "mode": 420
     },
     {
@@ -3126,9 +3126,21 @@
       "mode": 420
     },
     {
+      "path": "extras/zed-blood/LICENSE-APACHE",
+      "kind": "file",
+      "sha256": "752daf2fb234ca4a1fa372c073fe127f44b7b90fd2529ae44273a64f9d53da7a",
+      "mode": 420
+    },
+    {
       "path": "extras/zed-blood/extension.toml",
       "kind": "file",
-      "sha256": "81e09fdcfa95128e014b9ad847a47707d244b18089fe1d0ee3f1e31e067795ba",
+      "sha256": "b908b4ee0e0f3915b0711470f628396c4486673b867b852368b627ec600165f5",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/extension.wasm",
+      "kind": "file",
+      "sha256": "c0f1cd31b1cead4e12dffb174ebe935a73660729572ef9fbd16862b69e3ec084",
       "mode": 420
     },
     {

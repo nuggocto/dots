@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -293,6 +294,9 @@ class RestoreTest(unittest.TestCase):
             action = restore.Restore(options(self.home, apply=True, only=["zed"]), manifest)
             action.files()
         root = self.home / ".local/share/zed/extensions/installed/blood"
+        extension = tomllib.loads((root / "extension.toml").read_text())
+        self.assertEqual(extension["language_servers"]["blood"]["languages"], ["Blood"])
+        self.assertTrue((root / "extension.wasm").read_bytes().startswith(b"\0asm"))
         self.assertTrue((root / "grammars/blood.wasm").read_bytes().startswith(b"\0asm"))
         self.assertTrue((root / "languages/blood/highlights.scm").is_file())
         self.assertFalse((self.home / ".blood").exists())
