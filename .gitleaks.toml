@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+# T3 calls the keyboard shortcut field "key".
+[[allowlists]]
+condition = "AND"
+paths = ['''^home/\.t3/userdata/keybindings\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"key": "mod\+shift\+(enter|arrowup|arrowdown)",?$''']

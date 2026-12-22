@@ -10,12 +10,15 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+import t3
 from discovery import discover, instruction_files, sync_agents
 from restore import ROOT, matches_prefix, parents_are_real, safe_relative
 
 # These files record local state or control what the installer trusts.
 LOCAL_ONLY = {
     ".config/arch-update/trusted.json",
+    ".config/systemd/user/hex.service",
+    ".config/autostart/hex.desktop",
     ".config/fish/fish_variables",
     ".config/git/config",
     ".config/hypr/monitors.lua",
@@ -43,11 +46,9 @@ PREFERENCES = {
         project_panel.dock outline_panel.dock git_panel.dock collaboration_panel.dock
         terminal.font_family terminal.font_size
     """,
-    ".claude/settings.json": "theme includeCoAuthoredBy",
     ".local/share/hex/settings.json": "indicator_position double_tap_lock commands_enabled",
-    ".t3/userdata/settings.json": "defaultAppearance defaultTheme",
-    ".config/vesktop/settings.json": "minimizeToTray nativeTitleBar enableSplashScreen",
-    ".config/vesktop/settings/settings.json": "frameless nativeTitleBar disableMinSize",
+    ".config/vesktop/settings.json": "minimizeToTray nativeTitleBar enableSplashScreen hardwareVideoEncoding",
+    ".config/vesktop/settings/settings.json": "frameless nativeTitleBar disableMinSize transparent useQuickCss disableBackgroundOptimization",
 }
 
 PRIVATE = re.compile(
@@ -143,6 +144,12 @@ def portable(name, original, text, home, additions):
         text = restore_battery(original, text)
 
     text = re.sub(re.escape(str(home)) + r"(?=/|$|[\s'\":])", "@HOME@", text)
+    if name in t3.FILES:
+        safe = t3.portable(name, json.loads(text))
+        if safe == json.loads(original):
+            return original
+        return json.dumps(safe, indent=2, ensure_ascii=False) + "\n"
+
     if name in PREFERENCES:
         return preferences(name, original, text, home, additions)
 
@@ -232,7 +239,15 @@ def scan(changes):
             raise ValueError(f"{name}: {reason}")
 
         result = subprocess.run(
-            ["gitleaks", "dir", "--redact", "--no-banner", "."],
+            [
+                "gitleaks",
+                "dir",
+                "--config",
+                str(ROOT / ".gitleaks.toml"),
+                "--redact",
+                "--no-banner",
+                ".",
+            ],
             cwd=stage,
             capture_output=True,
             timeout=60,

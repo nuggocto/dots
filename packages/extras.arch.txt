@@ -1,0 +1,8 @@
+act
+cloudflared
+discord
+forgejo-cli
+forgejo-runner
+sentry-cli
+ttyd
+vhs

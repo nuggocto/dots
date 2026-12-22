@@ -198,26 +198,7 @@ apply_obsidian() {
              -not -path "$HOME/.cache/*" -not -path "$HOME/.local/*" 2>/dev/null)
 }
 
-# 9. Claude Code: custom themes live in ~/.claude/themes/<slug>.json; the
-#    selected one is stored as `custom:<slug>` in ~/.claude/settings.json.
-apply_claude() {
-  local dir="$HOME/.claude"
-
-  [ -d "$dir" ] || return 0
-  command -v jq >/dev/null 2>&1 || return 0
-
-  local file="$dir/settings.json" tmp
-  [ -f "$file" ] || printf '{}\n' > "$file"
-  tmp=$(mktemp "$dir/.settings.XXXXXX")
-  if jq --arg t "custom:$name" '.theme = $t' "$file" > "$tmp" 2>/dev/null; then
-    mv "$tmp" "$file"
-    chmod 644 "$file"
-  else
-    rm -f "$tmp"
-  fi
-}
-
-# 10. Vesktop: Vencord only watches theme *files*, not the settings file, so a
+# 9. Vesktop: Vencord only watches theme *files*, not the settings file, so a
 #     single managed stylesheet carries the active palette. Rewriting it makes
 #     a running Vesktop reload live. The named palettes stay in place as
 #     manual alternatives pickable in Vesktop's theme list.
@@ -251,7 +232,6 @@ apply_vesktop() {
 
 apply_typora
 apply_obsidian
-apply_claude
 apply_vesktop
 
 printf 'theme: %s (%s)\n' "$name" "$mode"

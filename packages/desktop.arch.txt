@@ -26,6 +26,7 @@ hyprpaper
 hyprsunset
 jq
 libnotify
+libsecret
 mesa
 nautilus
 network-manager-applet

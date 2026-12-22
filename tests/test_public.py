@@ -1,9 +1,11 @@
 import importlib.util
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/check-public.py"
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location("public_check", SCRIPT)
 public_check = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(public_check)
@@ -45,6 +47,7 @@ class PublicCheckTest(unittest.TestCase):
         names = {
             "home/.claude.json",
             "home/.netrc",
+            "home/.t3/userdata/client-settings.json",
             "home/.config/net.imput.helium/Default/Preferences",
             "home/.t3/userdata/history.json",
             "home/.t3/userdata/settings.json",

@@ -1,0 +1,2 @@
+proton-vpn-cli
+proton-vpn-gtk-app

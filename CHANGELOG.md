@@ -1,5 +1,22 @@
 # Release notes
 
+## 1.0.5 - 2026-12-22
+
+Neovim now repairs missing Tree-sitter revision files before updating parsers.
+After an update or restore, it checks that the installed parsers can load
+their queries. This fixes a failed update that broke Vimscript and SQL highlighting.
+
+- Updated Neovim plugins, OpenCode, T3 Code, Vesktop and shared skills.
+- Removed the separate Claude setup and Gemini skill registry. The shared
+  guides live in `~/.agents/skills`.
+- Added five wallpapers, the ReGreet background and Kelou quotes.
+- Updated the Helium launcher to handle a new profile and check the keyring
+  before opening an existing profile.
+- Added Codex and six checksum-verified CLI downloads. Updated the Mise
+  versions for Air, PlanetScale and Cloudflare.
+- Added optional groups for Docker, snapshots, databases, gaming, monitoring,
+  Proton VPN, Japanese input and extra utilities.
+
 ## 1.0.3 - 2026-12-17
 
 `dots sync` now discovers new skills in `~/.agents/skills/` and updates
@@ -40,7 +57,7 @@ the manifest. Review the result with `git diff`. Sync never commits or pushes.
 - Use [component filters](docs/maintenance.md#sync-your-settings) to import
   selected settings. Sync checks for secrets and skips uncommitted edits
   by default. Existing installations need Gitleaks for this step.
-- OpenCode uses vertical tabs and Claude Opus with a DeepSeek Flash worker.
+- OpenCode uses vertical tabs and a DeepSeek Flash worker.
   The public defaults ask before shell commands, edits and delegation.
   MCP servers start disabled.
 - Updated Neovim's pinned versions of Tokyo Night, nvim-lspconfig and SchemaStore.

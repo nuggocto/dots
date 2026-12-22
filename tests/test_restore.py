@@ -37,6 +37,7 @@ class RestoreTest(unittest.TestCase):
         shutil.copyfile(
             PROJECT / "settings/components.json", self.root / "settings/components.json"
         )
+        shutil.copyfile(PROJECT / "settings/cli-tools.json", self.root / "settings/cli-tools.json")
         self.patch = patch.object(restore, "ROOT", self.root)
         self.patch.start()
         self.addCleanup(self.patch.stop)
@@ -126,41 +127,11 @@ class RestoreTest(unittest.TestCase):
         self.assertIn("checkov@", preview)
         self.assertIn("air@", preview)
         self.assertIn("terraform@", preview)
-        self.assertIn("npm:cf@1.1.0", preview)
+        self.assertIn("npm:cf@1.2.0", preview)
         self.assertNotIn("odinfmt-bin", preview)
         self.assertFalse(self.home.exists())
 
-    def test_keep_existing_claude_skill_directory(self):
-        skill = self.root / "home/.agents/skills/example"
-        skill.mkdir(parents=True)
-        (skill / "SKILL.md").write_text("shared")
-        local = self.home / ".claude/skills/example"
-        local.mkdir(parents=True)
-        (local / "SKILL.md").write_text("local")
-
-        action = restore.Restore(options(self.home, apply=True, only=["agents"]), self.manifest)
-        with patch.object(action, "merge_claude_mcp"):
-            action.files()
-
-        self.assertFalse(local.is_symlink())
-        self.assertEqual((local / "SKILL.md").read_text(), "local")
-        self.assertIn("KEEP existing skill directory", self.stdout.getvalue())
-
-    def test_claude_mcp_merge_keeps_existing_account_data(self):
-        (self.root / "settings/claude-mcp.json").write_text(
-            json.dumps({"mcpServers": {"new": {"command": "example"}}})
-        )
-        self.home.mkdir()
-        (self.home / ".claude.json").write_text(
-            json.dumps({"oauthAccount": {"existing": True}, "mcpServers": {"old": {}}})
-        )
-        action = restore.Restore(options(self.home, apply=True), self.manifest)
-        action.merge_claude_mcp()
-        data = json.loads((self.home / ".claude.json").read_text())
-        self.assertEqual(data["oauthAccount"], {"existing": True})
-        self.assertEqual(set(data["mcpServers"]), {"new", "old"})
-
-    def test_public_files_restore_config_and_shared_skill_links(self):
+    def test_public_files_restore_config_and_shared_skills(self):
         for relative, content in [
             ("home/.config/nvim/config", "path=@HOME@/example\n"),
             ("home/.agents/skills/example/SKILL.md", "# Example skill\n"),
@@ -175,7 +146,7 @@ class RestoreTest(unittest.TestCase):
             (self.home / ".config/nvim/config").read_text(), f"path={self.home}/example\n"
         )
         self.assertEqual(
-            (self.home / ".claude/skills/example").resolve(), self.home / ".agents/skills/example"
+            list(self.home.rglob("SKILL.md")), [self.home / ".agents/skills/example/SKILL.md"]
         )
 
     def test_nvim_only_leaves_other_configuration_and_system_phases_alone(self):
@@ -202,9 +173,13 @@ class RestoreTest(unittest.TestCase):
             command.assert_any_call(
                 ["nvim", "--headless", "-S", self.root / "templates/restore-nvim.lua"], timeout=1800
             )
+            command.assert_called_with(
+                ["nvim", "--clean", "-l", self.home / ".config/nvim/lua/config/update_parsers.lua"],
+                timeout=1300,
+            )
         self.assertEqual(fish.read_text(), "my existing shell")
         self.assertTrue((self.home / ".config/nvim/init.lua").is_file())
-        for relative in [".config/git", ".config/themes", ".agents", ".claude", ".config/opencode"]:
+        for relative in [".config/git", ".config/themes", ".agents", ".config/opencode"]:
             self.assertFalse((self.home / relative).exists(), relative)
 
     def test_agent_tools_do_not_install_retired_extensions(self):
@@ -274,12 +249,73 @@ class RestoreTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown component"):
             restore.resolve_components(catalog, ["missing"])
 
-    def test_sql_clients_and_every_component_exclude_database_servers(self):
+    def test_optional_groups_are_not_part_of_the_default_restore(self):
+        with patch.object(restore, "ROOT", PROJECT):
+            action = restore.Restore(options(self.home), self.manifest)
+            packages = set(action.package_names("arch"))
+            self.assertFalse(packages & {"steam", "snapper", "postgresql", "proton-vpn-cli"})
+            self.assertIn("openai-codex", packages)
+            action.services()
+            self.assertNotIn("docker.service", self.stdout.getvalue())
+            action.selected = {"databases", "docker"}
+            self.assertTrue(
+                {"mariadb", "postgresql", "valkey"} <= set(action.package_names("arch"))
+            )
+            action.services()
+            self.assertIn("enable docker.service", self.stdout.getvalue())
+
+    def test_snapshots_require_btrfs(self):
+        action = restore.Restore(options(self.home, apply=True, only=["snapshots"]), self.manifest)
+        with (
+            patch.object(subprocess, "check_output", return_value="ext4"),
+            patch.object(action, "run_command") as run,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Btrfs"):
+                action.services()
+            run.assert_not_called()
+
+    def test_agents_restore_only_shared_skills(self):
+        manifest = json.loads((PROJECT / "manifest.json").read_text())
+        with patch.object(restore, "ROOT", PROJECT):
+            action = restore.Restore(options(self.home, apply=True, only=["agents"]), manifest)
+            action.files()
+        self.assertTrue((self.home / ".agents/skills/unslop/SKILL.md").is_file())
+        self.assertFalse((self.home / ".gemini").exists())
+
+    def test_bad_cli_checksum_blocks_install(self):
+        with patch.object(restore, "urlopen", return_value=io.BytesIO(b"unexpected")):
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                restore.download_cli({"url": "https://example.org/tool", "sha256": "0" * 64})
+
+    def test_helium_first_run_only_allows_seeded_preferences(self):
+        import runpy
+
+        guard = runpy.run_path(str(PROJECT / "home/.local/bin/helium-guard"))
+        fresh = guard["new_profile"]
+        self.assertTrue(fresh(self.home))
+        profile = self.home / "Default"
+        profile.mkdir(parents=True)
+        (profile / "Preferences").write_text("{}")
+        self.assertTrue(fresh(self.home))
+        (profile / "Login Data").touch()
+        self.assertFalse(fresh(self.home))
+
+    def test_private_artwork_is_not_copied_from_symlinks(self):
+        image = self.base / "private.png"
+        image.write_bytes(b"\\x89PNG\\r\\n\\x1a\\n")
+        link = self.base / "background.png"
+        link.symlink_to(image)
+        with self.assertRaises(ValueError):
+            restore.png(link)
+
+    def test_database_servers_require_explicit_selection(self):
         with patch.object(restore, "ROOT", PROJECT):
             action = restore.Restore(options(self.home, only=["sql"]), self.manifest)
             names = set(action.package_names("arch"))
             self.assertTrue({"postgresql-libs", "mariadb-clients", "sqlite"} <= names)
             for component in action.catalog:
+                if component == "databases":
+                    continue
                 action.selected = restore.resolve_components(action.catalog, [component])
                 self.assertFalse(set(action.package_names("arch")) & restore.DATABASE_SERVERS)
                 self.assertFalse(set(action.package_names("aur")) & restore.DATABASE_SERVERS)
@@ -375,24 +411,22 @@ class RestoreTest(unittest.TestCase):
         with patch.object(restore, "ROOT", PROJECT):
             restore.Restore(args, manifest).files()
             client = self.home / ".t3/userdata/client-settings.json"
-            self.assertEqual(
-                json.loads(client.read_text()),
-                {
-                    "fontFamilyCode": "OpenMono Nerd",
-                    "fontFamilyComposer": "OpenMono Nerd",
-                    "fontFamilySans": "OpenMono Nerd",
-                    "fontFamilyTerminal": "OpenMono Nerd",
-                },
-            )
+            self.assertEqual(json.loads(client.read_text())["fontFamilyCode"], "OpenMono Nerd")
             client.write_text('{"fontFamilyCode": "Custom"}')
             restore.Restore(args, manifest).files()
             self.assertEqual(json.loads(client.read_text()), {"fontFamilyCode": "Custom"})
 
-    def test_desktop_install_creates_wallpaper_directory(self):
-        action = restore.Restore(options(self.home, apply=True, only=["desktop"]), self.manifest)
-        action.files()
-        self.assertTrue((self.home / "Pictures/wallpaper").is_dir())
-        self.assertFalse((self.home / ".config/hypr").exists())
+    def test_desktop_installs_bundled_wallpapers(self):
+        manifest = json.loads((PROJECT / "manifest.json").read_text())
+        with patch.object(restore, "ROOT", PROJECT):
+            action = restore.Restore(options(self.home, apply=True, only=["desktop"]), manifest)
+            action.files()
+        images = list((PROJECT / "extras/artwork/wallpaper").glob("*.png"))
+        self.assertTrue(images)
+        for image in images:
+            self.assertEqual(
+                (self.home / "Pictures/wallpaper" / image.name).read_bytes(), image.read_bytes()
+            )
 
     def test_wallpaper_picker_reports_missing_directory_without_traceback(self):
         picker = PROJECT / "home/.config/hypr/scripts/wallpaper-picker"

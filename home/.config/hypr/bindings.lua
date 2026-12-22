@@ -6,7 +6,7 @@ local config = CONFIG_DIR
 local terminal = "ghostty"
 local launcher = "wofi --show drun --allow-images"
 local files = config .. "/hypr/scripts/files"
-local browser = "helium-browser"
+local browser = os.getenv("HOME") .. "/.local/bin/helium-guard"
 
 -- ---------- session ----------
 hl.bind(M .. " + W", hl.dsp.window.close(), { description = "Close window" })

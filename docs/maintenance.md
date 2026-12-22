@@ -48,6 +48,20 @@ home directory.
   repeat with `--apply`. A stale manifest must be [refreshed](#edit-the-dotfiles)
   after manual edits. Unpacked release archives have no Git history to check.
 
+### Neovim parser updates
+
+When Lazy updates `nvim-treesitter`, it runs a fresh Neovim process to
+repair missing parser revisions, update the parsers and check their queries.
+The Neovim restore runs the same check even when plugin versions match.
+
+If a plugin update stops early, close Neovim and run the check from a terminal.
+
+```sh
+nvim --clean -l ~/.config/nvim/lua/config/update_parsers.lua
+```
+
+Reopen Neovim after it succeeds so existing sessions reload the parsers.
+
 ### What gets copied
 
 Run `dots sync --only skills` to preview changes under `~/.agents/skills/`.
@@ -74,8 +88,9 @@ Sync imports OpenCode subagents by name, model and description. New ones
 start with read and search access. The orchestrator asks before delegating.
 Edit permissions in the checkout if an agent needs additional tools.
 
-OpenCode, Zed, Claude, T3 Code, Hex and Vesktop mix preferences with local
-state. Sync copies [selected fields](../scripts/sync.py) from those files.
+OpenCode, Zed, T3 Code, Hex and Vesktop mix preferences with local
+state. T3 sync includes [portable preferences](../scripts/t3.py) and shortcuts.
+Provider accounts, project lists and history stay local. Sync copies [selected fields](../scripts/sync.py) from those files.
 For example, OpenCode tabs and model choices sync. Permission rules and
 MCP credentials stay out of the import. Fish universal variables, Git
 identity, monitor layouts, AUR trust rules and machine-specific backup

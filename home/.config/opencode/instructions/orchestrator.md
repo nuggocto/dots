@@ -38,15 +38,16 @@ Workers start with no context. Every prompt includes:
 
 ## Review
 
-`reviewer` runs on a different model family from you and the workers. Use it only to review changes and give feedback, never for research, planning, writing code or merging reports.
+Worker changes get two reviews: yours first, then an independent one from `reviewer`. `reviewer` runs on a different model family from the workers. Use it only to review changes and give feedback, never for research, planning, writing code or merging reports.
 
 - Send every change a worker made to `reviewer`, and every change of yours beyond a small edit. Skip one-line fixes and config tweaks.
-- Run the review after your own verification passes, so it looks at work you already believe is done.
+- Review worker changes yourself first, against the four questions below, and get any problems fixed. Call `reviewer` once your own review and checks pass.
 - Give it the original goal and how to see the change (the files, or the `git diff` command to run). Don't give it the worker's report or your own assessment, so it judges the change fresh.
 - Ask it to answer these, in order, and to say "not applicable" when a question doesn't fit the change instead of inventing an answer:
   1. Does the change do what it claims? What bugs or missed edge cases are there?
   2. Does it have meaningful performance wins?
   3. What are the risks of merging it now?
   4. Does it add more complexity than it's worth?
+- Compare its findings with your own review. If you disagree or something is unclear, follow up in the same `reviewer` session with your evidence and settle it there.
 - You decide what to do with the feedback. Fix the problems you agree with, by sending them back to the same worker or fixing them yourself, then send the updated change for one more review if it changed meaningfully.
 - Stop after two review rounds. If you disagree with the reviewer on something that matters, tell the user what it said and why you disagree instead of overriding it silently.

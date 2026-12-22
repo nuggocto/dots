@@ -11,6 +11,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import tomllib
 import zipfile
@@ -147,6 +148,33 @@ def matches_prefix(path, prefix):
     return path == prefix or path.startswith(prefix + "/")
 
 
+def png(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024**2:
+        raise ValueError(f"Expected a regular PNG under 32 MiB: {path}")
+    data = path.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError(f"Invalid PNG: {path}")
+    return data
+
+
+def download_cli(spec):
+    """Check the complete download before reading a single archive member."""
+    with tempfile.TemporaryFile() as stream:
+        with urlopen(spec["url"], timeout=120) as response:
+            shutil.copyfileobj(response, stream)
+        stream.seek(0)
+        if hashlib.file_digest(stream, "sha256").hexdigest() != spec["sha256"]:
+            raise ValueError("CLI checksum mismatch: " + spec["url"])
+        stream.seek(0)
+        if "member" not in spec:
+            return stream.read()
+        with tarfile.open(fileobj=stream, mode="r:gz") as archive:
+            member = archive.getmember(spec["member"])
+            if not member.isfile():
+                raise ValueError("Expected a regular CLI executable")
+            return archive.extractfile(member).read()
+
+
 class Restore:
     def __init__(self, args, manifest):
         self.args = args
@@ -177,15 +205,16 @@ class Restore:
         for component in self.selected:
             path = ROOT / "packages" / f"{component}.{source}.txt"
             if path.is_file():
-                names.update(
+                group = set(
                     line.strip()
                     for line in path.read_text().splitlines()
                     if line.strip() and not line.lstrip().startswith("#")
                 )
+                if component != "databases" and group & DATABASE_SERVERS:
+                    raise ValueError("Database server packages require the databases component")
+                names.update(group)
         if any(not re.fullmatch(r"[a-zA-Z0-9@._+:-]+", name) for name in names):
             raise ValueError("Invalid package name in a component package list")
-        if names & DATABASE_SERVERS:
-            raise ValueError("Database server packages do not belong in the dotfiles setup")
         return sorted(names)
 
     def run_command(self, command, timeout=7200):
@@ -197,6 +226,9 @@ class Restore:
         names = self.package_names("arch")
         if "desktop" in self.selected:
             names = sorted(set(names) | hardware_packages())
+        if "gaming" in self.selected:
+            drivers = hardware_packages() & {"vulkan-intel", "vulkan-radeon"}
+            names = sorted(set(names) | {"lib32-" + driver for driver in drivers})
         if not names:
             print("No Arch packages required by the selected components.")
             return
@@ -354,8 +386,8 @@ class Restore:
             target_rel = Path(*rel.parts[1:])
             if not self.wants_file(str(target_rel)):
                 continue
-            if target_rel == Path(".t3/userdata/settings.json"):
-                # Seed the appearance on first install. T3 Code owns this file after launch.
+            if target_rel.parent == Path(".t3/userdata"):
+                # Seed preferences on first install. T3 Code owns this file after launch.
                 target = self.home / target_rel
                 if target.exists() or target.is_symlink():
                     continue
@@ -368,49 +400,22 @@ class Restore:
                 data = self.desktop_file(target_rel, data)
             data = render(data, self.home, self.args.user)
             self.install_home(target_rel, data=data, mode=entry.get("mode", 0o644))
-        if "apps" in self.selected:
-            fonts = ROOT / "settings/t3-fonts.json"
-            client = Path(".t3/userdata/client-settings.json")
-            target = self.home / client
-            if fonts.is_file() and not target.exists() and not target.is_symlink():
-                self.install_home(client, data=fonts.read_bytes(), mode=0o600)
 
-        if "agents" in self.selected:
-            for skill in sorted((ROOT / "home/.agents/skills").iterdir()):
-                if (skill / "SKILL.md").is_file():
-                    relative = Path(".claude/skills") / skill.name
-                    target = self.home / relative
-                    if target.is_dir() and not target.is_symlink():
-                        print(f"KEEP existing skill directory ~/{relative}")
-                        continue
-                    self.install_home(
-                        relative,
-                        link=f"../../.agents/skills/{skill.name}",
-                    )
-            self.merge_claude_mcp()
         if "desktop" in self.selected:
             if self.home == Path.home() and (ROOT / "dots").is_file():
                 self.install_home(Path(".local/bin/dots"), link=str(ROOT / "dots"))
-            directory = self.home / "Pictures/wallpaper"
-            parents_are_real(directory, self.home)
-            if not directory.exists():
-                print("CREATE ~/Pictures/wallpaper (add images for the wallpaper picker)")
-                if self.args.apply:
-                    directory.mkdir(parents=True, exist_ok=True)
 
-    def merge_claude_mcp(self):
-        source = ROOT / "settings/claude-mcp.json"
-        if not source.exists():
-            return
-        config = self.home / ".claude.json"
-        data = json.loads(config.read_text()) if config.is_file() else {}
-        servers = json.loads(render(source.read_bytes(), self.home, self.args.user)).get(
-            "mcpServers", {}
-        )
-        data.setdefault("mcpServers", {}).update(servers)
-        self.install_home(
-            Path(".claude.json"), data=(json.dumps(data, indent=2) + "\n").encode(), mode=0o600
-        )
+            if getattr(self.args, "artwork", None):
+                images = self.args.artwork.glob("wallpaper/*.png")
+            else:
+                images = (
+                    ROOT / entry["path"]
+                    for entry in self.manifest["entries"]
+                    if entry["path"].startswith("extras/artwork/wallpaper/")
+                    and entry["kind"] == "file"
+                )
+            for image in images:
+                self.install_home(Path("Pictures/wallpaper") / image.name, data=png(image))
 
     def system(self):
         if "desktop" not in self.selected:
@@ -419,11 +424,15 @@ class Restore:
         print(
             "Boot files, fstab, account databases, hostname, snapper and mirrorlist are NOT applied."
         )
-        for entry in self.manifest["entries"]:
-            rel = safe_relative(entry["path"])
-            if rel.parts[0] != "system" or entry["kind"] != "file":
-                continue
-            target = Path("/") / Path(*rel.parts[1:])
+        files = {
+            Path("/") / Path(*safe_relative(entry["path"]).parts[1:]): ROOT / entry["path"]
+            for entry in self.manifest["entries"]
+            if entry["path"].startswith("system/") and entry["kind"] == "file"
+        }
+        background = Path("/usr/share/regreet/background.png")
+        artwork = getattr(self.args, "artwork", None) or ROOT / "extras/artwork"
+        files[background] = artwork / "background.png"
+        for target, source in files.items():
             parents_are_real(target, Path("/"))
             print(f"SYSTEM {target}")
             if not self.args.apply:
@@ -441,24 +450,41 @@ class Restore:
                     backup,
                 ]
             )
-            raw = render(
-                (ROOT / rel).read_bytes(),
-                self.home,
-                self.args.user,
+            raw = (
+                png(source)
+                if target == background
+                else render(source.read_bytes(), self.home, self.args.user)
             )
+            if target == Path("/etc/greetd/regreet.toml"):
+                raw += (
+                    b'\n[background]\npath = "/usr/share/regreet/background.png"\nfit = "Cover"\n'
+                )
             if str(target) == "/etc/greetd/config.toml" and self.args.hardware == "auto":
                 raw = raw.replace(b"GDK_SCALE=2", b"GDK_SCALE=1")
             with tempfile.NamedTemporaryFile(prefix="dots-system-") as temp:
                 temp.write(raw)
                 temp.flush()
-                self.run_command(
-                    ["sudo", "install", "-D", "-m", f"{entry['mode']:o}", temp.name, target]
-                )
+                self.run_command(["sudo", "install", "-D", "-m", "644", temp.name, target])
         self.run_command(["sudo", "locale-gen"])
         if self.args.timezone:
             self.run_command(["sudo", "timedatectl", "set-timezone", self.args.timezone])
 
     def services(self):
+        if "docker" in self.selected:
+            self.run_command(["sudo", "systemctl", "enable", "docker.service"])
+        if "snapshots" in self.selected:
+            if self.args.apply:
+                fs = subprocess.check_output(
+                    ["findmnt", "-n", "-o", "FSTYPE", "/"], text=True
+                ).strip()
+                if fs != "btrfs":
+                    raise RuntimeError("Root snapshots require Btrfs.")
+                self.run_command(["sudo", "snapper", "-c", "root", "get-config"])
+            print("Requires an existing Snapper root configuration on Btrfs.")
+            self.run_command(
+                ["sudo", "systemctl", "enable", "snapper-timeline.timer", "snapper-cleanup.timer"]
+            )
+
         if "backup" in self.selected:
             self.run_command(["systemctl", "--user", "daemon-reload"])
             self.run_command(["systemctl", "--user", "enable", "home-backup.timer"])
@@ -499,7 +525,30 @@ class Restore:
                 prefs.relative_to(self.home), data=(json.dumps(obj) + "\n").encode(), mode=0o600
             )
 
+    def install_clis(self):
+        catalog = ROOT / "settings/cli-tools.json"
+
+        for name, spec in json.loads(catalog.read_text()).items():
+            if spec["component"] not in self.selected:
+                continue
+            relative = Path(".local/bin") / name
+            target = self.home / relative
+            if shutil.which(name) or target.exists() or target.is_symlink():
+                print(f"KEEP existing {name}")
+                continue
+
+            print(f"Verify and install {name} from {spec['url']}")
+            if self.args.apply:
+                self.install_home(relative, data=download_cli(spec), mode=0o755)
+            if (
+                name == "flyctl"
+                and not shutil.which("fly")
+                and not os.path.lexists(target.with_name("fly"))
+            ):
+                self.install_home(relative.with_name("fly"), link="flyctl")
+
     def tools(self):
+        self.install_clis()
         configs = ("config.toml", "conf.d/oxc.toml", "conf.d/sql.toml")
         tools = {}
         for filename in configs:
@@ -514,6 +563,11 @@ class Restore:
         if "nvim" in self.selected:
             self.run_command(
                 ["nvim", "--headless", "-S", ROOT / "templates/restore-nvim.lua"], timeout=1800
+            )
+            # Lazy skips its build hook when the locked plugin is already installed.
+            self.run_command(
+                ["nvim", "--clean", "-l", self.home / ".config/nvim/lua/config/update_parsers.lua"],
+                timeout=1300,
             )
 
     def receipt(self):
@@ -598,6 +652,9 @@ def main():
     ]:
         parser.add_argument("--" + flag, action="store_true", help=description)
 
+    parser.add_argument(
+        "--artwork", type=Path, help="Override the bundled wallpaper/*.png and background.png"
+    )
     args = parser.parse_args()
     if args.list:
         for name, spec in catalog.items():
@@ -640,6 +697,10 @@ def main():
     )
 
     restore = Restore(args, manifest)
+    if args.artwork:
+        if "desktop" not in restore.selected or not (args.artwork / "wallpaper").is_dir():
+            parser.error("--artwork requires desktop and a wallpaper directory")
+        png(args.artwork / "background.png")
     if "desktop" in restore.selected:
         print(f"Desktop profile: {restore.profile}")
 

@@ -23,12 +23,9 @@ home/.local/state/
 home/.local/share/keyrings/
 home/.config/gh/hosts.yml
 home/.config/opencode/service.json
-home/.claude/.credentials.json
+home/.claude/
 home/.codex/
-home/.gemini/*
-!home/.gemini/config/
-home/.gemini/config/*
-!home/.gemini/config/skills.json
+home/.gemini/
 home/.pi/
 home/.grok/
 home/.kimi/
@@ -52,6 +49,8 @@ home/.t3/*
 !home/.t3/userdata/
 home/.t3/userdata/*
 !home/.t3/userdata/settings.json
+!home/.t3/userdata/client-settings.json
+!home/.t3/userdata/keybindings.json
 !home/.t3/userdata/themes/
 home/.t3/userdata/themes/*
 !home/.t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json

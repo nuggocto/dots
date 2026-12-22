@@ -1,11 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "orchestrator",
-  "model": "claude-agent/opus",
+  "model": "openai/gpt-6.3-astra",
   "agents": {
     "orchestrator": {
       "mode": "primary",
-      "model": "claude-agent/opus#high",
+      "model": "openai/gpt-6.3-astra#high",
       "description": "Leads the task, delegates scoped work, and verifies the result.",
       "permissions": [
         {

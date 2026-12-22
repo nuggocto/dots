@@ -1,4 +1,34 @@
 {
   "defaultAppearance": "system",
-  "defaultTheme": "kanagawa-dragon-rose-pine-dawn"
+  "defaultTheme": "kanagawa-dragon-rose-pine-dawn",
+  "idleCompaction": "onReturn",
+  "autoResumeLimitedThreads": true,
+  "defaultModelSelection": {
+    "instanceId": "codex",
+    "model": "gpt-6.3-astra",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ]
+  },
+  "fallbackModelSelection": {
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon"
+  },
+  "textGenerationModelSelection": {
+    "instanceId": "opencode",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "options": [
+      {
+        "id": "variant",
+        "value": "t3:default"
+      }
+    ]
+  }
 }

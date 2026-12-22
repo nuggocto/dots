@@ -1,6 +1,7 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
+    build = "nvim --clean -l " .. vim.fn.shellescape(vim.fn.stdpath("config") .. "/lua/config/update_parsers.lua"),
     opts = { ensure_installed = { "c", "cpp", "odin" } },
   },
   {

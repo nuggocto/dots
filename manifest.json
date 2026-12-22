@@ -47,7 +47,13 @@
     {
       "path": "home/.agents/skills/cf-cli/SKILL.md",
       "kind": "file",
-      "sha256": "0043a1ae53d9009a031d58435d4c32121794401261dffacccf5d4c2fc5bf79ea",
+      "sha256": "e40515aaaa8d71d688af6d462b590b8100428fbc9fcd1eb0dadf08ad11f57655",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cf-cli/references/skill-feedback.md",
+      "kind": "file",
+      "sha256": "3039115019cdac4608ab3a3cd136e549e76a32f8967d55e2742989e585d00857",
       "mode": 420
     },
     {
@@ -59,7 +65,7 @@
     {
       "path": "home/.agents/skills/cloudflare-email-service/SKILL.md",
       "kind": "file",
-      "sha256": "846013394fd263cf637b4ea8fb319ccce8ca23a8e5c5aa2ee920a813cf13781a",
+      "sha256": "bbd70ddeea8b395489bb6a78d0df0d60c6d22a052682a16c4ffab94c1d1eda10",
       "mode": 420
     },
     {
@@ -89,7 +95,13 @@
     {
       "path": "home/.agents/skills/cloudflare-email-service/references/sending.md",
       "kind": "file",
-      "sha256": "313e75e8ec59eb428b443d284ee6e74631e8c2e0b585ee64f2e4a1c7612e4207",
+      "sha256": "1ab24af4014abbc62c770724198f14d9b4d9042befcd9bd75a4299ef12ff8f38",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/cloudflare-email-service/references/skill-feedback.md",
+      "kind": "file",
+      "sha256": "52c094d21cf15b8749c46fcaf57385fb3e7055ea51a75f6ffc6ba7ab3f3e3bf3",
       "mode": 420
     },
     {
@@ -107,13 +119,19 @@
     {
       "path": "home/.agents/skills/durable-objects/SKILL.md",
       "kind": "file",
-      "sha256": "2468c1795f439f494f076eb13a2202a3c4e579e71e6e2ed98b4d1f5ce62fef1b",
+      "sha256": "ef690603d7d998a25ba9748c79f399bb75d943fe1955ba258167116c101ef98c",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/durable-objects/references/rules.md",
       "kind": "file",
       "sha256": "8ec51f1270d6014763139236c3fb9f3a21a3bed4054c99b101f392eb5cb363bf",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/durable-objects/references/skill-feedback.md",
+      "kind": "file",
+      "sha256": "f46d58cf1c577d576e544a674cd61f5665f4fa9d1e4bffa40e0dcdecf223ba9f",
       "mode": 420
     },
     {
@@ -125,7 +143,7 @@
     {
       "path": "home/.agents/skills/durable-objects/references/workers.md",
       "kind": "file",
-      "sha256": "042f8821109d3dec26560d0e21affb7d5c24db11466cd199f4f97de1743b8d4b",
+      "sha256": "62728742533f43cde00a24d9fe9aaa712962c8d031a48afbee4b18e1c7bbcc6d",
       "mode": 420
     },
     {
@@ -173,7 +191,7 @@
     {
       "path": "home/.agents/skills/fly/SKILL.md",
       "kind": "file",
-      "sha256": "6f00d5a0de12a0c0b70ce40a2592775e4fffa2dcfb84b885be27a79e7a4eedc2",
+      "sha256": "8c697c5e6ff0570462645f6d44dbaeee455ebcbf2f4fb350dcedf884da39dc0c",
       "mode": 420
     },
     {
@@ -191,7 +209,7 @@
     {
       "path": "home/.agents/skills/fly/references/launch.md",
       "kind": "file",
-      "sha256": "ac6771cd9b772e719ad34756740222e540f5327e805133c859e23450524c2438",
+      "sha256": "6a7a8b88a3b4dd642cf692890fed2db570412a6c691d6a4c967036510c931345",
       "mode": 420
     },
     {
@@ -215,7 +233,7 @@
     {
       "path": "home/.agents/skills/fly/references/postgres.md",
       "kind": "file",
-      "sha256": "72d6063e33529bfc6c1f4a9ebe92a4f9a65b6e24218acd493435d0802021cab5",
+      "sha256": "b4f1afb7928c32b76b8f1deea0c7b28360be448aa66c72e82414cf198125a736",
       "mode": 420
     },
     {
@@ -245,13 +263,13 @@
     {
       "path": "home/.agents/skills/fly/references/sprites-cli.md",
       "kind": "file",
-      "sha256": "183c3c736e4c6cc012fc51f83000d857d3a835a0af4e7b966496a5461d3157ab",
+      "sha256": "e0c6a9560541971fbffb50ce72997a76b8edbd07c528ed51f122d98f7052e537",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/fly/references/sprites.md",
       "kind": "file",
-      "sha256": "6544f57c63d3ae7c5bd9efc9691d5c20958268279b42f9aa7735a09fa433b9df",
+      "sha256": "b4e15a9a0044557b0d0573e6f77902a518d12534d38f73dda13e32509eadad16",
       "mode": 420
     },
     {
@@ -263,7 +281,7 @@
     {
       "path": "home/.agents/skills/fly/references/tools.md",
       "kind": "file",
-      "sha256": "53f9ead69cb783f5f931672f2c47582ca3043671191182b4dc389eaa96686b47",
+      "sha256": "e55cea0d2adddd723067b59eb68cefcb1c33029e80f9e171097acb7b48b8539a",
       "mode": 420
     },
     {
@@ -635,43 +653,61 @@
     {
       "path": "home/.agents/skills/security-audit/AI-AND-LLM.md",
       "kind": "file",
-      "sha256": "7335a95c43554eadefcf03ece639291bb0e038c398a179299e3887ffe06bd2ef",
+      "sha256": "0e70f2a50c43e995def852bec686f101104599644d8f9930743eecebfed31545",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/ATTACK-CLASSES.md",
       "kind": "file",
-      "sha256": "3ee4f00c6e8c9dcf6dd02dd5ac2a4ceb322e2085f3e9fbe79cf0c6330bc7ef83",
+      "sha256": "b0f5c101d3ed4e62809c4f83d6621b2bb484dcc83e308587ccc894b60b445e2e",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/CLIENT-SIDE.md",
       "kind": "file",
-      "sha256": "613f6b98f86083e045525c5b60154ffdab122bac35f1e05eb17488e6e453370c",
+      "sha256": "7b53a42545a59b3a956a1d62ea93d511e7a893a8545d91343208710203a9325a",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
       "kind": "file",
-      "sha256": "3c80f3088be22345e07b057c056d6ed99fe2b0304f794398964f7ccd5a496ca3",
+      "sha256": "31a451fda67223aa246357dfa9d956095e9d996e0533cad33332a3db213ec4cb",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
       "kind": "file",
-      "sha256": "307dcb3e24d292715c4a041190e7bb135646a37eb6187619ae01d000a634a4ad",
+      "sha256": "b738277d8e6916ef29f01fec895639c8e77e3357c2d03d4a739c30bba20fe3cc",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/DELEGATION.md",
+      "kind": "file",
+      "sha256": "b2cbd1149a3ac6390f97fdd7846aa866d64ce2b4b5a5a40a2ce08bd43c0d384c",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
       "kind": "file",
-      "sha256": "58eae8ee0ca6a46611c501ec5a3ab47fdff88dd7db0d8d74789bbf8bb19d8cb2",
+      "sha256": "2b2c2e34d4030b8029878c09745a204ced38f25dbc38037626ec5fad77d5fcc8",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/DIFF-REVIEW.md",
+      "kind": "file",
+      "sha256": "72111ee3209136701da3af574419f1fbec03dcbc2bdfee6a306744b86cd5d00a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/FRAMEWORK-DEFAULTS.md",
+      "kind": "file",
+      "sha256": "f06078c701b67ac345e48033e026fa3b1d25ad4e5b42f4b706a5b54dac1bc667",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/HUNTING.md",
       "kind": "file",
-      "sha256": "71c121decea1322c47c718f6e110f1a892980bb4266bd7ac55ef043a213ade09",
+      "sha256": "bdb224331a0a28e5679b1b6f7452e86cb6858a5b66b6125dd4a03e95b2a5097d",
       "mode": 420
     },
     {
@@ -683,49 +719,253 @@
     {
       "path": "home/.agents/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
       "kind": "file",
-      "sha256": "7c8b0dccfb35315cca2455509674d49632b2fe37e1f3aac16c1a496a7e9924a7",
+      "sha256": "152ebc802fb7b8cf907a924e57e9d4eca71523a1c9ae920fab51137113e6f2a1",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/ORG-CONTEXT-TEMPLATE.md",
+      "kind": "file",
+      "sha256": "009d2887fa2289d36cfeb5890f24cba8361f70e92aebb185b462cae09418504e",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
       "kind": "file",
-      "sha256": "8b73816fa5b3697c9c40977f0c836b40f01d6e81929ff2720fe83ce089e9a619",
+      "sha256": "58473f98f70b6de1ae09d4b5f720bccd4ee96b5a0ffe795818d90cf335cdb961",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/RECONNAISSANCE.md",
       "kind": "file",
-      "sha256": "02ca887aca84de8ae137f1891bd2f0a54f28d3fa6da92a27f54734382b3381a2",
+      "sha256": "4ce32a57c992780aad9d31485e20566949b97921a7da64e7d35a55de18a74a12",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
       "kind": "file",
-      "sha256": "4326fab5c92a0b4c420a70196254040105cd794026562130b59bf1a6db3e4baa",
+      "sha256": "70eecfd82e8226d63405c6e69bff9aaba2b37069761caf0b9d94027858c89095",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/SKILL.md",
       "kind": "file",
-      "sha256": "5e3e96a1e438d8f35fef0a1e38f02d4f00e2bdf910401b7dfe00e6779c6dac85",
+      "sha256": "aaa50f472a339eb6ee810d9f7e6fb695f93c0c33bb426b816e2de62dc1445165",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
       "kind": "file",
-      "sha256": "f372e919940e335468ba1ae09f99026c3986a345f7fe26f8068f132e199f52a5",
+      "sha256": "81a9548ba685b0393ecb3aadfb9a50160c6e17ed39eefb1098d252f42a99d0a7",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/THREAT-MODEL.md",
+      "kind": "file",
+      "sha256": "a917b91fbc19a1e9cbdf2594fe26bb5c2bfda55e6240963880bbea1ed8a59ed0",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/UNIT-REVIEW.md",
+      "kind": "file",
+      "sha256": "8d898b0a97ceb4f7ba19acd86ff47ce3184c42dfe7736f4c51e29915ff991fa8",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/VALIDATION-AND-REPORTING.md",
       "kind": "file",
-      "sha256": "b892470cb89bb31f33403e050d4bdfbe2cdaef940ade1496fa65e32b2e129449",
+      "sha256": "5908818a9f7d4cf7519860a23fce6f0cc66712f98fd531ae8322e30bf38fcc07",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
       "kind": "file",
-      "sha256": "4f3066dffa23c5635859187be9b96c32f2aff29a688186b91ff0c63e47d62b5c",
+      "sha256": "59d6af76ff6055f8cd25f915f6cf8058a9b31aa2c6d3c4d5402188dac0e2345a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/advise.cjs",
+      "kind": "file",
+      "sha256": "b4f5dc2c42fd1cd06f7e1c9a57f9bf21d5aef1c0929761101ff45822e7a60b7f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/advise.test.cjs",
+      "kind": "file",
+      "sha256": "bab99c624b9aca4f46e28eee42b036acbbf4a53ede38dfc0f4b236e3da47c527",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/attack-classes.cjs",
+      "kind": "file",
+      "sha256": "554f5222b43f1bbb61dea86839977980f07cf08408cd8963eab6d80b7c9e311a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/attack-classes.test.cjs",
+      "kind": "file",
+      "sha256": "f8eeebf21bc7876593c0e6dfdca09114832c22144914ac8c601223f80eb29358",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/delegate/omp-audit-reader.md",
+      "kind": "file",
+      "sha256": "9da7ba8b5df559508aac5af578a0a1055ea424f0c67e2f2026ab9417d3e9d117",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/delegate/omp-source.py",
+      "kind": "file",
+      "sha256": "22d28a8cda08923a4abdeffaa9508079a053159913c6ed02c446ceb82f5804e3",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/delegate/omp-source.test.py",
+      "kind": "file",
+      "sha256": "2554142cb5697d4d49949ffa16b27009de8872aac04c7b1583d2a2ee7c6a5085",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/delegate/run-agents.cjs",
+      "kind": "file",
+      "sha256": "19ba4757ea22a7c2ec505e7f028da8bd7be28dd27db1fd26e78f771a5744d890",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/delegate/run-agents.test.cjs",
+      "kind": "file",
+      "sha256": "3bb7a73af5bd669e620edde7ba4883eccf6c8fbfb9db8222d868f07a5f0bf758",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/deps/parsers.cjs",
+      "kind": "file",
+      "sha256": "b714c5e48254a6db8e82f7a0f41362c479eb7b80510b30e2da5c4d608a4ec983",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/deps/scan-deps.cjs",
+      "kind": "file",
+      "sha256": "ac466089d711252b5786076a1e667d0b754948e63bffcb0f35074a8638c2be35",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/deps/scan-deps.test.cjs",
+      "kind": "file",
+      "sha256": "5037e9d4d429d4ae3a851cc8cef505123292a038ab0cb5bd6035a72416ae1442",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/build-packet.cjs",
+      "kind": "file",
+      "sha256": "9745989e535194a0bfcd0c3d4d92db37d46b92f29bfa12384f1337b2d7f1f1d6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/build-packet.test.cjs",
+      "kind": "file",
+      "sha256": "eae65f01f05e510e9d31f4179d70a525c9acbb69b72ed2615719f6f63e5fef4b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/examples/github-actions.yml",
+      "kind": "file",
+      "sha256": "d9a769f553e7bbb269ba45df34e69ca77710849ed2c5de799b7d8c9b8363037d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/examples/gitlab-ci.yml",
+      "kind": "file",
+      "sha256": "f0233d5b5ba6cf7dc43a7d03097345fd718b3d1cd6a7da479af3d438a553b2ba",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/gate.cjs",
+      "kind": "file",
+      "sha256": "6ca9707fcf5697306c42d745af07df9b4d3622ca35e177119624b6b414251283",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/gate.test.cjs",
+      "kind": "file",
+      "sha256": "e42a26d6569845777868d1112fd43f363c4f38ed4c3ba041b38327e6809590aa",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/host-contract.test.cjs",
+      "kind": "file",
+      "sha256": "73e2ff8801d022d23040b9401d43443b4d1ceb7caf7d92d27ab3f3288c7bb224",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/instructions.host.md",
+      "kind": "file",
+      "sha256": "78533ee9927fd2c8322f8cd4e9f68100e976d7c58184ba2116eac0a51f13a46e",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/instructions.md",
+      "kind": "file",
+      "sha256": "8d9ead7b0f567ab43fe884403373b25ef6bbc102e21fc8598b6106a853c0ee5e",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/review-schema.json",
+      "kind": "file",
+      "sha256": "b150090710035ffd5783b436ef6b8555bc06fa1e5563e9be1cfccdb7298b6975",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/diff-review/verify.md",
+      "kind": "file",
+      "sha256": "b58c748055c701ef046e7be920f2ca615d66b2e001c8a9e4b33f11d03ad809b9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/examples/sparse-checkout/README.md",
+      "kind": "file",
+      "sha256": "b01c151ba8c7e0efaaaaa35dfe1c2eb7be40a5d1d24143f3cd023970b1532912",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/examples/sparse-checkout/coverage-ledger.json",
+      "kind": "file",
+      "sha256": "a21baea9d93b69f5b67cdd5c02d98a632aea9fcdbecfdaeb8d1b7c0f35e7c049",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/examples/sparse-checkout/create-fixture.sh",
+      "kind": "file",
+      "sha256": "09b1940463bfff8d3e95ab47ea7ae085cac571dcb465756f7cea2e4f738aa219",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/framework-defaults.cjs",
+      "kind": "file",
+      "sha256": "ddcf71422005095c78761b6c0cecf99d1817856775db467760d79d4189de35af",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/framework-defaults.test.cjs",
+      "kind": "file",
+      "sha256": "b95cb48edd7b1be3a070ee40bd38b057ac69aed3337aafe45fedb9ac5a0b2b6d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/org-context.cjs",
+      "kind": "file",
+      "sha256": "f5d7e9a6d574ab8cfa25c38dbbfbb514f5b0fde1175842644e361e12b6f23e90",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/org-context.test.cjs",
+      "kind": "file",
+      "sha256": "25bf6ad93944c573a2482d28896d36ddb79686eae26e90280a8dce2a10a99f58",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/prompt-parts.md",
+      "kind": "file",
+      "sha256": "662ef53ca93fc540c87404a5cb7b622529195cd58a25dc58141e43de7c83a8b8",
       "mode": 420
     },
     {
@@ -735,27 +975,195 @@
       "mode": 420
     },
     {
+      "path": "home/.agents/skills/security-audit/safe-git.cjs",
+      "kind": "file",
+      "sha256": "4ce6fc80548450a47278d2d2b10ac796894830566e29754fee2a50b4b06e6953",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/safe-git.test.cjs",
+      "kind": "file",
+      "sha256": "2d0b5cefbbe5ada4ece79de21ef0e884de7af81f0a7d3744d3c8128412ccc997",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/safe-open.cjs",
+      "kind": "file",
+      "sha256": "96b5efcd4e8335f9662a086b494c895f21dcc00b2570e79042abae7fdb4e57f7",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/safe-open.test.cjs",
+      "kind": "file",
+      "sha256": "2ee8ae62452fd3fbf7bf4df45b41f89878eea20fa4d2ff80c8f6c37f6d6f5187",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/scan-deps-zip.test.cjs",
+      "kind": "file",
+      "sha256": "5a6a44048372de84365e79b4468a463c213c0136702f9e5ab6ca4448f8b7774d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/target-files.cjs",
+      "kind": "file",
+      "sha256": "0dc8f4b12379546389524e9404b201d0426fe44ed6e85dca563b84885af323f3",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/target-files.test.cjs",
+      "kind": "file",
+      "sha256": "6ad5c01920fe5b6c666709f1b5b510e446e07f0710af0949f3707cbbd023a8a9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/candidate-rules.md",
+      "kind": "file",
+      "sha256": "581ee6fe6c12d8a638ae218b290f97b7cab6a46b47c0b868d2cc6b1ea12f816e",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/chain.md",
+      "kind": "file",
+      "sha256": "56775dda67a513bc6d609f108d3f0ef1201f57c7a4b62274b0af1f6777c5c574",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/cross-unit.cjs",
+      "kind": "file",
+      "sha256": "bab206e5b11cb99f5f6cb69d14182be0101a61a2593369bb74bff6c1c0630302",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/cross-unit.md",
+      "kind": "file",
+      "sha256": "baf941b9f079a79408f2320e8487969c27011d41f152df987475e31200625e5f",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/cross-unit.test.cjs",
+      "kind": "file",
+      "sha256": "36900ee872948403ef6e114eb551b2408a79f80d263637a331860a948bc96ee0",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/dep-parser.md",
+      "kind": "file",
+      "sha256": "0fe70bb461fb95ec2f34f13e625db4085d6b4af153d4d93fc649dd0f0fd41c02",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/entry-group.md",
+      "kind": "file",
+      "sha256": "0041401522764a93c19f369cea00540829df946fec38a50f21263b22c26e9c83",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/entry-inventory.md",
+      "kind": "file",
+      "sha256": "3701c74d9263304e0497e51ca14bd534adc0fd26b8cbfce419f509fc57759ce9",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/examples/github-actions.yml",
+      "kind": "file",
+      "sha256": "ed284d0b5799194ff2fa9e022d64b1231b84454226852e11f16b63c4a1015f64",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/examples/gitlab-ci.yml",
+      "kind": "file",
+      "sha256": "e2e865a9c5ac4199b0d1d6ce35c77b3f0ceb92c94c85185e771b5644d00897ab",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/final-report.cjs",
+      "kind": "file",
+      "sha256": "edcd87e44d6fd3509b64083e37789233f1279596586b58436906ddc8aedb2eb5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/final-report.test.cjs",
+      "kind": "file",
+      "sha256": "09576a95e7daae16d39045db2d6491db74529bd121a50931689bfbd4b01fccd6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/instructions.md",
+      "kind": "file",
+      "sha256": "394f9c4828d6c7f1b074663b58ec6bb1c9d05df274c9efa5f78dc116aaadfa7c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/lifecycle-flow.md",
+      "kind": "file",
+      "sha256": "44303b65acc666fe09d0a1eb3259dd38f068e869646177041c5a4bd166b3947a",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/lifecycle-inventory.md",
+      "kind": "file",
+      "sha256": "7e5297a99f96313dd31e1cb47d3b5b31ae48ed69ca0a1d893bdc18ba8cff4183",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/merge-units.cjs",
+      "kind": "file",
+      "sha256": "89c7427e581bea1172b0d2cbe3d5c50145c3880457b7ff40c08405d40feda3be",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/merge-units.test.cjs",
+      "kind": "file",
+      "sha256": "942c66500fc09216d55e5f0f702a193e06a096a16d0cb4637e772cd3e12c4d86",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/plan-units.cjs",
+      "kind": "file",
+      "sha256": "0d9a123bd663868516a1fff27f804f16b4e1fc670592c58097c9641f647781dc",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/plan-units.test.cjs",
+      "kind": "file",
+      "sha256": "db6625492168b52b8ee7aef93643101a805ab893853034d656b93612f83eaafb",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/variant.md",
+      "kind": "file",
+      "sha256": "4810f5d45e6168dc23dea54c41e3c9ce8b5acd3ca1d7f87d3fac233a0e0a73b6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/security-audit/unit-review/verify.md",
+      "kind": "file",
+      "sha256": "fb91b12e88b35866f1b6d55fb25f3c30a2e178f1599d2187776515798d5f1897",
+      "mode": 420
+    },
+    {
       "path": "home/.agents/skills/security-audit/validate-coverage-ledger.cjs",
       "kind": "file",
-      "sha256": "2eb280bd2e33c002916f86db9b29f9edfedb6454e5db973c766290465b868ac8",
+      "sha256": "3e7a1e27eb92dd3ae8dda796f4959e4ed907dff6ed403def7a364d972bfb8bb5",
       "mode": 493
     },
     {
       "path": "home/.agents/skills/security-audit/validate-coverage-ledger.test.cjs",
       "kind": "file",
-      "sha256": "cfb9df26b03469a4279a70e7664a2a5434dd6f8c2c204e91f9b0aeb9dd71e648",
+      "sha256": "d2aa108318fbdd5aac9cc836451f0a771b4c6771a14c2f365edb192dba4115a5",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/security-audit/validate-findings.cjs",
       "kind": "file",
-      "sha256": "e85f232e36bfac0f866f244da50376692d6b45c690beadcb00608b0e6c8b5283",
+      "sha256": "f66b37915410d2aa5c6106a87ef68ab7acd2dbf1177b4bd29abb10cb22eb4acf",
       "mode": 493
     },
     {
       "path": "home/.agents/skills/security-audit/validate-findings.test.cjs",
       "kind": "file",
-      "sha256": "b92001117a92c4161d43777a0ba2fa182a8a4d97f2304cc8c0cee5331497b73b",
+      "sha256": "61767b469ccf8cd6933d0a791f49a33d86ba079b17dce99df1355c4507a6aaac",
       "mode": 420
     },
     {
@@ -875,7 +1283,7 @@
     {
       "path": "home/.agents/skills/use-railway/SKILL.md",
       "kind": "file",
-      "sha256": "de7f6dc86d247a148fe2aa71a363867ca1bde458b071189573d750589c00f079",
+      "sha256": "6cf54a844a50db4c21a09596567612fc7da7cd411993159b04b14cb3db1fa0a5",
       "mode": 420
     },
     {
@@ -941,19 +1349,25 @@
     {
       "path": "home/.agents/skills/use-railway/references/iac.md",
       "kind": "file",
-      "sha256": "78a2603d31e6bf6b9ad0fe077c3e17eb68c942f167f79f80f68cf15fe8a96a27",
+      "sha256": "ed9de70ec7965dc153247b4c035d2ff022ee25bdfbdaba6026620a0b825f4f76",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/use-railway/references/operate.md",
       "kind": "file",
-      "sha256": "ce9c4b7a7c80be19ff8e8bfd3c7a84e60a44e2070325deebc4771f352a3041c6",
+      "sha256": "5cebc7de43ad8453126e9b7828d18573818bca85f92fe7e3fc699c8bf40889ef",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/references/railql.md",
+      "kind": "file",
+      "sha256": "34a30af76490c57a3309a5e2f65d744618ae91af2381f434cf1651e3b614febf",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/use-railway/references/request.md",
       "kind": "file",
-      "sha256": "4fb17ecbf4f6353091af26f234efe86644b5e52660818ac50284649fadecc120",
+      "sha256": "5a56406282d7a8b3c675dcb04efbbfc91f3ca04d263b00527fdbdfbded31e20e",
       "mode": 420
     },
     {
@@ -971,7 +1385,7 @@
     {
       "path": "home/.agents/skills/use-railway/references/tracing.md",
       "kind": "file",
-      "sha256": "4e401da1d11bd616ceb84ac4f4b9606711177e9a25a68875530049310c29196b",
+      "sha256": "b2eb807b9ad1077186e827495e0bb2851e2004e13ae28edd95db20219c725963",
       "mode": 420
     },
     {
@@ -1025,7 +1439,13 @@
     {
       "path": "home/.agents/skills/use-railway/scripts/railway-api.sh",
       "kind": "file",
-      "sha256": "45e9f397ed733f6f3a0e55476d0824eff86b30371be2699c55ffbefb3b28b9b0",
+      "sha256": "f49bba6d31e29012ffb3b6f2c5949a9e6ff05de8eeeef9d53f12d15dd44eada6",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/use-railway/scripts/railway-api.test.sh",
+      "kind": "file",
+      "sha256": "0177e7c372ef774b203a1a3f2f159d664230c67a9210ffdcc76736c0d1c1b97e",
       "mode": 420
     },
     {
@@ -1035,21 +1455,9 @@
       "mode": 420
     },
     {
-      "path": "home/.agents/skills/visual-pr/references/describe_pr_final_answer.md",
-      "kind": "file",
-      "sha256": "dfc26d73c816e77010c87218ac0f03b41038938bc889ada5c90dc95e414c9d39",
-      "mode": 420
-    },
-    {
       "path": "home/.agents/skills/visual-pr/references/pr_description_template.md",
       "kind": "file",
       "sha256": "babc4067949d63618b0e9216158a70d124374d71d80163dce4fa99efa9bd96d3",
-      "mode": 420
-    },
-    {
-      "path": "home/.agents/skills/visual-pr/references/show-me.md",
-      "kind": "file",
-      "sha256": "968f25af5bce778c06826f5bc4540631c3eab3e067be0fe48b48552cc1664a1f",
       "mode": 420
     },
     {
@@ -1097,13 +1505,13 @@
     {
       "path": "home/.agents/skills/workers-best-practices/SKILL.md",
       "kind": "file",
-      "sha256": "c5a01f86bb11b8f5f48cedcdf78f592f4cd593a43c4a68c4b297ec86f57ebc1b",
+      "sha256": "9d536f865544f4bb91e5f98efdffe9f66318d40e50876fd65076ba157fca6557",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/workers-best-practices/references/configuration.md",
       "kind": "file",
-      "sha256": "cdb5c9cd5168231373523332c0e7a5cf8811dc244c48298823e3ccc5eb7157c1",
+      "sha256": "d6153120cb3b5301652ca3dcafe5f729be1723a7d8b099c866e66be314c78de0",
       "mode": 420
     },
     {
@@ -1115,13 +1523,25 @@
     {
       "path": "home/.agents/skills/workers-best-practices/references/runtime-patterns.md",
       "kind": "file",
-      "sha256": "704ce8d4ff62c7655eb1d15f804ad566ed2012d11c2086e0d94bd3addb4d2c07",
+      "sha256": "455e270a6a2cb6aaf8db7c7690e6963688ea73602993edd9eb97293de0e36c14",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/workers-best-practices/references/skill-feedback.md",
+      "kind": "file",
+      "sha256": "7bc7ac3c0ba025e3d89d4672c734d5359f748cdfc70628028e27e626422a0655",
       "mode": 420
     },
     {
       "path": "home/.agents/skills/wrangler/SKILL.md",
       "kind": "file",
-      "sha256": "7884f560509c08ac29ee0d3cfe1b5259855fd6790acf0c5292f4d1c54db7c191",
+      "sha256": "b9640d33242a454ea1bdf007175e49e5419c6ba16f6b998e6ca0995d2bef5b7b",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/wrangler/references/skill-feedback.md",
+      "kind": "file",
+      "sha256": "f24d02c8beebbc7484c7c9d42e957e7b58c92bcf80798e8b86111b850913a57a",
       "mode": 420
     },
     {
@@ -1179,30 +1599,6 @@
       "mode": 420
     },
     {
-      "path": "home/.claude/CLAUDE.md",
-      "kind": "file",
-      "sha256": "808ccd0afc0d387230bcaabd54388eab2ba755dcaabb641abb096aa385075c89",
-      "mode": 420
-    },
-    {
-      "path": "home/.claude/settings.json",
-      "kind": "file",
-      "sha256": "e912371d49c4a3dd746cdb6b26ee0a1aa1e33f529c26fff3e028d8c04c438c32",
-      "mode": 420
-    },
-    {
-      "path": "home/.claude/themes/kanagawa-dragon.json",
-      "kind": "file",
-      "sha256": "9372b7697511afbf16353a278050b3ba76f97ac7d9052b440e5018040802192a",
-      "mode": 420
-    },
-    {
-      "path": "home/.claude/themes/rose-pine-dawn.json",
-      "kind": "file",
-      "sha256": "a8090fec61620d8a8024d1307ab82e7ce576a4b84d660944e37eff42d0047493",
-      "mode": 420
-    },
-    {
       "path": "home/.config/Typora/themes/kanagawa-dragon.css",
       "kind": "symlink",
       "target": "../../themes/kanagawa-dragon/typora.css"
@@ -1216,6 +1612,12 @@
       "path": "home/.config/arch-update/trusted.json",
       "kind": "file",
       "sha256": "f975c598eafcb624ae37be1d48c07b1f0f0351227ad29187a636cd8bfc28d445",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/autostart/hex.desktop",
+      "kind": "file",
+      "sha256": "524a9bae2b2fa1e1a31baf1bb437098dade62925756b8540eb0dcdce6f0cb321",
       "mode": 420
     },
     {
@@ -1368,7 +1770,7 @@
     {
       "path": "home/.config/hypr/bindings.lua",
       "kind": "file",
-      "sha256": "c9737ee404942a0e92c8db261992b0054c0d2dbc91e10dabb52027ba0e1c2b3b",
+      "sha256": "0f158ff1f31b432247fe5a8203177758069338a943cfde1f66e4a5ce7bf9d76d",
       "mode": 420
     },
     {
@@ -1534,6 +1936,12 @@
       "mode": 420
     },
     {
+      "path": "home/.config/kelou/quotes.txt",
+      "kind": "file",
+      "sha256": "00064637de983403c8bf47e450df5cdcf886670e2c613fdea005aaaffc9d106a",
+      "mode": 420
+    },
+    {
       "path": "home/.config/kwalletrc",
       "kind": "file",
       "sha256": "55c4a1666af9a05a57dbe7bf55c7aaa0009a3e40cc97c30741710e6f792b39c4",
@@ -1554,7 +1962,7 @@
     {
       "path": "home/.config/mimeapps.list",
       "kind": "file",
-      "sha256": "dba297f3b00f821973100a055602b8db800b6b6acf7e2e3d7d22433ba68a246d",
+      "sha256": "b72594a92eaec455e6955c229e8b65cab090eb000c4ef381c42e07d107219514",
       "mode": 420
     },
     {
@@ -1572,7 +1980,7 @@
     {
       "path": "home/.config/mise/config.toml",
       "kind": "file",
-      "sha256": "7a66fc9d304303fb395f4673baa3543fada345e557cb9616e8fc90cfdfdb9a8a",
+      "sha256": "224eac33df8ed8776c4de2e74dc307105fcb4d5980b6228a74fbdc5ebdfd0eb1",
       "mode": 420
     },
     {
@@ -1614,7 +2022,7 @@
     {
       "path": "home/.config/nvim/lazy-lock.json",
       "kind": "file",
-      "sha256": "5948c1d20644c3435adaf00c586e2c7375abe725c1f753d957a9e63acd6570ea",
+      "sha256": "37e7379712ace3b0df50696fcf9f5b6ba1859dc787f3eca3658b2c90ab840099",
       "mode": 420
     },
     {
@@ -1666,6 +2074,12 @@
       "mode": 420
     },
     {
+      "path": "home/.config/nvim/lua/config/update_parsers.lua",
+      "kind": "file",
+      "sha256": "efac80ce6b2bfa327dc84e9c2b9c3508a303928995be863a9019810e63125fdf",
+      "mode": 420
+    },
+    {
       "path": "home/.config/nvim/lua/plugins/all-themes.lua",
       "kind": "file",
       "sha256": "1f4d26912fb9385fee492c92243671fb79421811d11ab0e9d9a587a975c6d259",
@@ -1704,7 +2118,7 @@
     {
       "path": "home/.config/nvim/lua/plugins/language-servers.lua",
       "kind": "file",
-      "sha256": "d1b05c5f8df9aa397c1e43e721c389ee91aff0e02ee390c523f5df12f0e956aa",
+      "sha256": "c6f24af036b74bd3d0bf09f1584156a919d1d8b8ca0c644a01fa9a04b9bd4027",
       "mode": 420
     },
     {
@@ -1764,13 +2178,13 @@
     {
       "path": "home/.config/opencode/instructions/orchestrator.md",
       "kind": "file",
-      "sha256": "9aef02753813ee310a2f546dee478c9a4efbfc5369b7ff70aba4950e1c9b2b8e",
+      "sha256": "f46efecbd1d63bed6e59cc946fae6b5cd3243381d4484521aeca870557d8d2e1",
       "mode": 420
     },
     {
       "path": "home/.config/opencode/opencode.json",
       "kind": "file",
-      "sha256": "7fad8c70d6c83e2b60ea540d988d26eab6248104a55fb05c38479bd3a7b7647e",
+      "sha256": "17b7448dd56ac7ce89150575bbc501521eebab525e6b4601e19ceb7f9a69657e",
       "mode": 420
     },
     {
@@ -1813,6 +2227,12 @@
       "path": "home/.config/systemd/user/dunst.service",
       "kind": "symlink",
       "target": "/dev/null"
+    },
+    {
+      "path": "home/.config/systemd/user/hex.service",
+      "kind": "file",
+      "sha256": "b3b488b8729e6964809e4c5a0927faec0f42ed7a1e58122c9288749900920284",
+      "mode": 420
     },
     {
       "path": "home/.config/systemd/user/home-backup.service",
@@ -2008,13 +2428,13 @@
     {
       "path": "home/.config/vesktop/settings/settings.json",
       "kind": "file",
-      "sha256": "0c617a15068eb00b59c51cda9eaec27cd26f67ecd6a2d02f297fc6dce0147d2d",
+      "sha256": "9d34bb09ba54eee9218f745e1d4a28b32ba9c66400b3e865e8026802b34dbf38",
       "mode": 384
     },
     {
       "path": "home/.config/vesktop/settings.json",
       "kind": "file",
-      "sha256": "0cbfcfb8b6e47ab3c5fc58debbb1c39f685a002854a24fb0a28b235bcdaf35ce",
+      "sha256": "f2fd30bc299b452231823b870b8a2c45fe7692c53d92fce1c9a8c9cbe5d7c1cf",
       "mode": 420
     },
     {
@@ -2137,12 +2557,6 @@
       "mode": 420
     },
     {
-      "path": "home/.gemini/config/skills.json",
-      "kind": "file",
-      "sha256": "2c6c1f788fc79e736621750950986d6c45ec3b5d7273772efcaa8f5889e9467d",
-      "mode": 420
-    },
-    {
       "path": "home/.local/bin/air",
       "kind": "file",
       "sha256": "b9d0a7013c803f0536dcfe09d172a3e276b602f4f895e67fb5ecdb8860ce8ca8",
@@ -2167,12 +2581,6 @@
       "mode": 493
     },
     {
-      "path": "home/.local/bin/claude-skills-sync",
-      "kind": "file",
-      "sha256": "7392f2ff7e25dc3a2aa42ac7ec64f8fb51d6d99afd92bad36b3a6e3f2810c10c",
-      "mode": 493
-    },
-    {
       "path": "home/.local/bin/cloudflare",
       "kind": "file",
       "sha256": "51147f93db89ec1f143043fa0768013cd139c7a615e2dce8aa46493e14ccf4cf",
@@ -2194,6 +2602,12 @@
       "path": "home/.local/bin/grpcurl",
       "kind": "file",
       "sha256": "827bc712bbb639c789d28303381cc3f5de4b9e385c997532966f7ba27e58ea2c",
+      "mode": 493
+    },
+    {
+      "path": "home/.local/bin/helium-guard",
+      "kind": "file",
+      "sha256": "830c3918096e4f72d38282b97c05cfcc7ee021b93d17868b98bb0194bb48b2b9",
       "mode": 493
     },
     {
@@ -2253,7 +2667,7 @@
     {
       "path": "home/.local/bin/theme",
       "kind": "file",
-      "sha256": "138d18eb3c19ec18ea3a0cbbe5c1e0c60d6c9ddb6b234521399187dacf23efd6",
+      "sha256": "ca2aff3e3d07f15dece1f5e8b9cd5ea76407e114d684d78ad3cf21f30d0c1165",
       "mode": 493
     },
     {
@@ -2268,6 +2682,12 @@
       "mode": 493
     },
     {
+      "path": "home/.local/share/applications/helium.desktop",
+      "kind": "file",
+      "sha256": "1f023c5e2caaaeb5532c5c45a0f7296005e5645a37cdff233c9f6e5b0e56f24b",
+      "mode": 420
+    },
+    {
       "path": "home/.local/share/helium-fonts/apply.sh",
       "kind": "file",
       "sha256": "eb0366f3943aecf20350dec6ce3ef0c2146ea5196681a46d0495f78250cb9ee6",
@@ -2280,15 +2700,27 @@
       "mode": 384
     },
     {
+      "path": "home/.t3/userdata/client-settings.json",
+      "kind": "file",
+      "sha256": "257189b7e0f393c95cd0854cfd4521ad8d768b0006fd8b0b33c09057753d790d",
+      "mode": 420
+    },
+    {
+      "path": "home/.t3/userdata/keybindings.json",
+      "kind": "file",
+      "sha256": "ad567ec493feb30b4d487f55c9228ad207a33fabef8351d1fa183773219db8cd",
+      "mode": 420
+    },
+    {
       "path": "home/.t3/userdata/settings.json",
       "kind": "file",
-      "sha256": "05e57d6e1ed3823b2d46d9bb1f80b28a353b6787a41bb495d4c2603145c859b8",
+      "sha256": "eaaa1ecdbd7143792236446298a9a71e66583a636fdd3d7ac9675f8d4e872a98",
       "mode": 420
     },
     {
       "path": "home/.t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json",
       "kind": "file",
-      "sha256": "410cdd5a5c7c1db2f15da10621bd770c2f648383ebca785131325f2d46847719",
+      "sha256": "e1e8422a58bdd73b75d99742945943dc96ecb410054de33c4e807e183a007c78",
       "mode": 420
     },
     {
@@ -2340,9 +2772,15 @@
       "mode": 420
     },
     {
+      "path": "settings/cli-tools.json",
+      "kind": "file",
+      "sha256": "076b6e5709dfcfedac01cfd4659fa94f9c958da99cf3bc48e542976c2f9a271e",
+      "mode": 420
+    },
+    {
       "path": "settings/components.json",
       "kind": "file",
-      "sha256": "c0f42df87d63df8c753c62150a8cb88681c66a772931d1a46bf97006cc3af132",
+      "sha256": "8f9a9dead0cd749000341a09b5048ae92304bcac21ad935f7a14c0152950a609",
       "mode": 420
     },
     {
@@ -2358,15 +2796,9 @@
       "mode": 420
     },
     {
-      "path": "settings/t3-fonts.json",
-      "kind": "file",
-      "sha256": "cfa422ed92980f0d6a86a7aba3ed63aab80cc482d71d4410015f02ba14f9a2ef",
-      "mode": 420
-    },
-    {
       "path": "packages/agents.arch.txt",
       "kind": "file",
-      "sha256": "d16e20489d6bc9ae089a458de0082e3c589832946712d6e82fa3edb6b0af6dcb",
+      "sha256": "1c6dfa944c7ce60bda7945897f4f16f4b56638a4cb2fa045b86ddede8066ac50",
       "mode": 420
     },
     {
@@ -2388,9 +2820,15 @@
       "mode": 420
     },
     {
+      "path": "packages/databases.arch.txt",
+      "kind": "file",
+      "sha256": "7df95f0ab2b5a5e35b0a5b41b502e9a5b238772d27eb17fdfcb3c69035ed2fb2",
+      "mode": 420
+    },
+    {
       "path": "packages/desktop.arch.txt",
       "kind": "file",
-      "sha256": "856771079bf6dd3ba263cde9a3e783afebe69409dd4997ae9bb46371d4e60d04",
+      "sha256": "7deda926ca3f5fef135d7f0a2053883a96fb5aab7a08ebb6eab7e3606dc38355",
       "mode": 420
     },
     {
@@ -2412,9 +2850,39 @@
       "mode": 420
     },
     {
+      "path": "packages/docker.arch.txt",
+      "kind": "file",
+      "sha256": "cdc9c91d9afdb3a25f281299e50d7fb1456820f5cee294569135487c358ff57d",
+      "mode": 420
+    },
+    {
+      "path": "packages/extras.arch.txt",
+      "kind": "file",
+      "sha256": "7f5cca514392742b15d916dd862598fe4731ceeae6280c51ae8cfbfc6d059a71",
+      "mode": 420
+    },
+    {
+      "path": "packages/gaming.arch.txt",
+      "kind": "file",
+      "sha256": "e00d3cfa61c4c97a355dde29be9df497ab2df73938133ab54a42cffa28b8c646",
+      "mode": 420
+    },
+    {
       "path": "packages/git.arch.txt",
       "kind": "file",
       "sha256": "a9926caa67467b20531e0e5dee8b5b4a49bc5bc65389ed96d272a97385d0a617",
+      "mode": 420
+    },
+    {
+      "path": "packages/japanese.arch.txt",
+      "kind": "file",
+      "sha256": "e18dbae3af40d2097842a8ccc8223e3f1c846ee5da23ce5fbe1737e3d5ac9634",
+      "mode": 420
+    },
+    {
+      "path": "packages/monitoring.arch.txt",
+      "kind": "file",
+      "sha256": "ae13213230d54e4ee4fc6c6f6bc9fdf409cc67851e7b481fe618ad47afcc15bf",
       "mode": 420
     },
     {
@@ -2436,6 +2904,12 @@
       "mode": 420
     },
     {
+      "path": "packages/snapshots.arch.txt",
+      "kind": "file",
+      "sha256": "e00e8442b5d851b795c4afb2c3d21261b424a1c6d7ec3a3e18f0471068d1d317",
+      "mode": 420
+    },
+    {
       "path": "packages/sql.arch.txt",
       "kind": "file",
       "sha256": "6b14a589d03c3c036d1fe5ee02f3a981e8fc3047be3f972edd27c8706f1e1d69",
@@ -2445,6 +2919,12 @@
       "path": "packages/theme.arch.txt",
       "kind": "file",
       "sha256": "f18c8296aa105a183e7658223277748d94a3d45fbc573c00770a4099840eb8cf",
+      "mode": 420
+    },
+    {
+      "path": "packages/vpn.arch.txt",
+      "kind": "file",
+      "sha256": "91a042d80bf18134df9920fbb789798b6a4f3555f43d9077c5a7eff5b4fa42e4",
       "mode": 420
     },
     {
@@ -2469,6 +2949,42 @@
       "path": "templates/restore-nvim.lua",
       "kind": "file",
       "sha256": "d3f4c3d653c53855ed2ba5fd1cf835fa24c5364bab4f54b1b68815b664c4cb46",
+      "mode": 420
+    },
+    {
+      "path": "extras/artwork/background.png",
+      "kind": "file",
+      "sha256": "3189cfd66c90b2ec93a7513807d2b7cf8b820acaa014e555c8eb6a937bb67d85",
+      "mode": 420
+    },
+    {
+      "path": "extras/artwork/wallpaper/mecha.png",
+      "kind": "file",
+      "sha256": "7d4c8528171fb8507426f037469c9ddfbe49ccaa8fea5c8ae6190aa3f98cc352",
+      "mode": 420
+    },
+    {
+      "path": "extras/artwork/wallpaper/mop_kanagawa_dragon_3840x2160.png",
+      "kind": "file",
+      "sha256": "26fa7e9249124a6cc9b67668f1c93494f019b38b71a614f0b135ef4d02c05976",
+      "mode": 420
+    },
+    {
+      "path": "extras/artwork/wallpaper/soldawn.png",
+      "kind": "file",
+      "sha256": "4e99be236d75fe80cb3f5c8ebd9264dec919e1c6f4aab2cd3a1bfa8171fcfd6a",
+      "mode": 420
+    },
+    {
+      "path": "extras/artwork/wallpaper/solitude-rosepine-dawn.png",
+      "kind": "file",
+      "sha256": "95125785a30ab68299f9b65ad415c798f02b1d155bf96d8801da8993601beaa4",
+      "mode": 420
+    },
+    {
+      "path": "extras/artwork/wallpaper/solitude.png",
+      "kind": "file",
+      "sha256": "2441048bd69cc8de5fa9f144c8349295f09bfca4fcbe019fa797160c89bd0f78",
       "mode": 420
     }
   ]

@@ -23,5 +23,10 @@
     "appBadge": true,
     "transparencyOption": "none",
     "splashColor": "rgb(197, 201, 197)",
-    "splashBackground": "rgb(24, 22, 22)"
+    "splashBackground": "rgb(24, 22, 22)",
+    "hardwareVideoEncoding": false,
+    "spellCheckLanguages": [
+        "en-US",
+        "en"
+    ]
 }

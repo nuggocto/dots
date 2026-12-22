@@ -1,2 +1,6 @@
+alsa-lib
+libxkbcommon
 nodejs
 npm
+openai-codex
+vulkan-icd-loader

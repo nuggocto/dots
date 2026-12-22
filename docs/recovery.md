@@ -11,7 +11,7 @@ sudo snapper -c root list
 ```
 
 On my laptop, `/` and `/home` use separate Btrfs subvolumes. Snapper covers
-the root subvolume. Restic backs up my home directory to another drive.
+the root subvolume. Home backups require a separate destination.
 
 ## After a broken update
 

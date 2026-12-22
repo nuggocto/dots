@@ -6,6 +6,8 @@ import re
 import sys
 from pathlib import Path
 
+import t3
+
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE_TREES = {
     "artifacts",
@@ -23,6 +25,8 @@ PRIVATE_TREES = {
     "home/Pictures",
     "home/Documents",
     "home/.codex",
+    "home/.claude",
+    "home/.gemini",
     "home/.pi",
     "home/.grok",
     "home/.kimi",
@@ -37,7 +41,6 @@ PRIVATE_FILES = {
     "home/.config/restic/backup.env",
     "home/.config/gh/hosts.yml",
     "home/.config/opencode/service.json",
-    "home/.claude/.credentials.json",
 }
 SECRET = re.compile(
     rb"-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----|"
@@ -68,7 +71,7 @@ def inspect(root):
             continue
 
         if name.startswith("home/.t3/") and name not in {
-            "home/.t3/userdata/settings.json",
+            *("home/" + f for f in t3.FILES),
             "home/.t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json",
         }:
             problems.append((name, "unexpected T3 runtime file"))
@@ -81,8 +84,10 @@ def inspect(root):
         if path.name.endswith((".tar.zst", ".pkg.tar.zst", ".zip", ".pem", ".key")):
             problems.append((name, "archive or key file"))
 
-        if path.stat().st_size > 5 * 1024 * 1024:
-            problems.append((name, "unexpected file over 5 MiB; review separately"))
+        # The bundled Solitude image is just under 6 MiB.
+        limit = 6 if name == "extras/artwork/wallpaper/solitude.png" else 5
+        if path.stat().st_size > limit * 1024 * 1024:
+            problems.append((name, f"unexpected file over {limit} MiB; review separately"))
             continue
 
         check_contents(path, name, problems)
@@ -93,10 +98,14 @@ def inspect(root):
 def check_contents(path, name, problems):
     data = path.read_bytes()
 
-    if name == "home/.t3/userdata/settings.json":
-        settings = json.loads(data)
-        if set(settings) - {"defaultAppearance", "defaultTheme"}:
-            problems.append((name, "T3 settings must contain appearance defaults only"))
+    relative = name.removeprefix("home/")
+    if relative in t3.FILES:
+        try:
+            settings = json.loads(data)
+            if t3.portable(relative, settings) != settings:
+                problems.append((name, "unexpected T3 preferences"))
+        except ValueError:
+            problems.append((name, "invalid T3 preferences"))
 
     if name == "home/.config/git/config" and re.search(rb"(?mi)^\s*\[\s*user\s*\]", data):
         problems.append((name, "Git identity belongs in the private local.conf override"))

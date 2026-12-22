@@ -1,8 +1,0 @@
-{
-  "entries": [
-    {
-      "path": "@HOME@/.agents/skills",
-      "include_only": ["c", "fastapi", "go", "odin", "python", "rust", "zig"]
-    }
-  ]
-}

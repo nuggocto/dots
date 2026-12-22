@@ -22,9 +22,12 @@
       ".config/kwalletrc",
       ".config/systemd/user/dunst.service",
       ".local/bin/gnome-keyring-start",
+      ".local/bin/helium-guard",
+      ".local/share/applications/helium.desktop",
       ".local/bin/update",
       ".local/share/helium-fonts",
-      ".config/environment.d/10-arch-path.conf"
+      ".config/environment.d/10-arch-path.conf",
+      ".config/kelou/quotes.txt"
     ]
   },
   "shell": {
@@ -90,15 +93,14 @@
     ]
   },
   "agents": {
-    "description": "Claude and Hex preferences, Antigravity skill discovery and shared skills",
+    "description": "Codex, Grok, Antigravity, Hex and shared skills",
     "requires": [
       "skills"
     ],
     "home": [
-      ".claude",
-      ".gemini/config/skills.json",
       ".local/share/hex",
-      ".local/bin/claude-skills-sync"
+      ".config/autostart/hex.desktop",
+      ".config/systemd/user/hex.service"
     ]
   },
   "sql": {
@@ -143,7 +145,9 @@
       ".config/Typora",
       ".config/vesktop",
       ".t3/userdata/settings.json",
-      ".t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json"
+      ".t3/userdata/themes/kanagawa-dragon-rose-pine-dawn.json",
+      ".t3/userdata/client-settings.json",
+      ".t3/userdata/keybindings.json"
     ]
   },
   "git": {
@@ -164,5 +168,45 @@
       ".config/systemd/user/home-backup.service",
       ".config/systemd/user/home-backup.timer"
     ]
+  },
+  "gaming": {
+    "description": "Steam and 32-bit graphics libraries (requires multilib)",
+    "requires": [],
+    "home": []
+  },
+  "databases": {
+    "description": "Database servers, without creating or starting databases",
+    "requires": [],
+    "home": []
+  },
+  "vpn": {
+    "description": "Proton VPN desktop and command line",
+    "requires": [],
+    "home": []
+  },
+  "monitoring": {
+    "description": "Local monitoring tools",
+    "requires": [],
+    "home": []
+  },
+  "extras": {
+    "description": "Discord, cloud and development utilities",
+    "requires": [],
+    "home": []
+  },
+  "japanese": {
+    "description": "Japanese input with Fcitx5 and Mozc",
+    "requires": [],
+    "home": []
+  },
+  "snapshots": {
+    "description": "Snapper timers for an existing Btrfs root configuration",
+    "requires": [],
+    "home": []
+  },
+  "docker": {
+    "description": "Enable the Docker daemon at boot",
+    "requires": [],
+    "home": []
   }
 }

@@ -1,0 +1,36 @@
+{
+  "flyctl": {
+    "component": "dev",
+    "url": "https://github.com/superfly/flyctl/releases/download/v0.5.5/flyctl_0.5.5_Linux_x86_64.tar.gz",
+    "sha256": "2c64e1c7f320fafed0452fbce9adff57fcaf733619f0faa315ae883ec03d7ef6",
+    "member": "flyctl"
+  },
+  "railway": {
+    "component": "dev",
+    "url": "https://github.com/railwayapp/cli/releases/download/v5.71.0/railway-v5.71.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "856dde75501fc1088065e5d980141ddc2340be81cfcef5ece8cd0e947ff9d709",
+    "member": "railway"
+  },
+  "browse": {
+    "component": "opencode",
+    "url": "https://registry.npmjs.org/@opencode/browse-linux-x64/-/browse-linux-x64-0.4.0.tgz",
+    "sha256": "7f9b4266a85428114c9a405f7c53eab159f2c5930c816fbfdbbf5a8f9d521986",
+    "member": "package/bin/browse"
+  },
+  "grok": {
+    "component": "agents",
+    "url": "https://x.ai/cli/grok-1.0.104-linux-x86_64",
+    "sha256": "04d1d6192c3e9f0f3ae1b646444309d79e6fa9ec02bbcc7ba57f384b8d0406b1"
+  },
+  "agy": {
+    "component": "agents",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-x64/cli_linux_x64.tar.gz",
+    "sha256": "773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b",
+    "member": "antigravity"
+  },
+  "hex": {
+    "component": "agents",
+    "url": "https://anoma.ly/release/hex/files/7953b2768456315235c0dc209c0328bce1a87cad61ed841fe9e1d978336d7ee9/hex",
+    "sha256": "7953b2768456315235c0dc209c0328bce1a87cad61ed841fe9e1d978336d7ee9"
+  }
+}

@@ -1,0 +1,75 @@
+#!/usr/bin/python -I
+"""Keep Helium from opening the profile without its existing keyring."""
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import gi
+
+gi.require_version("Secret", "1")
+from gi.repository import GLib, Secret
+
+
+def new_profile(root):
+    # The installer can seed font preferences before the first browser launch.
+    if root.is_symlink():
+        return False
+    if not root.exists():
+        return True
+    for item in root.iterdir():
+        if item.name != "Default" or item.is_symlink() or not item.is_dir():
+            return False
+        for child in item.iterdir():
+            if child.name != "Preferences" or child.is_symlink() or not child.is_file():
+                return False
+    return True
+
+
+def keyring_ready(fresh):
+    service = Secret.Service.get_sync(Secret.ServiceFlags.NONE, None)
+    collection = Secret.Collection.for_alias_sync(
+        service, "default", Secret.CollectionFlags.NONE, None
+    )
+    if collection is None and fresh:
+        collection = Secret.Collection.create_sync(
+            service, "Login", "default", Secret.CollectionCreateFlags.NONE, None
+        )
+    if collection is None:
+        return False
+    if collection.get_locked():
+        # GNOME handles the password dialog. Cancellation must stop the launch.
+        count, _ = service.unlock_sync([collection], None)
+        if not count:
+            return False
+
+    # Match Helium's Chromium Safe Storage item without loading its secret.
+    items = collection.search_sync(None, {"application": "chromium"}, Secret.SearchFlags.NONE, None)
+    return not items[0].get_locked() if items else fresh
+
+
+def main():
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    try:
+        ready = keyring_ready(new_profile(config / "net.imput.helium"))
+    except (GLib.Error, OSError) as error:
+        print(f"Helium keyring check failed: {error}", file=sys.stderr)
+        ready = False
+
+    if not ready:
+        message = (
+            "Unlock the login keyring and try again. Helium stayed closed to protect your sign-ins."
+        )
+        print(message, file=sys.stderr)
+        subprocess.run(["/usr/bin/notify-send", "Helium", message], check=False)
+        sys.exit(1)
+
+    os.execv(
+        "/usr/bin/helium-browser",
+        ["helium-browser", "--password-store=gnome-libsecret", *sys.argv[1:]],
+    )
+
+
+if __name__ == "__main__":
+    main()

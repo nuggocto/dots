@@ -44,6 +44,40 @@ class SyncTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
 
+    def test_t3_sync_filters_account_state_and_preserves_shortcuts(self):
+        client = ".t3/userdata/client-settings.json"
+        server = ".t3/userdata/settings.json"
+        keys = ".t3/userdata/keybindings.json"
+        self.write(client, '{"fontSizeCode": 18, "favorites": ["private"]}')
+        model = {"instanceId": "codex", "model": "example"}
+        self.write(
+            server,
+            json.dumps(
+                {
+                    "defaultModelSelection": {**model, "account": "private"},
+                    "providerInstances": ["private"],
+                }
+            ),
+        )
+        shortcuts = [{"key": "mod+shift+" + "enter", "command": "chat.new"}]
+        self.write(keys, json.dumps(shortcuts))
+
+        self.run_sync("--only", "apps", "--apply")
+        self.assertEqual(json.loads((self.saved / client).read_text()), {"fontSizeCode": 18})
+        self.assertEqual(
+            json.loads((self.saved / server).read_text()), {"defaultModelSelection": model}
+        )
+        self.assertEqual(json.loads((self.saved / keys).read_text()), shortcuts)
+        self.assertIn("No eligible changes", self.run_sync())
+
+    def test_t3_rejects_shortcuts_with_extra_data(self):
+        keys = ".t3/userdata/keybindings.json"
+        original = (self.saved / keys).read_bytes()
+        self.write(keys, '[{"key":"a","command":"chat.new","args":"private"}]')
+        output = self.run_sync("--apply", success=False)
+        self.assertIn("Unexpected T3 shortcut", output)
+        self.assertEqual((self.saved / keys).read_bytes(), original)
+
     def test_preview_apply_and_repeat(self):
         lock = ".config/nvim/lazy-lock.json"
         original = (self.saved / lock).read_bytes()

@@ -29,7 +29,7 @@ the selected files and skips package installation.
 | --- | --- |
 | `--packages` | A full Arch upgrade, selected packages and fonts where needed |
 | `--aur` | AUR packages through Yay |
-| `--tools` | Pinned Mise tools and Neovim plugins for the selected components |
+| `--tools` | Pinned CLI downloads, Mise tools and Neovim plugins |
 | `--system` | System files under `/etc` |
 | `--services` | Services enabled for the next login |
 | `--desktop-settings` | GTK, Nautilus and Helium preferences |
@@ -38,11 +38,50 @@ the selected files and skips package installation.
 
 The full restore keeps your timezone. To set one, add
 `--timezone Europe/Paris` to `--all` or `--system` with the desktop component.
-If you add Steam or 32-bit libraries to the package lists, enable
+For Steam and its 32-bit libraries, enable
 `[multilib]` in `/etc/pacman.conf` first.
 
 The [backup component](recovery.md#set-up-encrypted-home-backups) is
 opt-in. A full desktop restore leaves existing backup jobs alone.
+
+## Optional groups
+
+A full restore skips these groups. Run them separately after the base setup.
+Repeat `--only` to combine groups. Preview first, then add `--apply`.
+
+```sh
+./restore.sh --only docker --packages --services
+./restore.sh --only gaming --only vpn --packages
+./restore.sh --only databases --only monitoring --packages
+```
+
+| Group | What it adds |
+| --- | --- |
+| `docker` | Enables Docker at boot with `--services`. Leaves group membership alone. |
+| `gaming` | Steam and 32-bit libraries. Enable multilib first. |
+| `databases` | PostgreSQL, MariaDB and Valkey. Initialize your own data directories and start the services you use. |
+| `vpn` | Proton VPN GUI and CLI. Sign in after login. |
+| `monitoring` | Grafana, Loki, Prometheus, Tempo and Vector. Services stay off. |
+| `japanese` | Fcitx5, Mozc and the input configuration tool. Choose Mozc in Fcitx5 after login. |
+| `extras` | Discord, Cloudflared, Forgejo tools, Sentry CLI, act, ttyd and VHS. |
+| `snapshots` | Snapper, snap-pac and Btrfs tools. See below before enabling timers. |
+
+For a Btrfs root, run `./restore.sh --only snapshots --packages --apply`.
+Check `findmnt /` and `sudo snapper list-configs`. If this is a fresh Btrfs
+root without a configuration or an existing `/.snapshots`, create one with
+`sudo snapper -c root create-config /`. Then run
+`./restore.sh --only snapshots --services --apply` to enable the timeline
+and cleanup timers for the next boot. Check [recovery](recovery.md) before
+relying on them.
+
+### Wallpapers
+
+The desktop component installs the [five wallpapers](../extras/artwork/wallpaper)
+in `~/Pictures/wallpaper`. The system phase installs the ReGreet background.
+Both are included in `./restore.sh --all --apply`.
+
+To use your own images, pass `--artwork /path/to/folder`. The folder needs a
+`background.png` and a `wallpaper/` directory of PNGs.
 
 ## Git
 
@@ -83,12 +122,15 @@ Otherwise it downloads that release and verifies it. It skips matching fonts.
 
 ## First login
 
-- Put wallpapers in `~/Pictures/wallpaper`. Press Super + Shift + W to pick one.
+- Press Super + Shift + W to pick one.
 - Kelou appears beside the workspaces. Click the badge to open Kelou or
   right-click to pause or resume. Suzumushi appears during playback.
 - The Kelou badge is already enabled. If you kept an older manual import,
   run `kelou setup waybar` with Kelou 1.0.4 or newer. If the files match,
   run `kelou setup waybar --adopt` to let Kelou manage the import.
+- On first launch, unlock or create the login keyring when Helium asks.
+  If an existing profile loses access to its storage key, the launcher stops.
+  Recover the original keyring before opening that profile.
 - Open the Waybar drawer to connect Tailscale for the first time.
 - Fish and Hyprland use Zed as the external editor when installed. Save and
   close the tab to return to the program that opened it.
@@ -97,7 +139,7 @@ Otherwise it downloads that release and verifies it. It skips matching fonts.
 
 ## Coding assistants
 
-Claude Opus coordinates tasks using the [orchestration rules](../home/.config/opencode/instructions/orchestrator.md).
+GPT-6.3 Astra coordinates tasks using the [orchestration rules](../home/.config/opencode/instructions/orchestrator.md).
 DeepSeek Flash handles scoped work. Two GPT-6.3 Astra agents review changes
 and combine worker reports. Sign in to each provider separately.
 
@@ -117,16 +159,18 @@ then set its `disabled` field to `false` in your local
 with `--apply` replaces your local OpenCode settings with the public defaults.
 The installer [backs up the previous files](maintenance.md#recover-a-file).
 
-The optional [browse helper](https://opencode.ai/browse/install) needs its
-own installation and browser connection.
+The `agents` component installs Codex from Arch. With `--tools`, it adds
+Antigravity (`agy`), Grok and Hex. The `opencode` component adds Browse,
+and `dev` adds Fly and Railway. The installer checks the
+[pinned downloads](../settings/cli-tools.json) before writing to
+`~/.local/bin`. It skips commands already on your PATH. Connect Browse
+to your browser separately. Hex starts at graphical login and may ask you
+to finish setup.
 
-The installer keeps existing Claude skill directories.
+The `skills` component installs each guide once in [~/.agents/skills](../home/.agents/skills).
+Codex, OpenCode, Grok and Antigravity CLI read that directory directly.
+The installer leaves provider-specific skill settings alone.
 
-The `skills` component copies [shared skills](../home/.agents/skills) to
-`~/.agents/skills`. The `agents` component links them into Claude and registers
-six language skills and FastAPI in `~/.gemini/config/skills.json` for Antigravity.
-Install the Claude and Hex CLIs separately.
-
-If T3 Code uses an isolated Antigravity profile, link its `config/skills.json`
-to the Gemini file after first launch. If the profile already has a skills
-file, merge the entries to keep your existing settings.
+The `apps` component seeds T3 Code’s model choices, keyboard shortcuts,
+fonts and layout on first install. It leaves existing settings files alone.
+Sign in to your providers before using the configured models.
