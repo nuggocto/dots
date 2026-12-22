@@ -9,6 +9,7 @@ cargo-deny
 cargo-expand
 cargo-nextest
 cargo-watch
+clang
 cmake
 delve
 direnv

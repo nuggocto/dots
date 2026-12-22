@@ -15,6 +15,132 @@
       "mode": 420
     },
     {
+      "path": "home/.agents/skills/blood/LICENSE",
+      "kind": "file",
+      "sha256": "b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/SKILL.md",
+      "kind": "file",
+      "sha256": "6f6ebff8bcdc52d52305a5a72bf8fedb7a0788a13c1b5db42ff14a0f09fef27c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/byte_keys.blood",
+      "kind": "file",
+      "sha256": "3b65d8676e6079750cf7764526ced343a694267d36555aa4fcc1a746a3335209",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/bytes.blood",
+      "kind": "file",
+      "sha256": "11bf3e6d0cb4e1ad13bb8a17405f978e0fcc2676aee0a7948ba1be0d1d3ba643",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/cli/main.blood",
+      "kind": "file",
+      "sha256": "26c13f8185ed3d872611a2bb2fac6fecdc66ddbcabf6407de6584b4811dabc11",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/concurrency.blood",
+      "kind": "file",
+      "sha256": "0939ac1f90878240cec8872453dc85e2c1fa706062e9fde2a5e9e492bca3600c",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/defer.blood",
+      "kind": "file",
+      "sha256": "2f304ae7e3c474d084571baae028adaf1b44657e32f6b9f0817057f2dd1164ab",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/filter.blood",
+      "kind": "file",
+      "sha256": "a347d92f7c9d05b3c52197b35ccc0a21e0f36030b47daaf21276e7ea35099195",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/hello.blood",
+      "kind": "file",
+      "sha256": "90952b3bd9a04af11e374e0821c904e8120da63d1ec1a9161668d7f3afc08e9e",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/idioms.blood",
+      "kind": "file",
+      "sha256": "85c624922cfe36663aec88610cf779770661f09f7c703a5370919ce939cf2947",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/ints.blood",
+      "kind": "file",
+      "sha256": "02ba76faa045520e70e74d277d756354994b21f07ca822d2cf5aef5e1738a3ac",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/io.blood",
+      "kind": "file",
+      "sha256": "5484fcc82f6feffc39be70ecb069d411a6632dc1d63229eb99ee344365089400",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/kqueue_server.blood",
+      "kind": "file",
+      "sha256": "1f0b27ae76846c9ca9e1a2ef968a81b31d33053b5653190cc2fe5046689bfe71",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/memfs.blood",
+      "kind": "file",
+      "sha256": "0323cb15b05c0cd3c98f33d6a6766aac52c0ba7f5b076c4cb1cf6ae7644a5898",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/par_bytes_tests.blood",
+      "kind": "file",
+      "sha256": "edcda6d27812125d3d7bc162f665910379e11fd872c05f06eedc3f9f1c8d6801",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/smoke.blood",
+      "kind": "file",
+      "sha256": "7246ffe3daa63e020d827827c035e5bdb7f1e6ebaefef27a682672a1debec645",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/top3.blood",
+      "kind": "file",
+      "sha256": "7590e00d3ee3916180b4f8d8e316952d820c2f75057e0ff02852b8012c4210f5",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/examples/tour.blood",
+      "kind": "file",
+      "sha256": "87aa0ad03a94f98a93611d4c330b7d0a0dd5417fdfc0b2251fb4b3f126f82f63",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/references/errors.md",
+      "kind": "file",
+      "sha256": "67865fd54c53cc3ff637a0867692a1befdf49f498ed63709334f594ed2c6e35d",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/references/language.md",
+      "kind": "file",
+      "sha256": "46a295c7f870e9c67ae9e9ac328b76fba02e07d5628db442c9abafc985a75a92",
+      "mode": 420
+    },
+    {
+      "path": "home/.agents/skills/blood/references/traps.md",
+      "kind": "file",
+      "sha256": "f652ceb920690824551d06eb54e90857c68fab51317c49107a250a09602b5c54",
+      "mode": 420
+    },
+    {
       "path": "home/.agents/skills/brand/SKILL.md",
       "kind": "file",
       "sha256": "0306d34542cd154ebfb5bca0140226b48b4e1ad12de19ad134867f3781560651",
@@ -2016,13 +2142,13 @@
     {
       "path": "home/.config/nvim/init.lua",
       "kind": "file",
-      "sha256": "3b2d6e9976a515b7c8df08ed7c7f61a5751e9c08a6ff5579d621b87312c9e2c6",
+      "sha256": "2277285a662ab43a5f2a9f51f64336656def8cb9c41814985e4db20dc3c8c7e1",
       "mode": 420
     },
     {
       "path": "home/.config/nvim/lazy-lock.json",
       "kind": "file",
-      "sha256": "37e7379712ace3b0df50696fcf9f5b6ba1859dc787f3eca3658b2c90ab840099",
+      "sha256": "6be577ec1bdef4cc77ecbb9003d9fb67b342083a0b0af81b069431793f764fa9",
       "mode": 420
     },
     {
@@ -2035,6 +2161,12 @@
       "path": "home/.config/nvim/lua/config/autocmds.lua",
       "kind": "file",
       "sha256": "ccb2b3a99fe03698bdacaf41b98a48126c70fa38eaa1970e14e7309c876a9635",
+      "mode": 420
+    },
+    {
+      "path": "home/.config/nvim/lua/config/blood.lua",
+      "kind": "file",
+      "sha256": "fcc5ce05e8f3ad4bf7a34d75b0c10e06b4531ca9cf76fcc95d0b792c07ae66e2",
       "mode": 420
     },
     {
@@ -2076,7 +2208,7 @@
     {
       "path": "home/.config/nvim/lua/config/update_parsers.lua",
       "kind": "file",
-      "sha256": "efac80ce6b2bfa327dc84e9c2b9c3508a303928995be863a9019810e63125fdf",
+      "sha256": "0fa4473787b11da2f5971433a2009583d5eaf25ce76b75da8e499351263d5655",
       "mode": 420
     },
     {
@@ -2118,7 +2250,7 @@
     {
       "path": "home/.config/nvim/lua/plugins/language-servers.lua",
       "kind": "file",
-      "sha256": "c6f24af036b74bd3d0bf09f1584156a919d1d8b8ca0c644a01fa9a04b9bd4027",
+      "sha256": "c8ea43e07cfe5d41e1450144bc63f9ebd5710c32a148ccabf637c4d0610697bb",
       "mode": 420
     },
     {
@@ -2774,7 +2906,7 @@
     {
       "path": "settings/cli-tools.json",
       "kind": "file",
-      "sha256": "076b6e5709dfcfedac01cfd4659fa94f9c958da99cf3bc48e542976c2f9a271e",
+      "sha256": "a5ce6c63091efe9a460896bdff4be7070fa65e5642a236405973df62e74475fd",
       "mode": 420
     },
     {
@@ -2840,7 +2972,7 @@
     {
       "path": "packages/dev.arch.txt",
       "kind": "file",
-      "sha256": "46f2f67371289edb0dede102d397db469d630e6f1f91fcac7d307a719cc54418",
+      "sha256": "067fef03c6f75febc1dbb4fc2bcee64afe460c7633c22a1355755974100450c5",
       "mode": 420
     },
     {
@@ -2985,6 +3117,54 @@
       "path": "extras/artwork/wallpaper/solitude.png",
       "kind": "file",
       "sha256": "2441048bd69cc8de5fa9f144c8349295f09bfca4fcbe019fa797160c89bd0f78",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/LICENSE",
+      "kind": "file",
+      "sha256": "b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/extension.toml",
+      "kind": "file",
+      "sha256": "81e09fdcfa95128e014b9ad847a47707d244b18089fe1d0ee3f1e31e067795ba",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/grammars/blood.wasm",
+      "kind": "file",
+      "sha256": "50c0804ca46c48835f395f0205e320f0685754c05ae274070979d7d260ff938c",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/languages/blood/brackets.scm",
+      "kind": "file",
+      "sha256": "b8dc756fdb3dfaabc2c5206e485d394117edca57c8b27ec72f18f3832e7e76ce",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/languages/blood/config.toml",
+      "kind": "file",
+      "sha256": "a2b34297d0d2d95d27a9ef91cbef939114313287c02065eb3b8e5086bad6c592",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/languages/blood/highlights.scm",
+      "kind": "file",
+      "sha256": "7fd9e0754b632f0ad4aca7b9b2aa4c8d4a2c5e4fede83765fe62396c233e2fc6",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/languages/blood/indents.scm",
+      "kind": "file",
+      "sha256": "6828542b987005c60f0b994a988453863a28f11309336b67a3a6f465c0477ef1",
+      "mode": 420
+    },
+    {
+      "path": "extras/zed-blood/languages/blood/outline.scm",
+      "kind": "file",
+      "sha256": "1e6ad8fd7d177d6938dbfe8cc4d4440c58e0a5ce46486f2e6d35fb827ae664b1",
       "mode": 420
     }
   ]

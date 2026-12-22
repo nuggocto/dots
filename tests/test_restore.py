@@ -1,5 +1,6 @@
 import argparse
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -280,7 +281,75 @@ class RestoreTest(unittest.TestCase):
             action = restore.Restore(options(self.home, apply=True, only=["agents"]), manifest)
             action.files()
         self.assertTrue((self.home / ".agents/skills/unslop/SKILL.md").is_file())
+        blood = self.home / ".agents/skills/blood"
+        self.assertIn("name: blood", (blood / "SKILL.md").read_text())
+        self.assertTrue((blood / "references/language.md").is_file())
+        self.assertTrue((blood / "examples/hello.blood").is_file())
         self.assertFalse((self.home / ".gemini").exists())
+
+    def test_zed_restores_the_blood_grammar_and_language(self):
+        manifest = json.loads((PROJECT / "manifest.json").read_text())
+        with patch.object(restore, "ROOT", PROJECT):
+            action = restore.Restore(options(self.home, apply=True, only=["zed"]), manifest)
+            action.files()
+        root = self.home / ".local/share/zed/extensions/installed/blood"
+        self.assertTrue((root / "grammars/blood.wasm").read_bytes().startswith(b"\0asm"))
+        self.assertTrue((root / "languages/blood/highlights.scm").is_file())
+        self.assertFalse((self.home / ".blood").exists())
+
+    def test_blood_smoke_test_rejects_unexpected_output(self):
+        with patch.object(subprocess, "run") as run:
+            run.return_value.stdout = "wrong output"
+            with self.assertRaisesRegex(RuntimeError, "Unexpected output"):
+                restore.Restore.check_blood(Path("blood"), self.base)
+            run.return_value.stdout = "hello, world\n"
+            restore.Restore.check_blood(Path("blood"), self.base)
+            self.assertTrue(run.call_args.kwargs["check"])
+
+    def test_blood_dev_preview_and_existing_toolchain(self):
+        action = restore.Restore(options(self.home, only=["dev"]), self.manifest)
+        with (
+            patch.object(
+                shutil, "which", side_effect=lambda name: None if name == "blood" else name
+            ),
+            patch.object(restore, "urlopen", side_effect=AssertionError("unexpected download")),
+        ):
+            action.install_clis()
+            self.assertIn("Verify and install blood", self.stdout.getvalue())
+            self.assertFalse(self.home.exists())
+
+            action.args.apply = True
+            binary = self.home / ".blood/bin/blood"
+            binary.parent.mkdir(parents=True)
+            link = self.home / ".local/bin/blood"
+            action.install_clis()
+            self.assertFalse(os.path.lexists(link))
+            binary.write_text("existing compiler")
+            binary.chmod(0o755)
+            action.install_clis()
+            self.assertTrue(link.samefile(binary))
+            action.install_clis()
+            self.assertEqual(len(action.written), 1)
+
+    def test_blood_checks_both_downloads_before_running_installer(self):
+        action = restore.Restore(options(self.home, apply=True, only=["dev"]), self.manifest)
+        spec = json.loads((self.root / "settings/cli-tools.json").read_text())["blood"]
+        script = b"exit 0"
+        spec["installer"]["sha256"] = hashlib.sha256(script).hexdigest()
+        with patch.object(action, "run_command") as run:
+            for content, url in [
+                (b"bad installer", spec["installer"]["url"]),
+                (script, spec["url"]),
+            ]:
+                responses = [io.BytesIO(content), io.BytesIO(b"bad archive")]
+                with (
+                    patch.object(restore, "urlopen", side_effect=responses),
+                    self.assertRaisesRegex(ValueError, "checksum") as error,
+                ):
+                    action.install_blood(spec, Path(".local/bin/blood"))
+                self.assertIn(url, str(error.exception))
+            run.assert_not_called()
+        self.assertFalse(self.home.exists())
 
     def test_bad_cli_checksum_blocks_install(self):
         with patch.object(restore, "urlopen", return_value=io.BytesIO(b"unexpected")):

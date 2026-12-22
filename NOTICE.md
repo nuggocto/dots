@@ -10,6 +10,8 @@ their original licences.
 | [Cloudflare skills](https://github.com/cloudflare/skills) including cf-cli, Workers and Wrangler | [Apache 2.0](home/.agents/skills/cf-cli/LICENSE) |
 | [PlanetScale database skills](https://github.com/planetscale/skills) | [MIT](licenses/PlanetScale.txt) |
 | [OpenCode](https://github.com/anomalyco/opencode) language and review skills | [MIT](licenses/OpenCode.txt) |
+| [Blood editor support](https://github.com/anomalyco/blood/tree/v0.0.19/editors) and [Tree-sitter grammar](https://github.com/anomalyco/tree-sitter-blood/tree/53868306130cb4039580b2d12bf9d57684f93ab8) | [MIT](extras/zed-blood/LICENSE) |
+| [Blood skill and examples](https://github.com/anomalyco/blood/tree/v0.0.19/skills/blood) | [MIT](home/.agents/skills/blood/LICENSE) |
 | Security audit skill | [MIT](home/.agents/skills/security-audit/LICENSE) |
 | Jane Street Socratic Tutor | [MIT](home/.agents/skills/socratic-tutor/LICENSE.md) |
 | [Fly.io and brand skills](https://github.com/superfly/skills) | [MIT](licenses/Fly.io.txt) |

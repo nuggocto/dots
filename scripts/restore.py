@@ -381,6 +381,14 @@ class Restore:
     def files(self):
         for entry in self.manifest["entries"]:
             rel = safe_relative(entry["path"])
+            if rel.parts[:2] == ("extras", "zed-blood"):
+                if "zed" in self.selected:
+                    extension = Path(".local/share/zed/extensions/installed/blood")
+                    self.install_home(
+                        extension.joinpath(*rel.parts[2:]), data=(ROOT / rel).read_bytes()
+                    )
+                continue
+
             if rel.parts[0] != "home":
                 continue
             target_rel = Path(*rel.parts[1:])
@@ -525,6 +533,67 @@ class Restore:
                 prefs.relative_to(self.home), data=(json.dumps(obj) + "\n").encode(), mode=0o600
             )
 
+    def install_blood(self, spec, relative):
+        parents_are_real(self.home / relative, self.home)
+        root = self.home / ".blood"
+        binary = root / "bin/blood"
+        if os.path.lexists(root):
+            parents_are_real(binary, self.home)
+            if not binary.is_file() or not os.access(binary, os.X_OK):
+                print("KEEP existing ~/.blood; check its toolchain manually.")
+                return
+        else:
+            print(f"Verify and install blood from {spec['url']}")
+            if self.args.apply:
+                self.install_blood_toolchain(spec, root)
+        self.install_home(relative, link="../../.blood/bin/blood")
+
+    def install_blood_toolchain(self, spec, root):
+        # Blood needs the sealed std-store next to its compiler. Let the pinned
+        # installer preserve the archive timestamps and manage toolchain links.
+        with tempfile.TemporaryDirectory(prefix="dots-blood-") as tmp:
+            script = Path(tmp) / "install.sh"
+            archive = Path(tmp) / Path(spec["url"]).name
+            sums = Path(tmp) / "SHA256SUMS.txt"
+            script.write_bytes(download_cli(spec["installer"]))
+            archive.write_bytes(download_cli(spec))
+            sums.write_text(f"{spec['sha256']}  {archive.name}\n")
+            self.run_command(
+                [
+                    "sh",
+                    script,
+                    "--version",
+                    spec["version"],
+                    "--repo",
+                    "anomalyco/blood",
+                    "--root",
+                    root,
+                    "--archive",
+                    archive,
+                    "--checksums",
+                    sums,
+                ]
+            )
+
+            self.check_blood(root / "bin/blood", Path(tmp))
+
+    @staticmethod
+    def check_blood(binary, directory):
+        # A version check alone cannot detect a missing standard library or linker.
+        example = ROOT / "home/.agents/skills/blood/examples/hello.blood"
+        result = subprocess.run(
+            [binary, "run", example],
+            cwd=directory,
+            env={**os.environ, "BLOOD_CALLS": "off"},
+            check=True,
+            text=True,
+            stdout=subprocess.PIPE,
+            timeout=120,
+        )
+        if result.stdout.strip() != "hello, world":
+            raise RuntimeError("Unexpected output from Blood's hello example")
+        print("Blood compiled and ran the hello example.")
+
     def install_clis(self):
         catalog = ROOT / "settings/cli-tools.json"
 
@@ -535,6 +604,9 @@ class Restore:
             target = self.home / relative
             if shutil.which(name) or target.exists() or target.is_symlink():
                 print(f"KEEP existing {name}")
+                continue
+            if name == "blood":
+                self.install_blood(spec, relative)
                 continue
 
             print(f"Verify and install {name} from {spec['url']}")

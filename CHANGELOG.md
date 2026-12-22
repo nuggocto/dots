@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.0.6 - 2026-12-22
+
+Blood 0.0.19 is available through the `dev` component. The installer checks
+the installer script and archive against pinned SHA-256 hashes, then compiles
+and runs the hello example on a new installation. Existing toolchains stay
+in place.
+
+- Neovim and Zed recognize and highlight `.blood` files. Both use four spaces
+  for indentation and `//` for line comments.
+- The shared Blood skill includes language references and 16 examples.
+  Scripts that require a full compiler checkout stay upstream.
+- Updated the Neovim pins for SchemaStore, grug-far and nvim-treesitter.
+
 ## 1.0.5 - 2026-12-22
 
 Neovim now repairs missing Tree-sitter revision files before updating parsers.

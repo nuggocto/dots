@@ -5,8 +5,11 @@ vim.opt.runtimepath:prepend(site)
 vim.opt.runtimepath:append(data .. "/lazy/nvim-treesitter")
 vim.opt.runtimepath:append(data .. "/lazy/nvim-treesitter-textobjects")
 
+dofile(vim.fn.stdpath("config") .. "/lua/config/blood.lua")
+
 local ts = require("nvim-treesitter")
 local parsers = require("nvim-treesitter.parsers")
+vim.api.nvim_exec_autocmds("User", { pattern = "TSUpdate" })
 local incomplete = {}
 
 -- A missing revision aborts TSUpdate before it can update any language.

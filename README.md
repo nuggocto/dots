@@ -38,7 +38,7 @@ the configs and makes Fish your login shell. It also enables NetworkManager
 and ReGreet, sets a US keyboard layout and uses the `en_US.UTF-8` locale.
 Git preferences are a [separate step](docs/setup.md#git).
 
-The installer also downloads [six CLI tools](settings/cli-tools.json) and
+The installer also downloads [seven CLI tools](settings/cli-tools.json) and
 checks their SHA-256 hashes. It keeps existing commands. See the
 [optional groups and bundled wallpapers](docs/setup.md#optional-groups)
 before you start if you want to bring those over too.

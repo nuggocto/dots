@@ -161,16 +161,41 @@ The installer [backs up the previous files](maintenance.md#recover-a-file).
 
 The `agents` component installs Codex from Arch. With `--tools`, it adds
 Antigravity (`agy`), Grok and Hex. The `opencode` component adds Browse,
-and `dev` adds Fly and Railway. The installer checks the
+and `dev` adds Blood, Fly and Railway. The installer checks the
 [pinned downloads](../settings/cli-tools.json) before writing to
 `~/.local/bin`. It skips commands already on your PATH. Connect Browse
 to your browser separately. Hex starts at graphical login and may ask you
 to finish setup.
 
 The `skills` component installs each guide once in [~/.agents/skills](../home/.agents/skills).
-Codex, OpenCode, Grok and Antigravity CLI read that directory directly.
+Codex, OpenCode, Grok, Antigravity CLI and Zed read that directory directly.
 The installer leaves provider-specific skill settings alone.
 
 The `apps` component seeds T3 Code’s model choices, keyboard shortcuts,
 fonts and layout on first install. It leaves existing settings files alone.
 Sign in to your providers before using the configured models.
+
+### Blood
+
+`./restore.sh --only dev --only skills --packages --tools --apply` includes
+Clang, the Blood compiler and the [Blood skill](../home/.agents/skills/blood/SKILL.md).
+The compiler requires an x86-64-v3 CPU. The installer verifies both the
+upstream installer and release archive, keeps the standard library with
+the compiler under `~/.blood`, and links `~/.local/bin/blood`. It preserves
+existing toolchains. Use `blood --version` to check the active version.
+
+For a new toolchain, the installer compiles and runs the bundled
+[hello example](../home/.agents/skills/blood/examples/hello.blood).
+To run it again after installing the skill, use
+`blood run ~/.agents/skills/blood/examples/hello.blood`.
+
+The `nvim` and `zed` components add Blood syntax highlighting, four-space
+indentation and line comments. Restart open editors after restoring.
+Neovim installs its parser through nvim-treesitter. Zed loads the bundled
+[extension](../extras/zed-blood) without a marketplace download.
+Neither editor starts a language server for Blood.
+
+To rebuild Zed’s grammar, check out the [pinned Tree-sitter source](https://github.com/anomalyco/tree-sitter-blood/tree/53868306130cb4039580b2d12bf9d57684f93ab8)
+and run `tree-sitter build --wasm -o blood.wasm` there. The bundled build
+uses tree-sitter-cli 0.26.9. Keep its revision in sync with
+[Neovim](../home/.config/nvim/lua/config/blood.lua).
