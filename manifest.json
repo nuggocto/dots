@@ -2094,7 +2094,7 @@
     {
       "path": "home/.config/mise/conf.d/oxc.toml",
       "kind": "file",
-      "sha256": "44c81bcbe1f36418e5419b860608167b03ddfa5a3e669417f520ff4be3549213",
+      "sha256": "199348f4d9601a83880a8769377b6bdff888a7d77f1cc4bbe24084fd565e410f",
       "mode": 420
     },
     {
@@ -2148,13 +2148,13 @@
     {
       "path": "home/.config/nvim/lazy-lock.json",
       "kind": "file",
-      "sha256": "6be577ec1bdef4cc77ecbb9003d9fb67b342083a0b0af81b069431793f764fa9",
+      "sha256": "beb7e584a9922ad8b5300a83623e3283e6a43b01a82ddc771e70cd3669adc8c4",
       "mode": 420
     },
     {
       "path": "home/.config/nvim/lazyvim.json",
       "kind": "file",
-      "sha256": "1c4c20d9fb274d0b9401adbf0431ce196a7ddaf0875c893ae88f020eaccb989c",
+      "sha256": "501e28ee2fc6b9aa6f83f730403d4a468680272544c4a97c04009abea5a915ba",
       "mode": 420
     },
     {
@@ -2250,7 +2250,7 @@
     {
       "path": "home/.config/nvim/lua/plugins/language-servers.lua",
       "kind": "file",
-      "sha256": "ede5a7e24c41c253dfb7335772b8cd7c7538a1ba26a3cb7f360a054ee56b73d5",
+      "sha256": "b24cec56be07b9f09c30838d07ec8f402278f3b7c05c1bc35355f1bd68b80f4f",
       "mode": 420
     },
     {
@@ -2286,7 +2286,7 @@
     {
       "path": "home/.config/nvim/lua/plugins/zz-arch-tools.lua",
       "kind": "file",
-      "sha256": "9829a7ad0a17e29d75f7f12eef0ed23b23040d2d338f7312b01245d7eb7e0d8b",
+      "sha256": "8974da8622b14ec801515e3b9b388725e3a4343a315ff00069e58e30aa7ba08f",
       "mode": 420
     },
     {

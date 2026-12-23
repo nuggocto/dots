@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.0.8 - 2026-12-23
+
+Neovim uses Arch’s `svelte-language-server` and installs the Svelte
+Tree-sitter parser directly. It no longer looks for a Mason plugin for
+the disabled `vtsls` server.
+
+If you installed a second copy through Mason, check that
+`/usr/bin/svelteserver` exists, then run `:MasonUninstall svelte-language-server`
+in Neovim and restart it.
+
+Updated the pins for nvim-treesitter, SchemaStore.nvim and rustaceanvim,
+plus Oxlint 1.99.0 and Oxfmt 0.84.0.
+
 ## 1.0.7 - 2026-12-22
 
 Neovim and Zed now run `blood lsp` using the compiler on your PATH.

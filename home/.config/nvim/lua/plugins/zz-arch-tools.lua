@@ -14,7 +14,6 @@ local packaged = {
   shfmt = "shfmt",
   sqlfluff = "sqlfluff",
   stylua = "stylua",
-  ["svelte-language-server"] = "svelteserver",
   ["tailwindcss-language-server"] = "tailwindcss-language-server",
   tflint = "tflint",
   tsc = "tsc",
@@ -67,6 +66,7 @@ return {
         ols = { mason = false },
         ruff = { mason = false },
         rust_analyzer = { mason = false },
+        -- The LazyVim Svelte extra looks for a Mason plugin for vtsls, which we disable.
         svelte = { mason = false },
         tailwindcss = { mason = false },
         ty = { mason = false },
