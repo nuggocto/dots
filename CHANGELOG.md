@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.0.9 - 2026-12-23
+
+The Arch installer now pins Cloudflare CLI (`npm:cf`) to 1.3.0.
+The restore test checks that the install command includes the exact
+version of every tool in the mise configuration.
+
 ## 1.0.8 - 2026-12-23
 
 Neovim uses Arch’s `svelte-language-server` and installs the Svelte

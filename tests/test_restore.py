@@ -124,12 +124,16 @@ class RestoreTest(unittest.TestCase):
             restore.main()
         preview = self.stdout.getvalue()
         self.assertIn("odinfmt", preview)
-        self.assertIn("mise -C / install atlas-community@", preview)
-        self.assertIn("aqua:planetscale/cli@", preview)
-        self.assertIn("checkov@", preview)
-        self.assertIn("air@", preview)
-        self.assertIn("terraform@", preview)
-        self.assertIn("npm:cf@1.2.0", preview)
+        install = next(
+            line for line in preview.splitlines() if line.startswith("+ mise -C / install ")
+        )
+        tools = {}
+        for config in (self.root / "home/.config/mise").rglob("*.toml"):
+            tools.update(tomllib.loads(config.read_text())["tools"])
+
+        self.assertIn("npm:cf", tools)
+        expected = [f"{name}@{version}" for name, version in tools.items()]
+        self.assertCountEqual(install.removeprefix("+ mise -C / install ").split(), expected)
         self.assertNotIn("odinfmt-bin", preview)
         self.assertFalse(self.home.exists())
 

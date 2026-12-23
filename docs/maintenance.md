@@ -34,7 +34,10 @@ git diff
 ./scripts/check.sh
 ```
 
-Omit `--only` to check every component. See `./restore.sh --list` for names.
+Before a release, run `./dots sync` without `--only` to check every component.
+Run `./dots doctor` to compare pinned tools with the installed versions.
+
+Run `./restore.sh --list` to see component names.
 Sync checks only the components you name. Use `--home PATH` to read another
 home directory.
 
