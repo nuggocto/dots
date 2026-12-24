@@ -167,6 +167,9 @@ and `dev` adds Blood, Fly and Railway. The installer checks the
 to your browser separately. Hex starts at graphical login and may ask you
 to finish setup.
 
+The `shell` component adds Fish completions for Grok. Fish runs
+`grok completions fish` on first use if Grok is on your PATH.
+
 The `skills` component installs each guide once in [~/.agents/skills](../home/.agents/skills).
 Codex, OpenCode, Grok, Antigravity CLI and Zed read that directory directly.
 The installer leaves provider-specific skill settings alone.

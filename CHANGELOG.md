@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.0.10 - 2026-12-24
+
+Neovim now pins ten updated plugins, including LazyVim, nvim-treesitter,
+nvim-lspconfig and rustaceanvim.
+
+Fish loads completions from the installed Grok CLI the first time you
+use tab completion for Grok in each shell session.
+
 ## 1.0.9 - 2026-12-23
 
 The Arch installer now pins Cloudflare CLI (`npm:cf`) to 1.3.0.

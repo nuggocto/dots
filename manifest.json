@@ -1800,6 +1800,12 @@
       "mode": 420
     },
     {
+      "path": "home/.config/fish/completions/grok.fish",
+      "kind": "file",
+      "sha256": "1ecd715e5f94d42accb2e33762d3f2706f22c6ad4aaae586dc86c99a1d666cc9",
+      "mode": 420
+    },
+    {
       "path": "home/.config/fish/completions/railway.fish",
       "kind": "file",
       "sha256": "ef84107e3ff3cadf1d1511d5738e7bcac7a5143530213b71bef2f1a2fa9c3a8b",
@@ -2148,7 +2154,7 @@
     {
       "path": "home/.config/nvim/lazy-lock.json",
       "kind": "file",
-      "sha256": "beb7e584a9922ad8b5300a83623e3283e6a43b01a82ddc771e70cd3669adc8c4",
+      "sha256": "b5a796c2f4246e2f4470efb445e6bd7707c252a0d7b000340970629ea74c2104",
       "mode": 420
     },
     {
